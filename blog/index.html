@@ -71,6 +71,8 @@ nav .inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;justify-co
 
 /* CARD */
 .blog-card{background:var(--white);border-radius:4px;overflow:hidden;border:1px solid var(--line);transition:box-shadow .3s,transform .3s;display:flex;flex-direction:column;}
+/* 2026-11-30: 177枚を全部描いてからJSで12枚に絞っていた(最初の描画が重い)。13枚目以降は最初から描かない。出す枚数はJS(applyPaging)がそのまま決める */
+#blogGrid>.blog-card:nth-child(n+13){display:none;}
 .blog-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
 .card-img{width:100%;height:180px;object-fit:cover;display:block;transition:transform .5s ease;}
 .blog-card:hover .card-img{transform:scale(1.06);}
@@ -122,6 +124,7 @@ footer a:hover{color:var(--white);}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "ClawTech ブログ", "description": "ClawTechのブログ。工務店・クリニック・士業など中小企業のWeb集客、MEO対策、業務自動化、AI活用のノウハウを発信しています。", "url": "https://clawtechjp.com/blog/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "ClawTech", "url": "https://clawtechjp.com/"}, "publisher": {"@type": "Organization", "name": "ClawTech", "url": "https://clawtechjp.com/"}}</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfeyltk7y2");</script>
+<noscript><style>#blogGrid>.blog-card:nth-child(n+13){display:flex;}</style></noscript>
 </head>
 <body>
 
