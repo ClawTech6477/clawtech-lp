@@ -6,6 +6,7 @@
 <title>ブログ｜AI・Web・DX集客ノウハウ｜ClawTech（クロウテック）</title>
 <meta name="description" content="ClawTechのブログ。工務店・クリニック・士業など中小企業のWeb集客、MEO対策、業務自動化、AI活用のノウハウを発信しています。">
 <link rel="canonical" href="https://clawtechjp.com/blog/">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
@@ -2041,13 +2042,14 @@ footer a:hover{color:var(--white);}
 
 <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="トップへ戻る">↑</button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 const backBtn = document.getElementById('backToTop');
 window.addEventListener('scroll', () => backBtn.classList.toggle('show', window.scrollY > 400));
 
 // GSAP ScrollTrigger: 記事カードをバッチ単位でstagger表示(長い一覧なので.batch()を使用)
+document.addEventListener('DOMContentLoaded', function(){
 if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   gsap.registerPlugin(ScrollTrigger);
   const isMobile = window.innerWidth <= 768;
@@ -2069,6 +2071,7 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
     });
   }
 }
+});
 
 // 12件ごとに区切る処理(フィルタと連動: カテゴリ切替時はそのカテゴリの先頭12件から出し直す)
 const allCards = Array.from(document.querySelectorAll('.blog-card'));
