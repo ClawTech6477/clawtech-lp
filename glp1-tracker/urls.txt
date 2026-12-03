@@ -12,4 +12,5 @@ glp1-tracker/missed-dose/
 glp1-tracker/injection-sites/
 glp1-tracker/weight-loss-percentage-calculator/
 glp1-tracker/printable-tracker/
+glp1-tracker/zepbound-vs-ozempic/
 glp1-tracker/ja/
