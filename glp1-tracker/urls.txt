@@ -1,0 +1,15 @@
+glp1-tracker/
+glp1-tracker/zepbound/
+glp1-tracker/wegovy/
+glp1-tracker/mounjaro/
+glp1-tracker/ozempic/
+glp1-tracker/trulicity/
+glp1-tracker/victoza/
+glp1-tracker/rybelsus/
+glp1-tracker/side-effects-log/
+glp1-tracker/dose-schedule/
+glp1-tracker/missed-dose/
+glp1-tracker/injection-sites/
+glp1-tracker/weight-loss-percentage-calculator/
+glp1-tracker/printable-tracker/
+glp1-tracker/ja/
