@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja" class="ct-no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>師長のシフト表｜病棟の勤務表を iPhone・iPad だけで自動作成</title>
+<meta name="description" content="看護師長のための勤務表（シフト表）自動作成アプリ。夜勤と土日の連休だけ作って日勤は自分で決める作り方、有給・祝日の休みの年間の累積、様式9の夜勤時間の確認まで。通信なしで動き、スタッフの情報は端末の外へ送りません。はじめの2か月は無料。">
+<link rel="canonical" href="https://clawtechjp.com/nurseshift/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="師長のシフト表">
+<meta property="og:title" content="師長のシフト表｜病棟の勤務表を iPhone・iPad だけで自動作成">
+<meta property="og:description" content="夜勤と土日の連休だけ作って、日勤は自分で決める。有給・祝日の休みの年間の累積も。通信なしで動く、看護師長のための勤務表アプリ。">
+<meta property="og:url" content="https://clawtechjp.com/nurseshift/">
+<meta property="og:image" content="https://clawtechjp.com/nurseshift/img/demo_night_poster.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="apple-itunes-app" content="app-id=6808455651">
+<meta name="theme-color" content="#6366f1">
+<link rel="preload" as="image" href="img/demo_night_poster.jpg" fetchpriority="high">
+<link rel="stylesheet" href="https://clawtechjp.com/ui/ct-ui.css">
+<style>
+:root{--ns-accent:#4f46e5;--ns-accent-soft:#eef2ff;--ns-ink:#1e1b4b}
+body{margin:0;background:#fbfbfe;color:#1f2937}
+.ns-wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.ns-head{position:sticky;top:0;z-index:5;background:rgba(251,251,254,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7f5}
+.ns-head__in{display:flex;align-items:center;justify-content:space-between;height:56px}
+.ns-logo{font-weight:800;color:var(--ns-ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.ns-logo i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#6366f1,#4338ca);display:inline-block}
+.ns-nav{display:flex;gap:18px;align-items:center;font-size:14px}
+.ns-nav a{color:#374151;text-decoration:none}
+.ns-get{background:var(--ns-accent);color:#fff!important;padding:9px 16px;border-radius:999px;font-weight:700;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+.ns-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 40px}
+.ns-hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.3;margin:0 0 16px;color:var(--ns-ink);letter-spacing:.01em}
+.ns-lead{font-size:17px;line-height:1.9;margin:0 0 22px;max-width:32em}
+.ns-store{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ns-accent);color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 8px 20px rgba(79,70,229,.28)}
+.ns-store:focus-visible,.ns-get:focus-visible{outline:3px solid #a5b4fc;outline-offset:3px}
+.ns-sub{font-size:13px;color:#4b5563;margin:12px 0 0}
+.ns-badges{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.ns-badges li{background:var(--ns-accent-soft);color:#3730a3;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.ns-phone{justify-self:center;width:min(280px,72vw);border-radius:34px;padding:8px;background:#111827;box-shadow:0 24px 50px rgba(30,27,75,.25)}
+.ns-phone video,.ns-phone img{display:block;width:100%;height:auto;border-radius:27px;background:#fff}
+.ns-sec{padding:48px 0;border-top:1px solid #eceefa}
+.ns-sec h2{font-size:clamp(22px,3.2vw,30px);margin:0 0 10px;color:var(--ns-ink);line-height:1.4}
+.ns-sec>p.ns-intro{margin:0 0 26px;line-height:1.9;max-width:38em}
+.ns-voice{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;padding:0;margin:0}
+.ns-voice li{background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(17,24,39,.06),0 6px 16px rgba(17,24,39,.05);line-height:1.8;font-size:15px}
+.ns-voice b{display:block;color:var(--ns-ink);margin-bottom:4px}
+.ns-feat{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin:0 0 34px}
+.ns-feat:nth-child(even){grid-template-columns:1fr 200px}
+.ns-feat:nth-child(even) figure{order:2}
+.ns-feat figure{margin:0}
+.ns-feat img{width:100%;height:auto;border-radius:18px;border:1px solid #e5e7f5;box-shadow:0 10px 24px rgba(30,27,75,.12);display:block}
+.ns-feat h3{font-size:20px;margin:0 0 8px;color:var(--ns-ink);line-height:1.5}
+.ns-feat p{margin:0 0 8px;line-height:1.9}
+.ns-new{display:inline-block;background:#fef3c7;color:#92400e;border-radius:6px;font-size:12px;font-weight:700;padding:2px 8px;margin-right:8px;vertical-align:2px}
+.ns-feat ul{margin:0;padding-left:1.2em;line-height:1.9;font-size:15px}
+.ns-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;padding:0;margin:0;counter-reset:s}
+.ns-steps li{counter-increment:s;background:#fff;border-radius:16px;padding:18px 18px 18px 58px;position:relative;line-height:1.8;box-shadow:0 1px 2px rgba(17,24,39,.06)}
+.ns-steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--ns-accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ns-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
+.ns-table th,.ns-table td{padding:12px 14px;border-bottom:1px solid #eceefa;text-align:left;line-height:1.7;vertical-align:top}
+.ns-table thead th{background:var(--ns-accent-soft);color:#3730a3;font-size:14px}
+.ns-table td:nth-child(2){font-weight:600;color:var(--ns-ink)}
+.ns-price{background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(30,27,75,.10);max-width:520px}
+.ns-price .ct-num{font-size:40px;font-weight:800;color:var(--ns-ink)}
+.ns-price p{line-height:1.9;margin:8px 0}
+.ns-faq details{background:#fff;border-radius:14px;padding:14px 18px;margin:0 0 10px;box-shadow:0 1px 2px rgba(17,24,39,.06)}
+.ns-faq summary{font-weight:700;cursor:pointer;color:var(--ns-ink);line-height:1.7;min-height:44px;display:flex;align-items:center}
+.ns-faq p{margin:10px 0 2px;line-height:1.9}
+.ns-cta{text-align:center;padding:56px 0}
+.ns-foot{border-top:1px solid #eceefa;padding:26px 0 40px;font-size:13px;color:#4b5563;line-height:2}
+.ns-foot a{color:#4338ca;margin-right:16px}
+@media (max-width:760px){
+ .ns-hero{grid-template-columns:1fr;padding:32px 0 24px;gap:28px}
+ .ns-nav a:not(.ns-get){display:none}
+ .ns-voice,.ns-steps{grid-template-columns:1fr}
+ .ns-feat,.ns-feat:nth-child(even){grid-template-columns:1fr}
+ .ns-feat:nth-child(even) figure{order:0}
+ .ns-feat figure{max-width:220px;margin:0 auto}
+ .ns-table{font-size:14px}.ns-table th,.ns-table td{padding:10px 8px}
+}
+@media (prefers-color-scheme:dark){
+ body{background:#0f1020;color:#e5e7eb}
+ .ns-head{background:rgba(15,16,32,.92);border-color:#27294a}
+ .ns-logo,.ns-hero h1,.ns-sec h2,.ns-feat h3,.ns-voice b,.ns-faq summary,.ns-price .ct-num,.ns-table td:nth-child(2){color:#e0e7ff}
+ .ns-nav a{color:#c7d2fe}.ns-sub,.ns-foot{color:#9ca3af}
+ .ns-voice li,.ns-steps li,.ns-table,.ns-price,.ns-faq details{background:#191a33}
+ .ns-sec,.ns-foot{border-color:#27294a}.ns-table th,.ns-table td{border-color:#27294a}
+ .ns-badges li,.ns-table thead th{background:#27294a;color:#c7d2fe}
+ .ns-foot a{color:#a5b4fc}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"師長のシフト表","operatingSystem":"iOS","applicationCategory":"BusinessApplication","url":"https://clawtechjp.com/nurseshift/","downloadUrl":"https://apps.apple.com/jp/app/id6808455651","inLanguage":"ja","description":"看護師長のための勤務表（シフト表）自動作成アプリ。夜勤と土日の連休だけ作る作り方、有給・祝日の休みの年間の累積、様式9の夜勤時間の確認。通信なしで動き、スタッフの情報は端末の外へ送りません。","offers":{"@type":"Offer","price":"1980","priceCurrency":"JPY","description":"月額。はじめての方は最初の2か月無料"},"publisher":{"@type":"Organization","name":"ClawTech","url":"https://clawtechjp.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"スタッフの名前や勤務表は、どこかに送られますか。","acceptedAnswer":{"@type":"Answer","text":"送りません。勤務表もスタッフの情報も、お使いの iPhone・iPad の中だけに保存します。インターネットにつながっていなくても動きます。"}},
+{"@type":"Question","name":"病院のパソコンや勤務管理システムにつなぐ必要はありますか。","acceptedAnswer":{"@type":"Answer","text":"ありません。手元の端末だけで作ります。できた表は印刷するか PDF にして共有できます。病院のシステムへ打ち込む時のために、1人ずつ大きく表示する画面があります。"}},
+{"@type":"Question","name":"日勤は自分で決めたいのですが、夜勤だけ作れますか。","acceptedAnswer":{"@type":"Answer","text":"作れます。ルールの「夜勤と土日の連休だけ作る」をオンにして作成を押すと、夜勤と、全員ぶんの土日の連休だけが入ります。空欄は1回押すと日勤、もう1回押すと休みが入ります。"}},
+{"@type":"Question","name":"有給や祝日の休みを、1年で何回取ったか分かりますか。","acceptedAnswer":{"@type":"Answer","text":"分かります。「年間の累積」で、有給・祝日の休み・夜勤などの回数を、年度の初めから人ごとに一覧にします。数える項目、年度の始まりの月、1年の目安は病棟に合わせて変えられます。"}},
+{"@type":"Question","name":"2交代と3交代のどちらに対応していますか。","acceptedAnswer":{"@type":"Answer","text":"どちらにも対応しています。勤務の種類と必要人数は病棟に合わせて決められます。"}},
+{"@type":"Question","name":"料金はいくらですか。","acceptedAnswer":{"@type":"Answer","text":"月額1,980円です。はじめての方は最初の2か月を無料でお試しいただけます。お試しの間は、すべての機能を使えます。解約は iPhone の設定のサブスクリプションからいつでもできます。"}}
+]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RZ1TP2K3N0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RZ1TP2K3N0');</script>
+</head>
+<body>
+<a class="ct-skip" href="#main">本文へ</a>
+<header class="ns-head"><div class="ns-wrap ns-head__in">
+<a class="ns-logo" href="./"><i aria-hidden="true"></i>師長のシフト表</a>
+<nav class="ns-nav" aria-label="ページ内"><a href="#features">できること</a><a href="#compare">比べる</a><a href="#price">料金</a><a href="guide.html">使い方</a><a class="ns-get" href="https://apps.apple.com/jp/app/id6808455651" data-store="header">App Store で入手</a></nav>
+</div></header>
+
+<main id="main" class="ns-wrap">
+
+<section class="ns-hero">
+<div>
+<h1>夜勤と連休はアプリが組む。<br>日勤は、師長が決める。</h1>
+<p class="ns-lead">病棟の勤務表を、手元の iPhone・iPad だけで作るアプリです。希望休を入れて「作成」を押すと、夜勤の回数や連続勤務の決まりを見て1か月分を組みます。通信なしで動き、スタッフの情報は端末の外へ送りません。</p>
+<a class="ns-store" href="https://apps.apple.com/jp/app/id6808455651" data-store="hero">App Store で入手する</a>
+<p class="ns-sub">はじめの2か月は無料。その後は月額1,980円。iPhone・iPad 対応。</p>
+<ul class="ns-badges"><li>通信なしで動く</li><li>2交代・3交代</li><li>様式9の夜勤時間を確認</li><li>印刷・PDF</li></ul>
+</div>
+<div class="ns-phone">
+<video controls muted playsinline preload="none" poster="img/demo_night_poster.jpg" width="540" height="1174" aria-label="作成を押すと夜勤と土日の連休が入り、空欄を押して日勤を入れる様子（19秒・音なし）">
+<source src="img/demo_night.mp4" type="video/mp4">
+</video>
+</div>
+</section>
+
+<section class="ns-sec" aria-labelledby="h-voice">
+<h2 id="h-voice">毎月の勤務表で、時間がかかる所</h2>
+<p class="ns-intro">希望休を写し、夜勤の回数をそろえ、連休を付け、決まりに合わない所を探して直す。この3つを、押すだけにしました。</p>
+<ul class="ns-voice">
+<li><b>土日の連休を全員に付ける</b>先に全員ぶんの土日の連休を割り当ててから、夜勤を組みます。連休が欠けた人が出たら、名前で知らせます。</li>
+<li><b>夜勤の回数と並びをそろえる</b>月の上限、連続の上限、夜勤のあとの休み、深夜と準夜の内訳を見て組みます。合わない所は一覧で出ます。</li>
+<li><b>有給や祝日の休みを数える</b>月ごとの表から、年度の初めからの回数が自動でたまります。数え直す表を別に作らなくて済みます。</li>
+</ul>
+</section>
+
+<section class="ns-sec" id="features" aria-labelledby="h-feat">
+<h2 id="h-feat">できること</h2>
+<p class="ns-intro">全部まかせる作り方と、夜勤だけまかせる作り方を、切り替え1つで選べます。</p>
+
+<div class="ns-feat">
+<figure><img src="img/31_night_only.jpg" alt="夜勤と土日の連休だけが入り、ほかは空欄の勤務表" loading="lazy" width="390" height="848"></figure>
+<div>
+<h3><span class="ns-new">新しい機能</span>夜勤と土日の連休だけ作る</h3>
+<p>日勤と休みは自分で決めたい師長のための作り方です。夜勤、夜勤のあとの休み、全員ぶんの土日の連休、希望休だけが入り、ほかは空欄で残ります。</p>
+<ul><li>空欄は1回押すと日勤、もう1回押すと休み</li><li>空欄が残っている間は、日勤の人数の不足を違反に出しません</li><li>もう一度「作成」を押しても、自分で入れたマスは残ります</li></ul>
+</div>
+</div>
+
+<div class="ns-feat">
+<figure><img src="img/33_cumulative.jpg" alt="有給・休み・夜勤・祝日の休みの回数が人ごとに並ぶ年間の累積の画面" loading="lazy" width="390" height="848"></figure>
+<div>
+<h3><span class="ns-new">新しい機能</span>年間の累積</h3>
+<p>有給、祝日の休み、夜勤などを、だれが年度の初めから何回取ったかを一覧にします。名前を押すと月ごとの内訳が出ます。</p>
+<ul><li>夏休み・代休など、病棟で足した休みは自動で列に出ます</li><li>持ち数（有給の付与日数など）を入れると「残り」が出ます</li><li>1年の目安（例: 有給5回）に届いていない人を、年度の終わりが近づくと名前で知らせます</li></ul>
+</div>
+</div>
+
+<div class="ns-feat">
+<figure><img src="img/18_after_create.jpg" alt="作成したあとの勤務表と、決まりに合わない所の件数" loading="lazy" width="390" height="848"></figure>
+<div>
+<h3>1か月分をまとめて作る</h3>
+<p>日勤も休みも全部まかせる作り方です。決まりに合わない所が残ったら「違反をまとめて直す」で、直し方の候補から選べます。</p>
+<ul><li>希望休は先に入れておくと必ず守られます。名簿も希望休も、貼り付けでまとめて取り込めます</li><li>祝日・振替休日を自動で判定。病院ごとの休日も決められます</li><li>手直しした所はもう一度作っても残り、よくある直し方は次から覚えます</li></ul>
+</div>
+</div>
+
+<div class="ns-feat">
+<figure><img src="img/13_print_preview.jpg" alt="印刷の見本" loading="lazy" width="390" height="848"></figure>
+<div>
+<h3>印刷・PDF・夜勤時間の確認</h3>
+<p>できた表はそのまま印刷するか、PDF にして共有できます。月平均夜勤時間（様式9の確認用）と、夜勤や休みの偏りの集計も付けられます。</p>
+<ul><li>病院のパソコンへ打ち込む時のために、1人ずつ大きく表示する画面があります</li><li>集計は確認用で、提出用の正式な帳票ではありません</li></ul>
+</div>
+</div>
+</section>
+
+<section class="ns-sec" aria-labelledby="h-steps">
+<h2 id="h-steps">はじめ方</h2>
+<p class="ns-intro">画面つきの説明は<a href="guide.html">使い方</a>にあります。</p>
+<ol class="ns-steps">
+<li><b>スタッフを登録</b><br>名簿を貼り付けると、まとめて入ります。夜勤ができる人・リーダー・新人に印を付けます。</li>
+<li><b>希望休を入れる</b><br>名前を押して日を選ぶか、貼り付けで取り込みます。</li>
+<li><b>「作成」を押す</b><br>数秒〜十数秒で1か月分ができます。あとはマスを押して手直しするだけです。</li>
+</ol>
+</section>
+
+<section class="ns-sec" id="compare" aria-labelledby="h-cmp">
+<h2 id="h-cmp">ほかの方法と比べる</h2>
+<p class="ns-intro">病院の勤務管理システムの代わりではなく、その手前の「下書きづくり」を軽くするアプリです。</p>
+<div class="ct-scroll-x">
+<table class="ns-table">
+<thead><tr><th scope="col"></th><th scope="col">師長のシフト表</th><th scope="col">紙・表計算ソフト</th><th scope="col">病院の勤務管理システム</th></tr></thead>
+<tbody>
+<tr><th scope="row">使い始めるまで</th><td>App Store から入れて、その日から</td><td>すぐ</td><td>病院としての導入と手続きが要る</td></tr>
+<tr><th scope="row">夜勤と連休の割り当て</th><td>押すだけで組む。夜勤だけ作ることもできる</td><td>手で組む</td><td>製品と契約による</td></tr>
+<tr><th scope="row">決まりに合わない所</th><td>一覧で出て、まとめて直せる</td><td>目で探す</td><td>製品による</td></tr>
+<tr><th scope="row">有給・祝日の休みの回数</th><td>月ごとの表から自動でたまる。項目は病棟ごとに変えられる</td><td>別の表で数える</td><td>製品による</td></tr>
+<tr><th scope="row">スタッフの情報</th><td>端末の中だけ。外へ送らない</td><td>手元</td><td>院内のシステム</td></tr>
+<tr><th scope="row">勤怠・給与との連携</th><td>なし（印刷・PDF・1人ずつ表示で写す）</td><td>なし</td><td>あり</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="ns-sec" id="price" aria-labelledby="h-price">
+<h2 id="h-price">料金</h2>
+<div class="ns-price">
+<p><span class="ct-num">1,980</span> 円／月</p>
+<p><b>はじめての方は、最初の2か月が無料です。</b>お試しの間は、すべての機能を使えます。</p>
+<p class="ct-note">1か月ごとの自動更新です。解約は iPhone・iPad の「設定」のサブスクリプションから、いつでもできます。お試しの期間中に解約すれば、料金はかかりません。</p>
+<a class="ns-store" href="https://apps.apple.com/jp/app/id6808455651" data-store="price">App Store で入手する</a>
+</div>
+</section>
+
+<section class="ns-sec ns-faq" aria-labelledby="h-faq">
+<h2 id="h-faq">よくある質問</h2>
+<details><summary>スタッフの名前や勤務表は、どこかに送られますか。</summary><p>送りません。勤務表もスタッフの情報も、お使いの iPhone・iPad の中だけに保存します。インターネットにつながっていなくても動きます。</p></details>
+<details><summary>病院のパソコンや勤務管理システムにつなぐ必要はありますか。</summary><p>ありません。手元の端末だけで作ります。できた表は印刷するか PDF にして共有できます。病院のシステムへ打ち込む時のために、1人ずつ大きく表示する画面があります。</p></details>
+<details><summary>日勤は自分で決めたいのですが、夜勤だけ作れますか。</summary><p>作れます。ルールの「夜勤と土日の連休だけ作る」をオンにして「作成」を押すと、夜勤と、全員ぶんの土日の連休だけが入ります。空欄は1回押すと日勤、もう1回押すと休みが入ります。</p></details>
+<details><summary>有給や祝日の休みを、1年で何回取ったか分かりますか。</summary><p>分かります。「年間の累積」で、有給・祝日の休み・夜勤などの回数を、年度の初めから人ごとに一覧にします。数える項目、年度の始まりの月、1年の目安は病棟に合わせて変えられます。</p></details>
+<details><summary>2交代と3交代のどちらに対応していますか。</summary><p>どちらにも対応しています。勤務の種類と必要人数は病棟に合わせて決められます。</p></details>
+<details><summary>新しい機能はいつから使えますか。</summary><p>「夜勤と土日の連休だけ作る」と「年間の累積」は、バージョン1.1.2からです。App Store の表示が1.1.2になるまでお待ちください。</p></details>
+</section>
+
+<section class="ns-cta">
+<h2 style="font-size:clamp(22px,3.2vw,30px);margin:0 0 18px;line-height:1.5">来月の勤務表から、試してみてください。</h2>
+<a class="ns-store" href="https://apps.apple.com/jp/app/id6808455651" data-store="bottom">App Store で入手する</a>
+<p class="ns-sub">はじめの2か月は無料。その後は月額1,980円。</p>
+</section>
+
+</main>
+<footer class="ns-foot"><div class="ns-wrap">
+<a href="guide.html">使い方</a><a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="https://clawtechjp.com/">運営: ClawTech</a>
+<p class="ct-note">画面は見本の病棟のものです。集計（夜勤時間・公平性・年間の累積）は確認用で、提出用の正式な帳票ではありません。お問い合わせ: info@clawtechjp.com</p>
+</div></footer>
+<script>
+document.documentElement.classList.remove('ct-no-js');
+document.querySelectorAll('a[data-store]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','site_click',{program:'nurseshift_appstore',place:a.dataset.store,transport_type:'beacon'});}catch(e){}});});
+(function(){var v=document.querySelector('.ns-phone video');if(!v)return;var done=false;v.addEventListener('play',function(){if(done)return;done=true;try{gtag('event','demo_play',{program:'nurseshift'});}catch(e){}});})();
+</script>
+</body>
+</html>
