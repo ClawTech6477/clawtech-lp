@@ -16,8 +16,12 @@
 <meta name="apple-itunes-app" content="app-id=6808455651">
 <meta name="theme-color" content="#6366f1">
 <link rel="preload" as="image" href="img/demo_night_poster.jpg" fetchpriority="high">
-<link rel="stylesheet" href="https://clawtechjp.com/ui/ct-ui.css">
 <style>
+.ct-skip{position:absolute;left:-999px;top:8px;z-index:20;background:#fff;padding:8px 12px;border-radius:8px}.ct-skip:focus{left:8px}
+.ct-num{font-variant-numeric:tabular-nums;letter-spacing:0}
+.ct-scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ct-note{font-size:12px;color:#6b7280;line-height:1.7;border-top:1px solid #e5e7f5;padding-top:12px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',Meiryo,sans-serif;-webkit-font-smoothing:antialiased}
 :root{--ns-accent:#4f46e5;--ns-accent-soft:#eef2ff;--ns-ink:#1e1b4b}
 body{margin:0;background:#fbfbfe;color:#1f2937}
 .ns-wrap{max-width:1040px;margin:0 auto;padding:0 20px}
@@ -38,6 +42,9 @@ body{margin:0;background:#fbfbfe;color:#1f2937}
 .ns-badges li{background:var(--ns-accent-soft);color:#3730a3;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
 .ns-phone{justify-self:center;width:min(280px,72vw);border-radius:34px;padding:8px;background:#111827;box-shadow:0 24px 50px rgba(30,27,75,.25)}
 .ns-phone video,.ns-phone img{display:block;width:100%;height:auto;border-radius:27px;background:#fff}
+.ns-play{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;width:100%;border-radius:27px}
+.ns-play span{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(17,24,39,.82);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap;min-height:24px}
+.ns-play:focus-visible{outline:3px solid #a5b4fc;outline-offset:3px}
 .ns-sec{padding:48px 0;border-top:1px solid #eceefa}
 .ns-sec h2{font-size:clamp(22px,3.2vw,30px);margin:0 0 10px;color:var(--ns-ink);line-height:1.4}
 .ns-sec>p.ns-intro{margin:0 0 26px;line-height:1.9;max-width:38em}
@@ -119,9 +126,7 @@ body{margin:0;background:#fbfbfe;color:#1f2937}
 <ul class="ns-badges"><li>通信なしで動く</li><li>2交代・3交代</li><li>様式9の夜勤時間を確認</li><li>印刷・PDF</li></ul>
 </div>
 <div class="ns-phone">
-<video controls muted playsinline preload="none" poster="img/demo_night_poster.jpg" width="540" height="1174" aria-label="作成を押すと夜勤と土日の連休が入り、空欄を押して日勤を入れる様子（19秒・音なし）">
-<source src="img/demo_night.mp4" type="video/mp4">
-</video>
+<button class="ns-play" type="button" aria-label="実演の動画を再生する（19秒・音なし）"><img src="img/demo_night_poster.jpg" alt="夜勤と土日の連休だけが入った勤務表の画面" width="420" height="913" fetchpriority="high"><span>▶ 動きを見る（19秒）</span></button>
 </div>
 </section>
 
@@ -238,7 +243,7 @@ body{margin:0;background:#fbfbfe;color:#1f2937}
 <script>
 document.documentElement.classList.remove('ct-no-js');
 document.querySelectorAll('a[data-store]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','site_click',{program:'nurseshift_appstore',place:a.dataset.store,transport_type:'beacon'});}catch(e){}});});
-(function(){var v=document.querySelector('.ns-phone video');if(!v)return;var done=false;v.addEventListener('play',function(){if(done)return;done=true;try{gtag('event','demo_play',{program:'nurseshift'});}catch(e){}});})();
+(function(){var b=document.querySelector('.ns-play');if(!b)return;b.addEventListener('click',function(){var v=document.createElement('video');v.controls=true;v.muted=true;v.playsInline=true;v.autoplay=true;v.width=540;v.height=1174;v.poster='img/demo_night_poster.jpg';v.setAttribute('aria-label','作成を押すと夜勤と土日の連休が入り、空欄を押して日勤を入れる様子');v.src='img/demo_night.mp4';b.replaceWith(v);v.focus();try{gtag('event','demo_play',{program:'nurseshift'});}catch(e){}});})();
 </script>
 </body>
 </html>
