@@ -170,6 +170,27 @@
   </url>
 
   <url>
+    <loc>https://clawtechjp.com/nurseshift/support.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://clawtechjp.com/nurseshift/privacy.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://clawtechjp.com/glp1-tracker/support.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
     <loc>https://clawtechjp.com/shikin/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
