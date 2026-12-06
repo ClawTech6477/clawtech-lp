@@ -1,0 +1,26 @@
+# ClawTech(クロウテック)
+
+> 中小企業・個人事業主向けに、AI導入・業務自動化・Web制作を支援する会社のサイト。自社でAIエージェントを運用している実例をもとに、導入の相談と無料の診断ツールを提供している。
+
+## 主なページ
+- [トップ(サービスの案内・料金の目安)](https://clawtechjp.com/)
+- [無料AI活用診断](https://clawtechjp.com/shindan.html)
+- [AI顧問サービス](https://clawtechjp.com/ai-komon.html)
+- [MEO対策](https://clawtechjp.com/meo.html)
+- [資金繰りの診断と解説](https://clawtechjp.com/shikin/)
+- [ブログ(AI導入・業務自動化・Web集客の解説記事)](https://clawtechjp.com/blog/)
+- [GLP-1 Tracker(英語の製品ページと解説)](https://clawtechjp.com/glp1-tracker/)
+- [師長のシフト表(看護師長向けのシフト作成アプリ)](https://clawtechjp.com/nurseshift/)
+
+## 関連サイト
+- [年収UPシミュレーター](https://nenshu.clawtechjp.com/)
+- [土地・不動産の相場チェッカー](https://souba.clawtechjp.com/)
+- [相続の診断](https://souzoku.clawtechjp.com/)
+- [くらしのアプリ棚](https://kurashi.clawtechjp.com/)
+- [Japan Local Kits(訪日客向けの英語ガイド)](https://japan.clawtechjp.com/)
+- [アプリ開発の詰まりと直し方](https://appdev.clawtechjp.com/)
+
+## 注意
+- 記事には広告(PR)を含むものがある。料金・条件は各ページの記載が正。
+- 特定商取引法に基づく表記: https://clawtechjp.com/tokushoho.html / プライバシーポリシー: https://clawtechjp.com/privacy.html
+- サイトマップ: https://clawtechjp.com/sitemap.xml
