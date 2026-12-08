@@ -19,6 +19,8 @@
 - [くらしのアプリ棚](https://kurashi.clawtechjp.com/)
 - [Japan Local Kits(訪日客向けの英語ガイド)](https://japan.clawtechjp.com/)
 - [アプリ開発の詰まりと直し方](https://appdev.clawtechjp.com/)
+- [町名別 土地相場診断](https://tochi-shindan.clawtechjp.com/)
+- [月の占い(月星座・相性・数秘術)](https://tsuki.clawtechjp.com/)
 
 ## 注意
 - 記事には広告(PR)を含むものがある。料金・条件は各ページの記載が正。
