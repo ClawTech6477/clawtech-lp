@@ -9,6 +9,8 @@
  *  data-ct-reveal                 → 画面に入ったらフェードアップ(兄弟は自動で時間差)
  *  CT.countUp(el, 1234, {unit})   → 数字のカウントアップ
  *  await CT.steps(listEl, [fn,..])→ 各段階の実処理を順に実行し、完了した行にチェックを付ける
+ *  data-ct-count="1918"           → 画面に入ったら 0 から数え上げる(HTML には最終の数字を書く)。後から足した要素は CT.count(root)
+ *  data-ct-progress               → 読了バー(.ct-readbar と組む)
  */
 (function () {
   var GSAP_URL = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js";
@@ -89,7 +91,46 @@
     });
   }
 
-  window.CT = { loadGsap: loadGsap, countUp: countUp, steps: steps, reveal: reveal, reduced: reduced, fmt: fmt };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { reveal(); });
-  else reveal();
+  /* 04 カウントアップ(属性で呼ぶ): <b data-ct-count="1918">1,918</b> — 画面に入った時に1回。HTML には最終の数字を書いておく(JS なし・reduced でもそのまま)
+     GSAP を読まずに requestAnimationFrame で動かす(数字だけのページで 25KB を読まない) */
+  function countAttr(root) {
+    var els = Array.prototype.slice.call((root || document).querySelectorAll("[data-ct-count]:not([data-ct-counted])"));
+    if (!els.length || reduced || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, to = parseFloat(el.getAttribute("data-ct-count")), dg = +(el.getAttribute("data-ct-digits") || 0);
+        var dur = +(el.getAttribute("data-ct-dur") || 900), t0 = performance.now();
+        if (!isFinite(to)) return;
+        /* 数え上げ中に幅が変わると周りがずれる(CLS)。最終の数字の幅で固定してから動かす */
+        if (!el.style.minWidth) { el.style.display = "inline-block"; el.style.minWidth = el.getBoundingClientRect().width + "px"; el.style.fontVariantNumeric = "tabular-nums"; }
+        (function tick(t) {
+          var k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = fmt(to * e, dg);
+          if (k < 1) requestAnimationFrame(tick); else el.textContent = fmt(to, dg);
+        })(t0);
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    els.forEach(function (e) { e.setAttribute("data-ct-counted", ""); io.observe(e); });
+  }
+
+  /* 11 読了バー: <div data-ct-progress class="ct-readbar"></div> — 読んだ割合ぶん上端の帯が伸びる(transform だけ) */
+  function progress() {
+    var bar = document.querySelector("[data-ct-progress]");
+    if (!bar) return;
+    var on = false;
+    var upd = function () {
+      on = false;
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0).toFixed(4) + ")";
+    };
+    addEventListener("scroll", function () { if (!on) { on = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
+  window.CT = { loadGsap: loadGsap, countUp: countUp, steps: steps, reveal: reveal, reduced: reduced, fmt: fmt, count: countAttr };
+  var boot = function () { reveal(); countAttr(); progress(); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
