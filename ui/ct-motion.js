@@ -103,6 +103,8 @@
         var el = en.target, to = parseFloat(el.getAttribute("data-ct-count")), dg = +(el.getAttribute("data-ct-digits") || 0);
         var dur = +(el.getAttribute("data-ct-dur") || 900), t0 = performance.now();
         if (!isFinite(to)) return;
+        /* 数え上げ中に幅が変わると周りがずれる(CLS)。最終の数字の幅で固定してから動かす */
+        if (!el.style.minWidth) { el.style.display = "inline-block"; el.style.minWidth = el.getBoundingClientRect().width + "px"; el.style.fontVariantNumeric = "tabular-nums"; }
         (function tick(t) {
           var k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
           el.textContent = fmt(to * e, dg);
