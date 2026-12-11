@@ -9,10 +9,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Claude Codeのスキル活用で業務エージェントを自動化する実装例">
 <meta property="og:description" content="Claude Codeの「スキル」機能を使い、業務エージェントの手順を再利用可能な形に落とし込む設計方法を解説。案件提案文の自動生成、動画運用管理の自動化など、社内実装の実例を紹介します。">
-<meta property="og:image" content="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&q=80">
+<meta property="og:image" content="https://clawtechjp.com/assets/blog-img/claude-code-skill-design-case.jpg">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://clawtechjp.com/blog/claude-code-skill-design-case.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeのスキル活用で業務エージェントを自動化する実装例", "description": "Claude Codeの「スキル」機能を使い、業務エージェントの手順を再利用可能な形に落とし込む設計方法を解説。案件提案文の自動生成、動画運用管理の自動化など、社内実装の実例を紹介します。", "image": "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&q=80", "datePublished": "2026-10-16T10:00:00+09:00", "dateModified": "2026-10-16T10:00:00+09:00", "author": {"@type": "Organization", "name": "ClawTech"}, "publisher": {"@type": "Organization", "name": "ClawTech", "logo": {"@type": "ImageObject", "url": "https://clawtechjp.com/favicon.svg"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://clawtechjp.com/blog/claude-code-skill-design-case.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Codeのスキル活用で業務エージェントを自動化する実装例", "description": "Claude Codeの「スキル」機能を使い、業務エージェントの手順を再利用可能な形に落とし込む設計方法を解説。案件提案文の自動生成、動画運用管理の自動化など、社内実装の実例を紹介します。", "image": "https://clawtechjp.com/assets/blog-img/claude-code-skill-design-case.jpg", "datePublished": "2026-10-16T10:00:00+09:00", "dateModified": "2026-10-16T10:00:00+09:00", "author": {"@type": "Organization", "name": "ClawTech"}, "publisher": {"@type": "Organization", "name": "ClawTech", "logo": {"@type": "ImageObject", "url": "https://clawtechjp.com/favicon.svg"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://clawtechjp.com/blog/claude-code-skill-design-case.html"}}</script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +62,8 @@ footer a:hover{color:var(--white)}
 @media(max-width:640px){.article-header h1{font-size:22px}.article-body h2{font-size:19px}}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfeyltk7y2");</script>
+<style data-aimg>.aimg{margin:24px 0 28px}.aimg img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:rgba(128,128,128,.12)}.aimg--hero{margin-top:8px}@media (prefers-color-scheme:dark){.aimg img{filter:brightness(.9)}}</style>
+<link rel="preload" as="image" href="/assets/blog-img/ai/claude-code-skill-design-case-hero-720.webp" imagesrcset="/assets/blog-img/ai/claude-code-skill-design-case-hero-720.webp 720w, /assets/blog-img/ai/claude-code-skill-design-case-hero-1280.webp 1280w" imagesizes="(max-width: 760px) calc(100vw - 40px), 720px" fetchpriority="high" data-aimg-preload>
 </head>
 <body>
 <nav><div class="inner"><a href="../" class="logo">Claw<span>Tech</span></a><div><a href="../#services" style="margin-right:20px">サービス</a><a href="./">ブログ</a></div></div></nav>
@@ -72,6 +74,8 @@ footer a:hover{color:var(--white)}
 <div class="meta">2026年10月16日 ・ 読了目安 8分</div>
 </div>
 <div class="article-body">
+<figure class="aimg aimg--hero" data-aimg><img src="/assets/blog-img/ai/claude-code-skill-design-case-hero-1280.webp" srcset="/assets/blog-img/ai/claude-code-skill-design-case-hero-720.webp 720w, /assets/blog-img/ai/claude-code-skill-design-case-hero-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" width="1280" height="720" alt="スキル設計を行うIT consultantの横顔" fetchpriority="high" decoding="async"></figure>
+
 <p>「Claude Codeのスキル活用法」が技術コミュニティで話題になっています。はてなホットエントリでも言及され、実装者による導入事例が出始めている段階です。スキル機能自体は目新しい概念ではなく、要は「AIエージェントに毎回同じ指示を書き直させない」ための手順の再利用化です。ClawTechでは、社内の営業・SNS運用などの定型業務をAIエージェントに任せる中で、このスキル化の考え方を実際に使っています。本記事では、その設計の考え方と具体的な実装例を紹介します。</p>
 
 <h2>スキル化とは何か。単発のプロンプトと再利用可能な手順の違い</h2>
@@ -109,6 +113,8 @@ footer a:hover{color:var(--white)}
 
 <h2>スキル設計を始める際の注意点</h2>
 <p>スキル化は便利な一方、何でもスキルにしてしまうと管理対象が増え、却って保守コストが上がります。実際に導入する際は、以下の点を優先的に確認することをおすすめします。</p>
+<figure class="aimg" data-aimg><img src="/assets/blog-img/ai/claude-code-skill-design-case-s3-1280.webp" srcset="/assets/blog-img/ai/claude-code-skill-design-case-s3-720.webp 720w, /assets/blog-img/ai/claude-code-skill-design-case-s3-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" width="1280" height="720" alt="スキル設計の注意点を確認する男性" loading="lazy" decoding="async"></figure>
+
 <ul>
 <li><strong>頻度の高い定型業務から着手する:</strong> 週1回未満の業務をスキル化しても投資回収が遅くなります。</li>
 <li><strong>判断基準を数値化できる業務を優先する:</strong> 「なんとなく良さそう」で判断している業務は、先に基準を言語化する工程が必要です。</li>
