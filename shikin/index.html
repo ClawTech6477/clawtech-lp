@@ -548,6 +548,7 @@ const EFFECTIVE_EPC = {
   factorplan: 460,  // s00000023181001 実測 確定率100%
   labol:      570,  // s00000018733008 実測 含意CVR25%のため上限20%で丸め(3000x0.2x0.95)
   paytner:    488,  // s00000021957001 実測 EPC570.93x確定率85.39%(2026-11-24 年収診断から移動。請求書の先払いなのでこちらが筋)
+  p26871001: null,              // 未計測
 };
 
 const AFFILIATE_URLS = {
@@ -557,6 +558,7 @@ const AFFILIATE_URLS = {
   factorplan: "https://px.a8.net/svt/ejp?a8mat=4B8B4P+DSJLM2+4YV6+64C3L", // s00000023181001 ファクタープラン(確定率100%/実効EPC460円)
   labol:      "https://px.a8.net/svt/ejp?a8mat=4BAB1A+37I6GA+40JM+1BN3TU",      // s00000018733008 ラボル(新規会員登録¥3,000/個人事業主・少額特化)
   paytner:    "https://px.a8.net/svt/ejp?a8mat=4BGS12+3XP92I+4PF6+5YZ77",      // s00000021957001 ペイトナー(フリーランス・個人事業主向けの請求書先払い)
+  p26871001: "https://px.a8.net/svt/ejp?a8mat=4BILT0+FK8ZCA+5RC6+5YJRM",      // s00000026871001
 };
 
 // A8インプレッションピクセル。nenshuの反省(ページ最下部に無条件設置→imp=全PVで
