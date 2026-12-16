@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /gachafinder/stores.json
+Disallow: /gachafinder/catalog.json
 
 Sitemap: https://clawtechjp.com/sitemap.xml
