@@ -1780,28 +1780,28 @@ footer {
     <div class="results-sub" data-aos="fade-up" data-aos-delay="80">※ 4週間使用後の自社アンケート調査より</div>
     <div class="stats-grid">
       <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
-        <div class="stat-num"><span class="count" data-target="97">0</span><span class="stat-unit">%</span></div>
+        <div class="stat-num"><span class="count" data-target="97">97</span><span class="stat-unit">%</span></div>
         <div class="stat-label">潤いの改善を実感</div>
         <div class="stat-stars">
           <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
         </div>
       </div>
       <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
-        <div class="stat-num"><span class="count" data-target="89">0</span><span class="stat-unit">%</span></div>
+        <div class="stat-num"><span class="count" data-target="89">89</span><span class="stat-unit">%</span></div>
         <div class="stat-label">くすみの改善を実感</div>
         <div class="stat-stars">
           <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
         </div>
       </div>
       <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
-        <div class="stat-num"><span class="count" data-target="50000">0</span><span class="stat-unit">+</span></div>
+        <div class="stat-num"><span class="count" data-target="50000">50,000</span><span class="stat-unit">+</span></div>
         <div class="stat-label">累計購入者数</div>
         <div class="stat-stars">
           <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
         </div>
       </div>
       <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
-        <div class="stat-num"><span class="count" data-target="4">0</span><span class="stat-unit">.8</span></div>
+        <div class="stat-num"><span class="count" data-target="4">4</span><span class="stat-unit">.8</span></div>
         <div class="stat-label">平均レビュースコア（5点満点）</div>
         <div class="stat-stars">
           <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
@@ -2174,6 +2174,13 @@ function countUp(el) {
 // Trigger count-up when stats section comes into view
 const statsSection = document.getElementById('results');
 let counted = false;
+// 元の文字は最終の値(JavaScript を動かさない読み手・AI の検索にも正しい数字を見せる)。動かせる時だけ 0 から数える
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (statsSection && 'IntersectionObserver' in window && !reduceMotion) {
+  document.querySelectorAll('.count').forEach(el => { el.textContent = '0'; });
+} else {
+  counted = true;
+}
 const observer = new IntersectionObserver((entries) => {
   if (entries[0].isIntersecting && !counted) {
     counted = true;
