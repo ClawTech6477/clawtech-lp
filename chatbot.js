@@ -20,7 +20,7 @@
       app: {
         name: 'アプリ開発',
         price: '¥198,000〜（買い切り）',
-        maintenance: '¥10,000/月〜',
+        maintenance: '¥9,900/月〜',
         keywords: /アプリ|app|ios|android|スマホ|システム|管理/i
       },
       automation: {
