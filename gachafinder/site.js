@@ -156,6 +156,10 @@
       stores().then(function (all) {
         var ws = v.split(/\s+/).map(key).filter(Boolean);
         var hit = all.filter(function (s) { var h = key([s.name, s.chain, s.station, s.address, enNames[s.id] || ""].join(" ")); return ws.every(function (w) { return h.indexOf(w) >= 0; }); });
+        // 英語は語の頭で当たる物を先に(「Osaka」で Nakanosakae が先頭に来ていた 12/20)
+        var raw = v.toLowerCase().split(/\s+/).filter(Boolean);
+        var sc = function (s) { var t = " " + (enNames[s.id] || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") + " " + (s.name || "").toLowerCase(); return raw.reduce(function (a, w) { return a + (t.indexOf(" " + w) >= 0 ? 1 : 0); }, 0); };
+        if (EN) hit = hit.map(function (s) { return [sc(s), s]; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; });
         ql.innerHTML = hit.slice(0, 30).map(function (s) { return row(s); }).join("") + (hit.length > 30 ? '<li class="g-k">' + T.more(hit.length - 30) + "</li>" : "") + (hit.length ? "" : '<li class="g-k">' + T.none + "</li>");
         ql.hidden = false; markOpen(ql);
       });
