@@ -1,7 +1,9 @@
-/* ガチャファインダーのサイト: 営業中の表示・近くの売り場(この端末の中だけで計算)・検索・外へのリンクの計測 */
+/* ガチャファインダーのサイト: 営業中の表示・近くの売り場(この端末の中だけで計算)・検索・外へのリンクの計測
+   競合の実測: data/research/gacha_finder/site_refs/README.md(足した物: いま営業中の数・営業中だけの絞り込み・メーカーで絞る・開店まであと何日・数の棒の伸び・頭の影) */
 (function () {
   "use strict";
   var root = document.documentElement; root.classList.remove("ct-no-js");
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var base = (document.querySelector('link[rel="canonical"]') || {}).href || location.href;
   var dataUrl = "https://clawtechjp.com/gachafinder/stores.json";
 
@@ -21,19 +23,94 @@
   function markOpen(scope) {
     (scope || document).querySelectorAll(".g-store[data-h]").forEach(function (li) {
       var s = openText(li.getAttribute("data-h")), el = li.querySelector(".g-open");
+      li.classList.toggle("is-open-now", !!(s && s.open));
       if (!s || !el) return; el.textContent = s.t; el.className = "g-open " + (s.open ? "is-open" : "is-closed");
     });
   }
   markOpen();
 
+  // いま営業中の数(営業時間が1つの時間で書かれた店だけを数える)
+  var on = document.getElementById("open-now");
+  if (on) {
+    try {
+      var tally = JSON.parse(on.getAttribute("data-hours") || "{}"), n = 0;
+      Object.keys(tally).forEach(function (h) { var s = openText(h); if (s && s.open) n += tally[h]; });
+      var d = new Date(Date.now() + 540 * 60000), at = document.getElementById("open-at");
+      if (at) at.textContent = "(" + d.getUTCHours() + ":" + ("0" + d.getUTCMinutes()).slice(-2) + " 時点)";
+      on.textContent = n.toLocaleString("ja-JP");
+      if (window.CT && CT.countUp && !reduced) CT.countUp(on, n);
+    } catch (e) { on.textContent = "—"; }
+  }
+
+  // 「いま営業中だけ」
+  document.querySelectorAll("[data-only-open]").forEach(function (b) {
+    var note = b.parentNode.querySelector("[data-only-note]");
+    b.addEventListener("click", function () {
+      var onx = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", onx ? "true" : "false");
+      markOpen(); root.classList.toggle("is-only-open", onx);
+      document.querySelectorAll(".g-city").forEach(function (sec) { sec.classList.toggle("is-empty", !sec.querySelector(".g-store.is-open-now")); });
+      var shown = document.querySelectorAll("main .g-store.is-open-now").length;
+      if (note) note.textContent = onx ? "営業中 " + shown + "店(営業時間が1つの時間で書かれた店だけ)" : "";
+      if (window.gtag) gtag("event", "only_open", { on: onx, transport_type: "beacon" });
+    });
+  });
+
+  // メーカーで絞る(新作)
+  var mk = document.querySelectorAll("[data-maker].g-tog");
+  mk.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var onx = b.getAttribute("aria-pressed") !== "true";
+      mk.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      if (onx) b.setAttribute("aria-pressed", "true");
+      var m = onx ? b.getAttribute("data-maker") : null;
+      document.querySelectorAll(".g-cards .g-card").forEach(function (c) { c.classList.toggle("is-hidden", !!m && c.getAttribute("data-maker") !== m); });
+      document.querySelectorAll(".g-month").forEach(function (sec) { sec.classList.toggle("is-hidden", !sec.querySelector(".g-card:not(.is-hidden)")); });
+    });
+  });
+
+  // 開店まであと何日(日本の日付で数える)
+  var today = new Date(Date.now() + 540 * 60000).toISOString().slice(0, 10);
+  document.querySelectorAll("[data-open]").forEach(function (c) {
+    var el = c.querySelector("[data-left]"); if (!el) return;
+    var days = Math.round((Date.parse(c.getAttribute("data-open")) - Date.parse(today)) / 86400000);
+    el.textContent = days > 0 ? "あと" + days + "日" : days === 0 ? "今日 開店" : "開店済み";
+  });
+
+  // 数の棒: 画面に入ったら伸ばす
+  if (!reduced && "IntersectionObserver" in window) {
+    root.classList.add("g-anim");
+    var bio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); bio.unobserve(en.target); } }); }, { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll(".g-bars").forEach(function (b) { bio.observe(b); });
+  }
+
+  // 頭: スクロールしたら影
+  var head = document.querySelector(".g-head");
+  if (head) { var sc = function () { head.classList.toggle("is-scrolled", scrollY > 8); }; addEventListener("scroll", sc, { passive: true }); sc(); }
+
   var cache = null;
   function stores() { return cache ? Promise.resolve(cache) : fetch(dataUrl).then(function (r) { return r.json(); }).then(function (j) { cache = j.items || []; return cache; }); }
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var IC_T = '<svg class="g-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M8.5 13h.01M15.5 13h.01"/></svg>';
+  var IC_C = '<svg class="g-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var IC_P = '<svg class="g-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  var ALIAS = { gashacoco: ["ガシャココ"], "ガチャガチャの森": ["Pon!", "ガチャの森"] };
+  function dname(s) {   // 店名にチェーンの名(か別名)が無い時だけ前に付ける(build.py の dname と同じ)
+    var n = s.name || "", c = s.chain || "";
+    if (!c || /^独立/.test(c) || c === "不明") return n;
+    var base = c.replace(/[(（].*?[)）]/g, "").trim(), keys = [base, c].concat(ALIAS[base] || []);
+    var inner = /[(（](.*?)[)）]/.exec(c); if (inner) keys.push(inner[1]);
+    var flat = n.replace(/[\s\u3000]/g, "").toLowerCase();
+    return keys.some(function (k) { return k && flat.indexOf(k.replace(/\s/g, "").toLowerCase()) >= 0; }) ? n : base + " " + n;
+  }
   function row(s, dist) {
     var q = s.approx ? s.address : s.lat + "," + s.lng;
-    return '<li class="g-store" data-h="' + esc(s.hours) + '"><div class="g-store__top"><b>' + esc(s.name) + "</b>" + (dist != null ? '<span class="g-dist">' + (dist < 1000 ? Math.round(dist) + "m" : (dist / 1000).toFixed(1) + "km") + "</span>" : "") +
-      '<span class="g-open"></span></div><div class="g-k">' + esc(s.address) + '</div><div class="g-k">' + esc(s.station) + (s.station && s.hours ? " ・ " : "") + esc(s.hours) +
-      '</div><div class="g-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(q) + '" rel="noopener" data-out="gmap">地図で開く</a>' + (s.url ? '<a href="' + esc(s.url) + '" rel="noopener nofollow" data-out="chain">店のページ</a>' : "") + "</div></li>";
+    var m = /^(.+?駅)\s*徒歩約(\d+)分/.exec(s.station || "");
+    var sta = m ? '<span class="g-walk">' + IC_T + esc(m[1]) + ' 徒歩<b class="ct-num">' + m[2] + "</b>分</span>" : (s.station ? '<span class="g-walk">' + IC_T + esc(s.station) + "</span>" : "");
+    var ch = s.chain && !/^独立/.test(s.chain) && s.chain !== "不明" ? '<span class="g-chain">' + esc(s.chain) + "</span>" : "";
+    return '<li class="g-store" data-h="' + esc(s.hours) + '"><div class="g-store__top"><b>' + esc(dname(s)) + "</b>" + (dist != null ? '<span class="g-dist">' + (dist < 1000 ? Math.round(dist) + "m" : (dist / 1000).toFixed(1) + "km") + "</span>" : "") +
+      '<span class="g-open"></span></div><div class="g-store__meta">' + sta + (s.hours ? '<span class="g-hours">' + IC_C + esc(s.hours) + "</span>" : "") + ch + '</div><div class="g-k">' + esc(s.address) +
+      '</div><div class="g-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(q) + '" rel="noopener" data-out="gmap">' + IC_P + "地図で開く</a>" + (s.url ? '<a href="' + esc(s.url) + '" rel="noopener nofollow" data-out="chain">店のページ</a>' : "") + "</div></li>";
   }
   function meters(a, b, c, d) { var r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.sqrt(x * x + y * y) * 6371000; }
 
@@ -41,6 +118,7 @@
   if (btn && list) btn.addEventListener("click", function () {
     if (!navigator.geolocation) { note.textContent = "このブラウザでは今いる場所が使えません。下の欄で地名や駅をさがしてください。"; return; }
     btn.disabled = true; note.textContent = "今いる場所を確かめています…";
+    list.innerHTML = [0, 1, 2].map(function () { return '<li class="g-skel ct-skeleton" aria-hidden="true"></li>'; }).join(""); list.hidden = false;
     navigator.geolocation.getCurrentPosition(function (p) {
       stores().then(function (all) {
         var la = p.coords.latitude, lo = p.coords.longitude;
@@ -50,7 +128,7 @@
         note.textContent = near.length && near[0][0] > 30000 ? "近くに載っている売り場がありません(いちばん近い順に10店)。" : "今いる場所から近い順に10店(直線の距離)。";
         btn.disabled = false; if (window.gtag) gtag("event", "near_search", { transport_type: "beacon" });
       }).catch(function () { note.textContent = "店の一覧を読めませんでした。時間をおいてもう一度押してください。"; btn.disabled = false; });
-    }, function () { note.textContent = "今いる場所が使えませんでした。下の欄で地名や駅をさがしてください。"; btn.disabled = false; }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 120000 });
+    }, function () { note.textContent = "今いる場所が使えませんでした。下の欄で地名や駅をさがしてください。"; btn.disabled = false; list.hidden = true; list.innerHTML = ""; }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 120000 });
   });
 
   var qi = document.getElementById("q"), ql = document.getElementById("q-list"), timer;
