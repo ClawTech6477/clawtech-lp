@@ -501,6 +501,7 @@ a.hero-sec{display:inline-flex;align-items:center;font-size:15px;color:rgba(255,
 .svc-i{background:var(--white);border-radius:14px;box-shadow:0 1px 3px rgba(16,37,76,.07);}
 .svc-i summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;min-height:64px;}
 .svc-i summary::-webkit-details-marker{display:none;}
+.svc-ic{width:48px;height:48px;flex:none;border-radius:12px}.svc-i summary .svc-name{flex:1;min-width:0}
 .svc-i summary::after{content:'+';font-size:22px;color:var(--ink3);flex-shrink:0;width:20px;text-align:center;}
 .svc-i[open] summary::after{content:'−';}
 .svc-name{font-size:18px;font-weight:700;line-height:1.45;}
@@ -510,6 +511,8 @@ a.hero-sec{display:inline-flex;align-items:center;font-size:15px;color:rgba(255,
 .svc-body li{padding-left:16px;position:relative;}
 .svc-body li::before{content:'';position:absolute;left:0;top:.75em;width:6px;height:6px;border-radius:50%;background:var(--gold);}
 .work3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.w3-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;margin:0 0 12px;background:#eef2f8}
+.w3-img--icon{display:grid;place-items:center;background:linear-gradient(135deg,#e8f0fe,#f3ecff)}.w3-img--icon img{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 16px rgba(16,37,76,.18)}
 .w3{display:flex;flex-direction:column;gap:6px;padding:22px;background:var(--white);border-radius:14px;box-shadow:0 1px 3px rgba(16,37,76,.07);transition:box-shadow .15s,transform .15s;}
 .w3:hover{box-shadow:0 8px 24px rgba(16,37,76,.12);transform:translateY(-2px);}
 .w3-tag{font-size:12px;font-weight:700;color:var(--gold-dk);letter-spacing:.04em;}
@@ -664,23 +667,23 @@ label.fl{font-size:14px;}
     <h2 class="sh">サービス</h2>
     <div class="svc">
       <details class="svc-i">
-        <summary><span class="svc-name">LP・ランディングページ制作</span><span class="svc-price ct-num">¥98,000〜<small>最短7営業日</small></span></summary>
+        <summary><img class="svc-ic" src="/img/svc/lp.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">LP・ランディングページ制作</span><span class="svc-price ct-num">¥98,000〜<small>最短7営業日</small></span></summary>
         <ul class="svc-body"><li>スマホ対応・SEOの基本設定・GA4計測を最初から込み</li><li>問い合わせフォーム、LINE予約ボタンなど行動につながる部品を設置</li><li>文章や写真が無くても、構成・文章・画像からお手伝いします</li></ul>
       </details>
       <details class="svc-i">
-        <summary><span class="svc-name">業務自動化・AIエージェント導入</span><span class="svc-price ct-num">¥98,000〜<small>2〜4週間</small></span></summary>
+        <summary><img class="svc-ic" src="/img/svc/auto.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">業務自動化・AIエージェント導入</span><span class="svc-price ct-num">¥98,000〜<small>2〜4週間</small></span></summary>
         <ul class="svc-body"><li>メールの仕分け・返信の下書き、営業フォローの自動送信</li><li>毎週・毎月の集計とレポートを自動で作成</li><li>社内のPCで動くAIを使う構成も選べ、毎月のAPI代を抑えられます</li></ul>
       </details>
       <details class="svc-i">
-        <summary><span class="svc-name">iOS / Androidアプリ開発</span><span class="svc-price ct-num">¥198,000〜<small>買い切り・4〜8週間</small></span></summary>
+        <summary><img class="svc-ic" src="/img/svc/app.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">iOS / Androidアプリ開発</span><span class="svc-price ct-num">¥198,000〜<small>買い切り・4〜8週間</small></span></summary>
         <ul class="svc-body"><li>予約・会員証・記録系のアプリをiPhoneとAndroidの両方で</li><li>App Storeへの申請まで代行します</li><li>保守は必要な方だけ、月額¥9,900〜</li></ul>
       </details>
       <details class="svc-i">
-        <summary><span class="svc-name">Googleマップ集客(MEO)・口コミ返信</span><span class="svc-price ct-num">¥20,000/月<small>税込・縛りなし</small></span></summary>
+        <summary><img class="svc-ic" src="/img/svc/meo.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">Googleマップ集客(MEO)・口コミ返信</span><span class="svc-price ct-num">¥20,000/月<small>税込・縛りなし</small></span></summary>
         <ul class="svc-body"><li>毎週、口コミの返信案と投稿を下書き。出すのはお店がOKした物だけ</li><li>毎月、表示・電話・ルート検索の数と、近くの3店との差を1枚で報告</li><li>パスワードは不要(Googleの管理者の招待だけ)・<a href="/meo.html">内容と始め方を見る</a></li></ul>
       </details>
       <details class="svc-i">
-        <summary><span class="svc-name">AI営業代行</span><span class="svc-price ct-num">¥29,800/月〜<small>初期費用0円・最短5日</small></span></summary>
+        <summary><img class="svc-ic" src="/img/svc/sales.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">AI営業代行</span><span class="svc-price ct-num">¥29,800/月〜<small>初期費用0円・最短5日</small></span></summary>
         <ul class="svc-body"><li>見込み客のリスト作りからアポ設定まで、新規の獲得をまとめて代行</li><li>大手の営業代行の1/5以下の月額で始められます</li><li><a href="/sales/">内容と料金を見る</a></li></ul>
       </details>
     </div>
@@ -693,16 +696,19 @@ label.fl{font-size:14px;}
     <h2 class="sh">実績</h2>
     <div class="work3">
       <a class="w3" href="https://clawtechjp.com/karute-app/">
+        <img class="w3-img" src="/img/work/karute.webp" width="600" height="467" loading="lazy" alt="カルテ帖の顧客カルテの画面">
         <span class="w3-tag">自社アプリ</span><span class="w3-name">カルテ帖</span>
         <span class="w3-desc">美容・医療サロン向けの顧客管理。カルテ・来店履歴・写真を1つに。複数店舗に対応。</span>
         <span class="w3-meta ct-num">iOS / Android ・ ¥198,000（買い切り）</span>
       </a>
       <a class="w3" href="https://apps.apple.com/jp/app/id6791222940" target="_blank" rel="noopener">
+        <span class="w3-img w3-img--icon"><img src="/img/work/glp1.webp" width="96" height="96" loading="lazy" alt="GLP-1トラッカーのアプリのアイコン"></span>
         <span class="w3-tag">自社アプリ・公開中</span><span class="w3-name">GLP-1トラッカー</span>
         <span class="w3-desc">体重・副作用・投与のタイミングを記録して、グラフで見られる記録アプリ。</span>
         <span class="w3-meta">iOS ・ App Storeで見る</span>
       </a>
       <a class="w3" href="https://clawtechjp.com/works/beauty.html" target="_blank" rel="noopener">
+        <img class="w3-img" src="/img/work/beauty.webp" width="600" height="373" loading="lazy" alt="美容サロンのLPのデモの最初の画面">
         <span class="w3-tag">LPデモ</span><span class="w3-name">美容サロンのLP</span>
         <span class="w3-desc">LINE予約ボタンを常に表示し、最初の画面で強みが伝わる構成。</span>
         <span class="w3-meta ct-num">LP制作 ¥98,000〜 ・ デモを見る</span>

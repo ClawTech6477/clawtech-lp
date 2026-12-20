@@ -45,6 +45,19 @@
 .mo-facts b{display:block;font-size:clamp(.92rem,3.9vw,1.4rem);line-height:1.25;white-space:nowrap}
 .mo-facts span{font-size:.72rem;color:var(--ct-text-2);white-space:nowrap;display:block}
 @media (max-width:420px){.mo-facts{grid-template-columns:1fr;gap:8px}.mo-facts div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px}.mo-facts b{font-size:1.02rem}.mo-facts span{font-size:.78rem}}
+.mo-band{position:relative;margin:0;overflow:hidden}
+.mo-band img{display:block;width:100%;height:clamp(220px,42vw,420px);object-fit:cover}
+.mo-band figcaption{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,4vw,32px) clamp(16px,6vw,64px);color:#fff;font-size:clamp(.95rem,2.6vw,1.3rem);line-height:1.6;background:linear-gradient(transparent,rgba(0,0,0,.66))}
+.mo-band b{color:#fff}
+.mo-pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}
+.mo-pics figure{margin:0;position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--ct-shadow-1)}
+.mo-pics img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
+.mo-pics figcaption{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);color:#1f2937;font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.mo-visual{position:relative;display:grid;justify-items:center}
+.mo-phone{width:min(260px,70vw);height:auto;filter:drop-shadow(0 18px 30px rgba(11,42,34,.18))}
+.mo-visual .mo-mail{width:100%;margin-top:-90px;position:relative}
+@media (min-width:900px){.mo-visual{justify-items:end;padding-bottom:20px}.mo-phone{width:300px;margin-right:30px}.mo-visual .mo-mail{width:78%;position:absolute;left:0;bottom:0;margin:0}}
+.mo-shot{display:block;width:100%;max-width:520px;height:auto;margin:12px 0 0;border-radius:16px}
 .mo-mail{background:var(--ct-surface);border-radius:22px;box-shadow:var(--ct-shadow-2);padding:clamp(16px,4vw,24px);display:grid;gap:12px}
 .mo-mail__top{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--ct-text-2)}
 .mo-review{background:var(--ct-surface-2);border-radius:14px;padding:12px 14px;font-size:.9rem;line-height:1.7}
@@ -125,16 +138,29 @@
    <div><b>パスワード不要</b><span>招待するだけ</span></div>
   </div>
  </div>
+ <div class="mo-visual">
+ <img class="mo-phone" src="/img/meo/map_mock.svg" width="360" height="640" alt="地図アプリで、お店の札と口コミへのオーナーの返信が見えている画面の見本" fetchpriority="high">
  <div class="mo-mail" aria-label="毎週届く返信案のメールの見本">
   <div class="mo-mail__top"><span>今週の返信案(2件)</span><span>※イメージ</span></div>
   <div class="mo-review"><small>★★★★★ 3日前の口コミ</small>ランチの日替わりがおいしかったです。お店の方も感じがよくて、また来ます。</div>
   <div class="mo-reply">うれしいお言葉をありがとうございます。日替わりは毎朝その日の仕入れで決めています。またのお越しを、スタッフ一同お待ちしております。</div>
   <div class="mo-ok"><span>OK(このまま出す)</span><span>直してほしい</span></div>
  </div>
+ </div>
 </div></section>
+
+<figure class="mo-band">
+ <img src="/img/meo/street-1200.webp" srcset="/img/meo/street-720.webp 720w, /img/meo/street-1200.webp 1200w" sizes="100vw" width="1200" height="675" loading="lazy" alt="夕方の街で、スマホの地図を見ながら歩く人">
+ <figcaption>近くで探す人は、<b>地図で店を選んでいます</b>。口コミの数と返信、写真、営業時間の正しさで差がつきます。</figcaption>
+</figure>
 
 <section class="ct-section"><div class="ct-container">
  <h2 class="mo-sec-h" data-ct-reveal>MEO を頼んだお店の、よくある不満</h2>
+ <div class="mo-pics" data-ct-reveal>
+  <figure><img src="/img/meo/hero_cafe-720.webp" srcset="/img/meo/hero_cafe-720.webp 720w, /img/meo/hero_cafe-1200.webp 1200w" sizes="(min-width:900px) 520px, 100vw" width="720" height="540" loading="lazy" alt="カフェのカウンターでスマホを見る店主"><figcaption>飲食店・カフェ</figcaption></figure>
+  <figure><img src="/img/meo/salon-720.webp" srcset="/img/meo/salon-720.webp 720w, /img/meo/salon-1200.webp 1200w" sizes="(min-width:900px) 520px, 100vw" width="720" height="540" loading="lazy" alt="美容室で口コミを確かめる店主"><figcaption>美容室・サロン</figcaption></figure>
+ </div>
+
  <p class="mo-sec-lead" data-ct-reveal>運用代行を頼んだお店のレビューや相談で、よく見る声です。それぞれに、こう答えます。</p>
  <div class="mo-pains">
   <div class="mo-pain" data-ct-reveal><q>先月より下がったと言われても、何が起きているのか分からない</q><p>毎月、<b>表示・電話・ルート検索</b>の数を前の月と並べ、上がった・下がった理由と、次の月にやることを1枚にします。</p></div>
@@ -191,6 +217,7 @@
   <li data-ct-reveal><h3>下のフォームから申し込む</h3><p>メールアドレスと、お店の Googleマップのページの URL を入れて送ってください。まずは無料で、今の見え方と近くの3店との差を1枚にしてお送りします(2営業日以内)。ここで決めなくて大丈夫です。</p></li>
   <li data-ct-reveal><h3>こちらを「管理者」として招待する</h3><p>始めると決めたら、お送りするメールアドレスを、お店の Google ビジネスプロフィールに招待してください。パスワードは要りません。</p>
    <ol><li>Google で店名を検索するか、Googleマップのアプリで、お店のビジネス プロフィールを開く</li><li>︙(その他)→ <kbd>ビジネス プロフィールの設定</kbd> → <kbd>ユーザーとアクセス権</kbd></li><li>左上の <kbd>+</kbd>(追加)→ メールアドレスを入れる → アクセスで <kbd>管理者</kbd> → <kbd>招待</kbd></li></ol>
+   <img class="mo-shot" src="/img/meo/invite_mock.svg" width="520" height="300" loading="lazy" alt="ユーザーとアクセス権で、メールアドレスを入れて管理者を選び招待を押す画面の見本">
    <p style="margin-top:8px">パソコンで出てこない時は、Googleマップのアプリから同じ手順でできます。新しく足した管理者は、Googleの決まりで7日ほど一部の操作ができないため、最初の週は下書きと点検から始めます。</p></li>
   <li data-ct-reveal><h3>最初の点検(3日以内)</h3><p>お店の情報の食い違い・足りない写真・返信していない口コミを洗い出し、直す順番をお送りします。直すのは、OKをいただいてからです。</p></li>
   <li data-ct-reveal><h3>毎週月曜: 返信案と投稿案が届く</h3><p>メールで届いた案に「OK」と返すだけで出ます。直したい所は、そのまま返信に書いてください。</p></li>

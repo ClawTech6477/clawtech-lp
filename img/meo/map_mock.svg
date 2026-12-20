@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640" role="img" aria-label="地図アプリで、お店の札と口コミへのオーナーの返信が見えている画面の見本(イメージ)">
+<defs>
+ <clipPath id="sc"><rect x="14" y="14" width="332" height="612" rx="34"/></clipPath>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0b2a22" flood-opacity=".18"/></filter>
+ <filter id="sh2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".25"/></filter>
+</defs>
+<rect x="4" y="4" width="352" height="632" rx="42" fill="#1c2330"/>
+<g clip-path="url(#sc)" font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+ <rect x="14" y="14" width="332" height="612" fill="#eef1ea"/>
+ <!-- 地図 -->
+ <path d="M14 210 C90 190 140 240 220 220 S330 170 346 190 L346 250 C300 240 240 280 170 270 S60 250 14 268Z" fill="#a9d3f0"/>
+ <rect x="230" y="60" width="96" height="86" rx="12" fill="#cfe8c2"/>
+ <rect x="34" y="300" width="80" height="60" rx="10" fill="#cfe8c2"/>
+ <g stroke="#fff" stroke-linecap="round">
+  <path d="M14 120 L346 150" stroke-width="14"/><path d="M120 14 L150 400" stroke-width="12"/>
+  <path d="M14 330 L346 300" stroke-width="10"/><path d="M260 14 L300 400" stroke-width="9"/>
+  <path d="M14 60 L200 90" stroke-width="6"/><path d="M60 14 L40 400" stroke-width="6"/>
+ </g>
+ <g stroke="#f5d48a" stroke-linecap="round"><path d="M14 120 L346 150" stroke-width="6"/></g>
+ <!-- 検索の欄 -->
+ <rect x="28" y="40" width="304" height="44" rx="22" fill="#fff" filter="url(#sh)"/>
+ <circle cx="52" cy="62" r="7" fill="none" stroke="#5f6368" stroke-width="2.4"/><path d="M57 67 L63 73" stroke="#5f6368" stroke-width="2.4" stroke-linecap="round"/>
+ <text x="74" y="67" font-size="14" fill="#5f6368">近くのカフェ</text>
+ <!-- 近くの店(灰色のピン) -->
+ <g fill="#9aa0a6" filter="url(#sh2)">
+  <path d="M76 168 a10 10 0 1 1 20 0 c0 8 -10 18 -10 18 s-10 -10 -10 -18z"/>
+  <path d="M206 300 a10 10 0 1 1 20 0 c0 8 -10 18 -10 18 s-10 -10 -10 -18z"/>
+  <path d="M286 110 a10 10 0 1 1 20 0 c0 8 -10 18 -10 18 s-10 -10 -10 -18z"/>
+ </g>
+ <!-- あなたのお店(赤いピン) -->
+ <g filter="url(#sh2)">
+  <path d="M168 150 a17 17 0 1 1 34 0 c0 14 -17 30 -17 30 s-17 -16 -17 -30z" fill="#e8453c"/>
+  <circle cx="185" cy="150" r="6.5" fill="#fff"/>
+ </g>
+ <rect x="138" y="186" width="94" height="26" rx="13" fill="#fff" filter="url(#sh2)"/>
+ <text x="185" y="204" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">あなたのお店</text>
+ <!-- 下の札 -->
+ <rect x="14" y="356" width="332" height="290" rx="22" fill="#fff" filter="url(#sh)"/>
+ <rect x="160" y="366" width="40" height="5" rx="2.5" fill="#dadce0"/>
+ <text x="32" y="400" font-size="19" font-weight="800" fill="#1f2937">こもれび珈琲店</text>
+ <text x="32" y="424" font-size="13" fill="#3c4043">4.6</text>
+ <g fill="#fbbc04"><path d="M60 414 l2.6 5.3 5.8.8 -4.2 4.1 1 5.8 -5.2 -2.7 -5.2 2.7 1 -5.8 -4.2 -4.1 5.8 -.8z"/><path d="M76 414 l2.6 5.3 5.8.8 -4.2 4.1 1 5.8 -5.2 -2.7 -5.2 2.7 1 -5.8 -4.2 -4.1 5.8 -.8z"/><path d="M92 414 l2.6 5.3 5.8.8 -4.2 4.1 1 5.8 -5.2 -2.7 -5.2 2.7 1 -5.8 -4.2 -4.1 5.8 -.8z"/><path d="M108 414 l2.6 5.3 5.8.8 -4.2 4.1 1 5.8 -5.2 -2.7 -5.2 2.7 1 -5.8 -4.2 -4.1 5.8 -.8z"/><path d="M124 414 l2.6 5.3 5.8.8 -4.2 4.1 1 5.8 -5.2 -2.7 -5.2 2.7 1 -5.8 -4.2 -4.1 5.8 -.8z" opacity=".55"/></g>
+ <text x="140" y="424" font-size="13" fill="#70757a">(128) ・ カフェ ・ 徒歩4分</text>
+ <text x="32" y="446" font-size="13" fill="#188038" font-weight="700">営業中</text><text x="80" y="446" font-size="13" fill="#70757a">・ 18:00 まで</text>
+ <!-- ボタン -->
+ <g font-size="12.5" font-weight="700" text-anchor="middle">
+  <rect x="32" y="460" width="92" height="36" rx="18" fill="#0b7a5a"/><text x="78" y="483" fill="#fff">ルート</text>
+  <rect x="134" y="460" width="92" height="36" rx="18" fill="#e6f2ee"/><text x="180" y="483" fill="#0b7a5a">電話</text>
+  <rect x="236" y="460" width="92" height="36" rx="18" fill="#e6f2ee"/><text x="282" y="483" fill="#0b7a5a">保存</text>
+ </g>
+ <!-- 口コミと返信 -->
+ <rect x="32" y="510" width="296" height="122" rx="14" fill="#f6f7f8"/>
+ <text x="46" y="534" font-size="12" fill="#70757a">★★★★★ ・ 3日前</text>
+ <text x="46" y="554" font-size="13" fill="#202124">日替わりランチがおいしかったです。</text>
+ <rect x="46" y="566" width="3" height="54" rx="1.5" fill="#0b7a5a"/>
+ <text x="56" y="582" font-size="11.5" font-weight="700" fill="#0b7a5a">オーナーからの返信</text>
+ <text x="56" y="600" font-size="12" fill="#3c4043">ありがとうございます。日替わりは毎朝の</text>
+ <text x="56" y="616" font-size="12" fill="#3c4043">仕入れで決めています。またぜひ。</text>
+</g>
+<text x="180" y="634" font-size="9" fill="#9aa0a6" text-anchor="middle" font-family="sans-serif">※イメージ</text>
+</svg>

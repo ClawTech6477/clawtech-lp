@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" role="img" aria-label="ビジネス プロフィールの「ユーザーとアクセス権」で、メールアドレスを入れて「管理者」を選び「招待」を押す画面の見本(イメージ)">
+<defs><filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2a22" flood-opacity=".14"/></filter></defs>
+<g font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+ <rect x="8" y="8" width="504" height="284" rx="20" fill="#fff" filter="url(#s)"/>
+ <text x="32" y="46" font-size="17" font-weight="800" fill="#1f2937">ユーザーとアクセス権</text>
+ <circle cx="476" cy="40" r="16" fill="#e6f2ee"/><path d="M476 32 v16 M468 40 h16" stroke="#0b7a5a" stroke-width="2.6" stroke-linecap="round"/>
+ <circle cx="476" cy="40" r="22" fill="none" stroke="#e8453c" stroke-width="2.4" stroke-dasharray="4 3"/>
+ <text x="430" y="78" font-size="11" fill="#e8453c" font-weight="700">① 追加</text>
+ <text x="32" y="98" font-size="12" fill="#70757a">メールアドレス</text>
+ <rect x="32" y="106" width="456" height="40" rx="10" fill="#f6f7f8" stroke="#dadce0"/>
+ <text x="46" y="131" font-size="13" fill="#3c4043">お送りするメールアドレスを入れる</text>
+ <text x="498" y="131" font-size="11" fill="#e8453c" font-weight="700" text-anchor="end">②</text>
+ <text x="32" y="172" font-size="12" fill="#70757a">アクセス</text>
+ <rect x="32" y="180" width="200" height="40" rx="10" fill="#e6f2ee" stroke="#0b7a5a" stroke-width="1.6"/>
+ <text x="46" y="205" font-size="13.5" font-weight="700" fill="#0b7a5a">管理者</text>
+ <path d="M210 196 l6 6 6 -6" fill="none" stroke="#0b7a5a" stroke-width="2"/>
+ <text x="244" y="205" font-size="11" fill="#e8453c" font-weight="700">③ 「オーナー」ではなく「管理者」</text>
+ <rect x="368" y="238" width="120" height="40" rx="20" fill="#0b7a5a"/>
+ <text x="428" y="263" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">招待</text>
+ <text x="356" y="263" font-size="11" fill="#e8453c" font-weight="700" text-anchor="end">④</text>
+ <text x="32" y="266" font-size="10.5" fill="#9aa0a6">パスワードは要りません ・ ※イメージ</text>
+</g>
+</svg>
