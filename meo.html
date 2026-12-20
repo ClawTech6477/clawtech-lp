@@ -35,15 +35,16 @@
 @media (min-width:900px){.mo-hero__in{grid-template-columns:1.05fr .95fr}}
 .mo-hero__in>*{min-width:0}
 .mo-hero h1{font-size:clamp(1.7rem,6.6vw,3.1rem);line-height:1.28;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance;font-weight:800}
-.mo-hero h1 em{font-style:normal;color:var(--ct-accent)}
+.mo-hero h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--ct-accent-soft) 64%);padding:0 2px}
 .mo-hero .ct-lead{margin:0 0 16px;max-width:30em}
 .mo-kinds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
 .mo-kinds li{font-size:.76rem;font-weight:700;background:var(--ct-surface);border-radius:var(--ct-r-pill);padding:4px 10px;box-shadow:var(--ct-shadow-1)}
 .mo-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .mo-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
-.mo-facts div{background:var(--ct-surface);border-radius:14px;padding:12px;box-shadow:var(--ct-shadow-1)}
-.mo-facts b{display:block;font-size:clamp(1.05rem,4.2vw,1.4rem);line-height:1.2}
-.mo-facts span{font-size:.74rem;color:var(--ct-text-2)}
+.mo-facts div{background:var(--ct-surface);border-radius:14px;padding:12px 10px;box-shadow:var(--ct-shadow-1);min-width:0}
+.mo-facts b{display:block;font-size:clamp(.92rem,3.9vw,1.4rem);line-height:1.25;white-space:nowrap}
+.mo-facts span{font-size:.72rem;color:var(--ct-text-2);white-space:nowrap;display:block}
+@media (max-width:420px){.mo-facts{grid-template-columns:1fr;gap:8px}.mo-facts div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px}.mo-facts b{font-size:1.02rem}.mo-facts span{font-size:.78rem}}
 .mo-mail{background:var(--ct-surface);border-radius:22px;box-shadow:var(--ct-shadow-2);padding:clamp(16px,4vw,24px);display:grid;gap:12px}
 .mo-mail__top{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--ct-text-2)}
 .mo-review{background:var(--ct-surface-2);border-radius:14px;padding:12px 14px;font-size:.9rem;line-height:1.7}
@@ -119,9 +120,9 @@
   </div>
   <ul class="mo-kinds" style="margin-top:16px" aria-label="対象のお店"><li>飲食店・カフェ</li><li>美容室・サロン</li><li>整体・整骨院</li><li>歯科・クリニック</li></ul>
   <div class="mo-facts">
-   <div><b class="ct-num">月20,000円</b><span>税込・初期費用0円</span></div>
-   <div><b>縛りなし</b><span>月ごとにやめられる</span></div>
-   <div><b>パスワード不要</b><span>管理者の招待だけ</span></div>
+   <div><b class="ct-num">月20,000円</b><span>税込・初期0円</span></div>
+   <div><b>縛りなし</b><span>月ごとに解約可</span></div>
+   <div><b>パスワード不要</b><span>招待するだけ</span></div>
   </div>
  </div>
  <div class="mo-mail" aria-label="毎週届く返信案のメールの見本">
