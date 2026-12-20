@@ -18,4 +18,5 @@ glp1-tracker/zepbound-vs-wegovy/
 glp1-tracker/mounjaro-vs-ozempic/
 glp1-tracker/wegovy-vs-ozempic/
 glp1-tracker/glp1-hair-loss/
+glp1-tracker/glp1-diarrhea/
 glp1-tracker/ja/
