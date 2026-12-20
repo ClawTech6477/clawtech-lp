@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640" role="img" aria-label="毎週月曜に届くメールの見本(イメージ)。新しい口コミと返信案が並び、OKと返すだけで出る">
+<defs>
+ <clipPath id="mc"><rect x="14" y="14" width="332" height="612" rx="34"/></clipPath>
+ <filter id="ms" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b2a22" flood-opacity=".12"/></filter>
+</defs>
+<rect x="4" y="4" width="352" height="632" rx="42" fill="#1c2330"/>
+<g clip-path="url(#mc)" font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+ <rect x="14" y="14" width="332" height="612" fill="#f6f7f8"/>
+ <!-- メールの頭 -->
+ <rect x="14" y="14" width="332" height="112" fill="#ffffff"/>
+ <text x="32" y="56" font-size="12.5" fill="#5f6368">月曜 9:00 · ClawTech MEO</text>
+ <text x="32" y="82" font-size="16.5" font-weight="700" fill="#1f2a28">今週の返信案 3件と投稿案 2本</text>
+ <text x="32" y="106" font-size="13" fill="#5f6368">喫茶 つきあかり 様</text>
+ <line x1="14" y1="126" x2="346" y2="126" stroke="#e6e9eb"/>
+ <!-- 案1 -->
+ <g filter="url(#ms)"><rect x="28" y="142" width="304" height="236" rx="14" fill="#ffffff"/></g>
+ <text x="44" y="168" font-size="12.5" font-weight="700" fill="#b4541b">① 新しい口コミ ★2 · T.さん</text>
+ <text x="44" y="192" font-size="13" fill="#3c4043"><tspan x="44">「お昼は30分待ちました。</tspan><tspan x="44" dy="19">味は良いのに残念です。」</tspan></text>
+ <rect x="44" y="224" width="272" height="1" fill="#eceef0"/>
+ <text x="44" y="248" font-size="12.5" font-weight="700" fill="#0f766e">返信案</text>
+ <text x="44" y="272" font-size="13" fill="#1f2a28"><tspan x="44">T.様、お待たせして申し訳ありません。</tspan><tspan x="44" dy="19">平日の12時台が混み合います。</tspan><tspan x="44" dy="19">11時半か13時以降は待たずに</tspan><tspan x="44" dy="19">ご案内できることが多いです。</tspan></text>
+ <rect x="44" y="340" width="120" height="26" rx="13" fill="#e8f3f0"/><text x="104" y="358" font-size="12" fill="#0f766e" text-anchor="middle">直す所はここに書く</text>
+ <!-- 案2(短く) -->
+ <g filter="url(#ms)"><rect x="28" y="392" width="304" height="92" rx="14" fill="#ffffff"/></g>
+ <text x="44" y="418" font-size="12.5" font-weight="700" fill="#0f766e">② 投稿案 · 冬の限定メニュー</text>
+ <text x="44" y="442" font-size="13" fill="#1f2a28"><tspan x="44">ホットりんごジンジャー、始めました。</tspan><tspan x="44" dy="19">写真は店内の窓際の1枚がおすすめです。</tspan></text>
+ <!-- 返信のしかた -->
+ <rect x="28" y="500" width="304" height="104" rx="14" fill="#0f766e"/>
+ <text x="180" y="532" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">このメールに「OK」と返すだけ</text>
+ <text x="180" y="558" font-size="13" fill="#d7efe9" text-anchor="middle">OKの物だけを、こちらで出します</text>
+ <text x="180" y="582" font-size="13" fill="#d7efe9" text-anchor="middle">直したい所は、そのまま書いてください</text>
+</g>
+</svg>

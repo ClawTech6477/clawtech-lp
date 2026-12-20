@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640" role="img" aria-label="お店の頁の「最新情報」に、季節の投稿が出ている画面の見本(イメージ)">
+<defs>
+ <clipPath id="pc"><rect x="14" y="14" width="332" height="612" rx="34"/></clipPath>
+ <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d9a8"/><stop offset="1" stop-color="#e9b77c"/></linearGradient>
+ <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e2dc"/></linearGradient>
+</defs>
+<rect x="4" y="4" width="352" height="632" rx="42" fill="#1c2330"/>
+<g clip-path="url(#pc)" font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+ <rect x="14" y="14" width="332" height="612" fill="#ffffff"/>
+ <text x="32" y="58" font-size="19" font-weight="700" fill="#1f2a28">喫茶 つきあかり</text>
+ <text x="32" y="82" font-size="13" fill="#5f6368">営業中 · 18:00 まで</text>
+ <g font-size="14" fill="#5f6368"><text x="36" y="118">概要</text><text x="104" y="118" fill="#0f766e" font-weight="700">最新情報</text><text x="200" y="118">口コミ</text><text x="270" y="118">写真</text></g>
+ <rect x="96" y="126" width="74" height="3" rx="1.5" fill="#0f766e"/>
+ <line x1="14" y1="129" x2="346" y2="129" stroke="#e6e9eb"/>
+ <!-- 投稿の写真(描いた絵) -->
+ <rect x="32" y="148" width="296" height="210" rx="14" fill="url(#win)"/>
+ <rect x="52" y="166" width="120" height="120" rx="6" fill="#fbeedb" opacity=".7"/><rect x="186" y="166" width="120" height="120" rx="6" fill="#fbeedb" opacity=".7"/>
+ <rect x="32" y="300" width="296" height="58" rx="0" fill="#8a5a3b"/>
+ <ellipse cx="180" cy="300" rx="62" ry="10" fill="#6d4630" opacity=".5"/>
+ <path d="M140 230 h80 l-8 66 a8 8 0 0 1 -8 7 h-48 a8 8 0 0 1 -8 -7z" fill="url(#cup)"/>
+ <path d="M220 246 a16 16 0 0 1 0 32" fill="none" stroke="#e6e2dc" stroke-width="7"/>
+ <ellipse cx="180" cy="232" rx="40" ry="7" fill="#d98b3a"/>
+ <circle cx="168" cy="229" r="6" fill="#c0392b"/><path d="M186 226 q10 -6 16 2" fill="none" stroke="#f4d03f" stroke-width="4" stroke-linecap="round"/>
+ <path d="M166 214 q-6 -14 4 -24 M184 212 q-6 -14 4 -24 M200 214 q-6 -14 4 -24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+ <!-- 投稿の文 -->
+ <text x="32" y="390" font-size="12.5" fill="#5f6368">2日前</text>
+ <text x="32" y="416" font-size="16" font-weight="700" fill="#1f2a28">冬の限定 ホットりんごジンジャー</text>
+ <text x="32" y="444" font-size="13.5" fill="#3c4043"><tspan x="32">青森のりんごと生姜を煮込んだ、</tspan><tspan x="32" dy="21">体が温まる一杯です。2月末まで。</tspan><tspan x="32" dy="21">窓際の席から雪の通りが見えます。</tspan></text>
+ <rect x="32" y="518" width="132" height="40" rx="20" fill="#0f766e"/><text x="98" y="543" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">メニューを見る</text>
+ <rect x="176" y="518" width="132" height="40" rx="20" fill="#ffffff" stroke="#0f766e"/><text x="242" y="543" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">ルート</text>
+ <text x="32" y="596" font-size="12" fill="#8a9096">投稿は毎週2本の下書きから、OKの物だけ</text>
+</g>
+</svg>
