@@ -359,6 +359,8 @@ gachafinder/s/f17d436c/
 gachafinder/s/5a70bc04/
 gachafinder/s/1c51731f/
 gachafinder/eki/3093120d/
+gachafinder/eki/31471052/
+gachafinder/eki/559a8d7c/
 gachafinder/eki/5d7c7834/
 gachafinder/eki/5fb46d48/
 gachafinder/eki/6ca072ab/
@@ -367,6 +369,7 @@ gachafinder/eki/7ecae939/
 gachafinder/eki/90a7baa0/
 gachafinder/eki/9fef56d8/
 gachafinder/eki/acae42ca/
+gachafinder/eki/e0c49c0b/
 gachafinder/en/
 gachafinder/en/pref/hokkaido/
 gachafinder/en/pref/aomori/
