@@ -9,7 +9,7 @@
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZ1TP2K3N0"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RZ1TP2K3N0');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RZ1TP2K3N0',{send_page_view:window.top===window});/* 埋め込みの自動読み込みは人数に数えない */</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,6 +153,9 @@ input,textarea,select{font-family:inherit;font-size:14px}
 
 .d-view{display:none}
 .d-view.active{display:block}
+.ask-card{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:56px;margin:20px 0 8px;padding:10px 16px;border-radius:var(--radius);background:var(--kachi);color:#fff;text-decoration:none;text-align:center;font-size:14px}
+.ask-card span{font-size:12px;opacity:.85}
+.ask-card:focus-visible{outline:3px solid var(--yamabuki);outline-offset:2px}
 </style>
 </head>
 <body data-theme="beauty">
@@ -167,7 +170,7 @@ input,textarea,select{font-family:inherit;font-size:14px}
   <div class="theme-switch" id="themeSwitch">
     <button class="theme-pill active" data-theme="beauty"><i class="fa-solid fa-spa" aria-hidden="true"></i>エステ</button>
     <button class="theme-pill" data-theme="gym"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i>ジム</button>
-    <button class="theme-pill" data-theme="saas"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>SaaS</button>
+    <button class="theme-pill" data-theme="saas"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>シンプル</button>
   </div>
 
   <div class="d-main">
@@ -219,6 +222,10 @@ input,textarea,select{font-family:inherit;font-size:14px}
       <div class="sec-lbl">送信履歴（デモ）</div>
       <div id="dispatchLog"></div>
     </div>
+
+    <a class="ask-card" href="/karute-app/#contact" target="_top" onclick="track('cta_click',{page:'karute',position:'demo'})">
+      <b>自分のお店用に相談する</b><span>無料・24時間以内に返信</span>
+    </a>
 
   </div>
 
@@ -561,7 +568,7 @@ document.getElementById('resetBtn').addEventListener('click', ()=>{
 document.querySelectorAll('.modal-bg').forEach(bg=>bg.addEventListener('click', (e)=>{ if(e.target===bg) bg.classList.remove('open'); }));
 
 applyTheme(currentTheme);
-track('demo_loaded');
+if(window.top===window) track('demo_loaded');
 </script>
 </body>
 </html>
