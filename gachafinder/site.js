@@ -172,5 +172,6 @@
     var prog = a.getAttribute("data-out") || "appstore";
     gtag("event", "site_click", { program: prog, place: a.getAttribute("data-store") || "", page: location.pathname, transport_type: "beacon" });
   });
+  window.GF = { openText: openText };   // アプリの頁(app/app.js)と同じ営業中の判定を使う
   void base;
 })();

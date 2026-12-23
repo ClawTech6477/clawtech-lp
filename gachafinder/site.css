@@ -179,3 +179,9 @@ main > .g-one { grid-template-columns: 1fr; max-width: 640px; }
 .g-pin b { color: var(--ct-accent); font-size: var(--ct-fs-sm); }
 .g-pin:hover { transform: translate(-50%, -50%) scale(1.06); background: var(--ct-surface); }
 @media (prefers-reduced-motion: reduce) { .g-pin { transition: none; } }
+
+/* アプリの頁への入口(2026-12-24) */
+.g-nav .g-nav__a { color: var(--ct-accent); font-weight: 700; }
+.g-tapp { margin: var(--ct-s-2) 0 0; font-weight: 700; font-size: var(--ct-fs-sm); }
+.g-tapp a { display: inline-flex; align-items: center; min-height: 40px; }
+@media (max-width: 480px) { .g-nav__p { display: none !important; } .g-nav a { white-space: nowrap; padding: 0 5px; font-size: .8rem; } .g-logo { font-size: .88rem; white-space: nowrap; } .g-head__in { gap: var(--ct-s-2); } }
