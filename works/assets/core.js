@@ -1,4 +1,4 @@
-// 受注の見本の共通の土台。既存の確認: 社内に LINE の会員・予約の見本は無い(12/23 に samples・clawtech-lp/works・claw-empire-product を確認)
+// 見本の共通の土台
 // データは見た人の端末の中だけ(localStorage)。外へは何も送らない。
 const RAW = Symbol('raw');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,7 +37,7 @@ export const left = t => { const n = Math.ceil((t - Date.now()) / 864e5); return
 
 export function csv(name, rows) {
   // 表計算で数式として動く文字で始まる値は、先頭に ' を付けて文字のままにする
-  const q = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const q = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r＝＋－＠]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const b = new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast(`${name} を書き出しました(${rows.length - 1}件)`);

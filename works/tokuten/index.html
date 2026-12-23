@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>特典くらべ 計算機の見本</title>
+<meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-gUbFRLrlYmOJk/ygI8A/due+/c1PEuKrgQdrUazTXW8=' 'sha256-xDKpkUyilVC3skQ3VrR9fWYpI/bpnhiVNf46v9xOQOY='; form-action 'none'; base-uri 'none'"><title>特典くらべ 計算機の参考案｜ClawTech</title>
 <style>
 /* 記事側の見た目。わざと button や a や dl に強い指定を入れ、計算機が影響を受けないことを見せる */
 body{margin:0;background:#f0f0f0;color:#505050;font:16px/1.9 "Yu Gothic",YuGothic,"Hiragino Sans",sans-serif}
@@ -8,6 +8,7 @@ main{max-width:720px;margin:0 auto;background:#fff;padding:20px 16px 48px}
 main button{background:#777;color:#fff;border:3px solid #333;font-size:20px;padding:14px}
 main a{color:#00c;text-decoration:underline}
 main table{border:4px double #aaa;margin:30px}
+.ref{margin:-20px -16px 20px;padding:10px 16px;background:#e9eff6;color:#26323f;font-size:.875rem;line-height:1.7}.ref b{color:#164a86}
 h1{font-size:1.25rem;line-height:1.5;margin:0 0 8px}h2{font-size:1.125rem;line-height:1.5;margin:40px 0 8px}
 p{margin:0 0 12px}.s{font-size:.875rem;line-height:1.7}
 main .tool button,main .cp{background:#1f62ad;border:0;border-radius:99px;font-weight:700;font-size:15px;line-height:1;min-height:48px;padding:0 20px;cursor:pointer}
@@ -19,8 +20,9 @@ textarea{display:block;width:100%;box-sizing:border-box;height:260px;font:13px/1
 summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:#164a86}
 :focus-visible{outline:3px solid #e09b12;outline-offset:2px}
 </style></head><body><main>
-<h1>特典くらべ 計算機の見本</h1>
-<p class="s">2つの切り替えを押すと、すぐ下の「お得な額」が変わります。申し込みボタンは見本のため移動しません。</p>
+<p class="ref"><b>参考案</b> ClawTech が作った動作確認用の画面です。金額は計算を確かめるための例で、今の特典ではありません。携帯電話会社とは関係ありません。</p>
+<h1>特典くらべ 計算機の参考案</h1>
+<p class="s">2つの切り替えを押すと、すぐ下の「お得な額」が変わります。申し込みボタンは参考案のため移動しません。</p>
 <div data-tokuten="tokuten-data" style="min-height:600px"></div>
 <script type="application/json" id="tokuten-data">
 {
@@ -116,6 +118,7 @@ e.setAttribute(k, at[k]);
 [].concat(kids === undefined ? [] : kids).forEach(function (c) { e.append(c); });
 return e;
 }
+function to(u) { return /^(https?:[/][/]|#)/i.test(String(u).trim()) ? String(u).trim() : '#'; }
 function yen(n) { return Number(n).toLocaleString('ja-JP'); }
 function sum(o) { return Object.keys(o).reduce(function (s, k) { return s + (typeof o[k] === 'number' ? o[k] : 0); }, 0); }
 function md(s) { var p = s.split('-'); return Number(p[1]) + '/' + Number(p[2]); }
@@ -128,7 +131,7 @@ var st = { c: 0, p: 1, i: -1 }, shown = null, raf = 0;
 function links(msg) {
 var L = (D ? D['リンク'] : 0) || {};
 box.replaceChildren(h('p', { 'class': 'ti' }, msg), h('p', { 'class': 'nt' }, '最新の特典は、申し込みページでご確認ください。'),
-h('div', { 'class': 'tw', style: 'margin-top:12px' }, Object.keys(L).map(function (n) { return h('a', { href: L[n], rel: 'sponsored noopener' }, n + 'ページへ'); })));
+h('div', { 'class': 'tw', style: 'margin-top:12px' }, Object.keys(L).map(function (n) { return h('a', { href: to(L[n]), rel: 'sponsored noopener' }, n + 'ページへ'); })));
 }
 function pick() {
 var t = host.getAttribute('data-date') || today(), now = -1, next = -1;
@@ -165,7 +168,7 @@ function card(n, t, win) {
 return h('div', { 'class': win ? 'cd w' : 'cd' }, [
 h('div', { 'class': 'nm' }, [n + '経由'].concat(win ? [h('span', { 'class': 'tg' }, 'お得')] : [])),
 h('div', { 'class': 'to' }, [yen(t), h('small', {}, '円相当')]),
-h('a', { href: D['リンク'][n], rel: 'sponsored noopener', 'data-to': n }, n + 'で申し込む')
+h('a', { href: to(D['リンク'][n]), rel: 'sponsored noopener', 'data-to': n }, n + 'で申し込む')
 ]);
 }
 function cell(v) {
@@ -236,7 +239,7 @@ document.querySelectorAll('[data-tokuten]').forEach(start);
 </textarea>
 <div class="tool"><button type="button" id="cp" data-c="pr">指示文をコピー</button></div>
 <h2>WordPressへの貼り方</h2>
-<p class="s">記事の編集画面で「カスタムHTML」のブロックを足し、下のコードを丸ごと貼ります。プラグインの追加も、テーマ(賢威8)のファイルの変更もいりません。</p>
+<p class="s">記事の編集画面で「カスタムHTML」のブロックを足し、下のコードを丸ごと貼ります。プラグインの追加も、テーマのファイルの変更もいりません。</p>
 <details><summary>貼り付けるコードを見る</summary><textarea id="co" readonly aria-label="貼り付けるコード">&lt;div data-tokuten=&quot;tokuten-data&quot; style=&quot;min-height:600px&quot;&gt;&lt;/div&gt;
 &lt;script type=&quot;application/json&quot; id=&quot;tokuten-data&quot;&gt;
 {
@@ -332,6 +335,7 @@ e.setAttribute(k, at[k]);
 [].concat(kids === undefined ? [] : kids).forEach(function (c) { e.append(c); });
 return e;
 }
+function to(u) { return /^(https?:[/][/]|#)/i.test(String(u).trim()) ? String(u).trim() : &#x27;#&#x27;; }
 function yen(n) { return Number(n).toLocaleString(&#x27;ja-JP&#x27;); }
 function sum(o) { return Object.keys(o).reduce(function (s, k) { return s + (typeof o[k] === &#x27;number&#x27; ? o[k] : 0); }, 0); }
 function md(s) { var p = s.split(&#x27;-&#x27;); return Number(p[1]) + &#x27;/&#x27; + Number(p[2]); }
@@ -344,7 +348,7 @@ var st = { c: 0, p: 1, i: -1 }, shown = null, raf = 0;
 function links(msg) {
 var L = (D ? D[&#x27;リンク&#x27;] : 0) || {};
 box.replaceChildren(h(&#x27;p&#x27;, { &#x27;class&#x27;: &#x27;ti&#x27; }, msg), h(&#x27;p&#x27;, { &#x27;class&#x27;: &#x27;nt&#x27; }, &#x27;最新の特典は、申し込みページでご確認ください。&#x27;),
-h(&#x27;div&#x27;, { &#x27;class&#x27;: &#x27;tw&#x27;, style: &#x27;margin-top:12px&#x27; }, Object.keys(L).map(function (n) { return h(&#x27;a&#x27;, { href: L[n], rel: &#x27;sponsored noopener&#x27; }, n + &#x27;ページへ&#x27;); })));
+h(&#x27;div&#x27;, { &#x27;class&#x27;: &#x27;tw&#x27;, style: &#x27;margin-top:12px&#x27; }, Object.keys(L).map(function (n) { return h(&#x27;a&#x27;, { href: to(L[n]), rel: &#x27;sponsored noopener&#x27; }, n + &#x27;ページへ&#x27;); })));
 }
 function pick() {
 var t = host.getAttribute(&#x27;data-date&#x27;) || today(), now = -1, next = -1;
@@ -381,7 +385,7 @@ function card(n, t, win) {
 return h(&#x27;div&#x27;, { &#x27;class&#x27;: win ? &#x27;cd w&#x27; : &#x27;cd&#x27; }, [
 h(&#x27;div&#x27;, { &#x27;class&#x27;: &#x27;nm&#x27; }, [n + &#x27;経由&#x27;].concat(win ? [h(&#x27;span&#x27;, { &#x27;class&#x27;: &#x27;tg&#x27; }, &#x27;お得&#x27;)] : [])),
 h(&#x27;div&#x27;, { &#x27;class&#x27;: &#x27;to&#x27; }, [yen(t), h(&#x27;small&#x27;, {}, &#x27;円相当&#x27;)]),
-h(&#x27;a&#x27;, { href: D[&#x27;リンク&#x27;][n], rel: &#x27;sponsored noopener&#x27;, &#x27;data-to&#x27;: n }, n + &#x27;で申し込む&#x27;)
+h(&#x27;a&#x27;, { href: to(D[&#x27;リンク&#x27;][n]), rel: &#x27;sponsored noopener&#x27;, &#x27;data-to&#x27;: n }, n + &#x27;で申し込む&#x27;)
 ]);
 }
 function cell(v) {
