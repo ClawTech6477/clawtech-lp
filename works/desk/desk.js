@@ -61,7 +61,7 @@ function pick() {
 function list() {
   const L = pick(), th = (k, n, r) => html`<th class="${r || ''}" aria-sort="${ui.by === k ? (ui.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-do="sort:${k}" aria-pressed="${ui.by === k}">${n}${ui.by === k ? (ui.dir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`;
   return html`<section class="box"><div class="ctl"><h2>案件 ${L.length}件</h2><input type="search" data-ui="q" data-keep="q" value="${ui.q}" placeholder="案件名・お客さま・番号" aria-label="案件をさがす"><select data-change="fst" aria-label="状態でしぼる"><option value="">すべての状態</option>${ST.map((s, i) => html`<option value="${i}" ${ui.st === String(i) ? 'selected' : ''}>${s}</option>`)}</select><select data-change="fwho" aria-label="担当でしぼる"><option value="">すべての担当</option>${WHO.map(w => html`<option ${ui.who === w ? 'selected' : ''}>${w}</option>`)}</select><button class="btn sm" data-do="csv">${icon('down', 18)}CSV</button><button class="btn pri sm" data-do="open:new">${icon('plus', 18)}案件を足す</button></div>
-  <div class="tbl-wrap"><table class="tbl act"><thead><tr>${th('name', '案件')}${th('st', '状態')}${th('due', '納期')}${th('who', '担当')}${boss() ? th('amt', '金額(税抜)', 'r') : ''}</tr></thead><tbody>${L.map(j => { const a = alertOf(j); return html`<tr><td><button class="link" data-do="open:${j.id}">${j.name}</button><br><span class="sub">${j.no} ${j.cl}</span></td><td><span class="tag ${j.st === 5 ? 'ok' : j.st > 0 && j.st < 3 ? 'ac' : ''}">${ST[j.st]}</span></td><td class="nw">${md(j.due)}${a && a[0] < 3 ? html` <span class="tag ${a[2] ? 'bad' : 'wa'}">${a[1]}</span>` : ''}</td><td>${j.who}</td>${boss() ? html`<td class="r nw">${yen(sub(j))}</td>` : ''}</tr>`; })}</tbody></table></div>${L.length ? '' : html`<p class="sub">条件に合う案件はありません。<button class="link" data-do="clear">しぼりこみを消す</button></p>`}</section>`;
+  <div class="tbl-wrap"><table class="tbl act"><thead><tr>${th('name', '案件')}${th('st', '状態')}${th('due', '納期')}${th('who', '担当')}${boss() ? th('amt', '金額(税抜)', 'r') : ''}</tr></thead><tbody>${L.slice(0, MAX).map(j => { const a = alertOf(j); return html`<tr><td><button class="link" data-do="open:${j.id}">${j.name}</button><br><span class="sub">${j.no} ${j.cl}</span></td><td><span class="tag ${j.st === 5 ? 'ok' : j.st > 0 && j.st < 3 ? 'ac' : ''}">${ST[j.st]}</span></td><td class="nw">${md(j.due)}${a && a[0] < 3 ? html` <span class="tag ${a[2] ? 'bad' : 'wa'}">${a[1]}</span>` : ''}</td><td>${j.who}</td>${boss() ? html`<td class="r nw">${yen(sub(j))}</td>` : ''}</tr>`; })}</tbody></table></div>${L.length > MAX ? html`<p class="sub">${L.length}件のうち${MAX}件を表示しています。上の欄でしぼり込めます。</p>` : ''}${L.length ? '' : html`<p class="sub">条件に合う案件はありません。<button class="link" data-do="clear">しぼりこみを消す</button></p>`}</section>`;
 }
 
 // ── Excel から貼った表の読み取り。直せる物は直し、迷う物は人に聞く ──
@@ -81,6 +81,7 @@ const STW = { 見積: 0, 見積中: 0, 見積もり: 0, 受注: 1, 作業中: 2,
 function read(txt) {
   const R = txt.replace(/\r/g, '').split('\n').filter(l => l.trim()).map(l => l.split(l.includes('\t') ? '\t' : ',')), H = (R.shift() || []).map(h => COL[half(h)]);
   if (!H.includes('name') || !H.includes('due')) return { err: '1行目に「案件名」と「納期」の見出しが要ります。Excelの見出しの行から選んで貼ってください。' };
+  const seen = new Set(S.jobs.map(j => j.name + '\t' + j.cl));
   return {
     rows: R.map((c, i) => {
       const o = Object.fromEntries(H.map((h, k) => [h, c[k] ?? ''])), e = {}, f = {}, r = { i, name: half(o.name), cl: half(o.cl) };
@@ -89,16 +90,17 @@ function read(txt) {
       r.amt = 'amt' in o ? toYen(o.amt) : 0; if (r.amt == null) e.amt = '数字にできません'; else if (o.amt && String(r.amt) !== o.amt.trim()) f.amt = o.amt;
       const w = half(o.who).replace(/さん$/, ''); r.who = WHO.find(x => x === w || w.startsWith(x)); if (!r.who) e.who = w ? `「${w}」は登録がありません` : '担当がありません'; else if (r.who !== o.who) f.who = o.who;
       const s = half(o.st); r.st = s in STW ? STW[s] : s ? undefined : 0; if (r.st === undefined) e.st = `「${s}」が分かりません`; else if (s && ST[r.st] !== s) f.st = s;
-      if (r.name && (S.jobs.some(j => j.name === r.name && j.cl === r.cl) || R.slice(0, i).some(p => half(p[H.indexOf('name')]) === r.name && half(p[H.indexOf('cl')]) === r.cl))) e.name = '同じ案件がもうあります';
+      const key = r.name + '\t' + r.cl; if (r.name && seen.has(key)) e.name = '同じ案件がもうあります'; seen.add(key);
       return { ...r, e, f, raw: o, ok: !Object.keys(e).length };
     })
   };
 }
 const SAMPLE = () => { const y = new Date().getFullYear() + 1; return ['案件名\t顧客\t担当\tステータス\t納期\t金額', `入口マットのロゴ入れ\t喫茶こもれび\t中村\t受注\t${y}/1/29\t58000`, `屋上看板の点検\t北川ビル管理\t佐伯さん\t見積\t令和${y - 2018}年2月10日\t￥１２０，０００`, `メニュー板 2枚\t洋食グラン\t村井\t進行中\t1/20\t4.6万`, `受付カウンターの銘板\tみなみ整形外科\t中村\t受注\t${y}/2/30\t34000`, `店頭看板の交換\t喫茶こもれび\t中村\t受注\t${y}/1/15\t208000`, `倉庫の区画サイン\t大和製作所\t高田\t受注\t${y}/2/5\t96000`].join('\n'); };
+const MAX = 200;   // 一度に画面へ出す行の数。多すぎると端末が固まる
 function imp() {
-  const X = ui.rows, ok = X?.rows?.filter(r => r.ok).length || 0, ng = (X?.rows?.length || 0) - ok, cell = (r, k, v) => r.e[k] ? html`<td class="${k === 'amt' ? 'r' : ''}"><span class="ng">${r.e[k]}</span><span class="was">${r.raw[k]}</span></td>` : html`<td class="${r.f[k] ? 'fx' : ''} ${k === 'amt' ? 'r' : ''}">${v}${r.f[k] ? html`<span class="was">元 ${r.f[k]}</span>` : ''}</td>`;
+  const X = ui.rows, show = X?.rows?.length > MAX ? [...X.rows].sort((a, b) => a.ok - b.ok).slice(0, MAX) : X?.rows, ok = X?.rows?.filter(r => r.ok).length || 0, ng = (X?.rows?.length || 0) - ok, cell = (r, k, v) => r.e[k] ? html`<td class="${k === 'amt' ? 'r' : ''}"><span class="ng">${r.e[k]}</span><span class="was">${r.raw[k]}</span></td>` : html`<td class="${r.f[k] ? 'fx' : ''} ${k === 'amt' ? 'r' : ''}">${v}${r.f[k] ? html`<span class="was">元 ${r.f[k]}</span>` : ''}</td>`;
   return html`<section class="box"><div class="ctl"><h2>Excelから取り込む</h2><button class="btn sm" data-do="sample">見本の表を貼ってみる</button></div><p class="sub">Excelの表を見出しごと選んでコピーし、下に貼ってください。日付や全角の数字は自動で直し、おかしい行は止めます。</p><textarea class="paste" data-ui="paste" data-keep="paste" aria-label="Excelからコピーした表" placeholder="案件名　顧客　担当　ステータス　納期　金額">${ui.paste}</textarea>
-  ${X?.err ? html`<p class="ng" role="alert">${X.err}</p>` : ''}${X?.rows ? html`<div class="ctl" style="margin-top:16px"><h2>${ok}件は取り込めます${ng ? `。${ng}件は直してください` : ''}</h2><button class="btn pri" data-do="take" ${ok ? '' : 'disabled'}>${ok}件を取り込む</button></div><div class="tbl-wrap"><table class="tbl act"><thead><tr><th>案件</th><th>お客さま</th><th>担当</th><th>状態</th><th>納期</th><th class="r">金額</th></tr></thead><tbody>${X.rows.map(r => html`<tr>${cell(r, 'name', r.name)}<td>${r.cl}</td>${cell(r, 'who', r.who)}${cell(r, 'st', ST[r.st])}${cell(r, 'due', r.due && ymd(r.due))}${cell(r, 'amt', r.amt == null ? '' : yen(r.amt))}</tr>`)}</tbody></table></div>` : ''}</section>`;
+  ${X?.err ? html`<p class="ng" role="alert">${X.err}</p>` : ''}${X?.rows ? html`<div class="ctl" style="margin-top:16px"><h2>${ok}件は取り込めます${ng ? `。${ng}件は直してください` : ''}</h2><button class="btn pri" data-do="take" ${ok ? '' : 'disabled'}>${ok}件を取り込む</button></div><div class="tbl-wrap"><table class="tbl act"><thead><tr><th>案件</th><th>お客さま</th><th>担当</th><th>状態</th><th>納期</th><th class="r">金額</th></tr></thead><tbody>${show.map(r => html`<tr>${cell(r, 'name', r.name)}<td>${r.cl}</td>${cell(r, 'who', r.who)}${cell(r, 'st', ST[r.st])}${cell(r, 'due', r.due && ymd(r.due))}${cell(r, 'amt', r.amt == null ? '' : yen(r.amt))}</tr>`)}</tbody></table></div>${X.rows.length > MAX ? html`<p class="sub">直す行を先に、${MAX}件まで表示しています。取り込みは${ok}件すべてが対象です。</p>` : ''}` : ''}</section>`;
 }
 function paper() {
   const j = S.jobs.find(x => x.id === ui.doc.id), inv = ui.doc.k === 'inv';
@@ -149,4 +151,5 @@ document.addEventListener('input', typed); document.addEventListener('compositio
 document.addEventListener('change', e => { const k = e.target.dataset?.change; if (k) act[k]?.(e.target.value); });
 try { S = JSON.parse(localStorage.getItem(K)); } catch { S = null; }
 if (!S || S.v !== 1 || Date.now() - S.at > 7 * DAY) S = seed();
-save(); draw();
+try { draw(); } catch { S = seed(); draw(); }   // 保存の中身が壊れていたら、最初の状態で開く
+save();

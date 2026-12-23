@@ -89,6 +89,7 @@ export function app({ key, seed, member, staff, actions, memberTabs, staffTabs }
   document.addEventListener('input', e => { const k = e.target.dataset?.ui; if (k) { ui[k] = e.target.value; if (!e.isComposing) draw(); } });
   document.addEventListener('compositionend', e => { const k = e.target.dataset?.ui; if (k) { ui[k] = e.target.value; draw(); } });
   document.addEventListener('change', e => { const k = e.target.dataset?.change; if (k) { const [n, ...a] = k.split(':'); actions[n]?.({ S, ui, commit, draw }, ...a, e.target.value); } });
-  load(); save(); draw();
+  load(); try { draw(); } catch { S = seed(); draw(); }   // 保存の中身が壊れていたら、最初の状態で開く
+  save();
   return { state: () => S };
 }
