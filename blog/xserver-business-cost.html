@@ -51,6 +51,7 @@ nav .logo span{color:var(--ai-mid)}
 .article-body table th{background:var(--kachi);color:var(--white);font-weight:700}
 .article-body table tr:nth-child(even) td{background:rgba(250,249,245,.6)}
 .pr-note{font-size:12.5px;color:var(--hai);margin:-10px 0 20px}
+.pick-actions a{box-sizing:border-box;overflow-wrap:anywhere}
 .pick-box{background:var(--white);border:1.5px solid var(--yamabuki);border-radius:6px;padding:26px 26px 22px;margin:20px 0 24px;position:relative}
 .pick-badge{position:absolute;top:-11px;left:20px;background:var(--yamabuki);color:var(--kachi-deep);font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:2px}
 .pick-box h4{font-family:var(--f-display);font-size:16.5px;font-weight:800;color:var(--kachi);margin:8px 0 10px}
@@ -58,7 +59,7 @@ nav .logo span{color:var(--ai-mid)}
 .pick-box ul{margin:0 0 18px 20px}
 .pick-box li{font-size:14px;margin-bottom:7px;color:var(--sumi)}
 .pick-actions{display:flex;flex-wrap:wrap;gap:10px}
-.pick-btn{display:inline-block;background:var(--yamabuki);color:var(--kachi-deep)!important;padding:11px 22px;border-radius:3px;font-weight:700;font-size:13.5px}
+.pick-btn{display:inline-block;max-width:100%;background:var(--yamabuki);color:var(--kachi-deep)!important;padding:11px 22px;border-radius:3px;font-weight:700;font-size:13.5px}
 .pick-btn:hover{background:#F4C64A}
 .pick-btn-sub{display:inline-block;background:transparent;color:var(--ai-mid)!important;border:1.5px solid var(--ai-mid);padding:9.5px 20px;border-radius:3px;font-weight:700;font-size:13.5px}
 .pick-btn-sub:hover{background:rgba(62,111,176,.08)}
@@ -114,16 +115,16 @@ footer a:hover{color:var(--white)}
 <h2>XServerの個人・法人向けプラン料金比較</h2>
 
 <h3>XServer（個人向け）のプラン料金</h3>
-<table>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="比較表"><table>
 <tr><th>プラン名</th><th>月額料金（年払い換算・目安）</th><th>ディスク容量</th><th>主な特徴</th></tr>
 <tr><td>スタンダード</td><td>約990円〜</td><td>300GB SSD</td><td>個人・中小規模サイト向け基本プラン</td></tr>
 <tr><td>プレミアム</td><td>約1,980円〜</td><td>400GB SSD</td><td>高トラフィック対応、高速化機能強化</td></tr>
 <tr><td>ビジネス</td><td>約3,960円〜</td><td>500GB SSD</td><td>大規模サイト・複数サイト運営向け</td></tr>
-</table>
+</table></div>
 <p class="pr-note">※料金は2026年8月時点の目安です。キャンペーン・契約期間により変動します。最新情報はXServer公式サイトでご確認ください。</p>
 
 <h3>XServerビジネス（法人向け）の料金と特徴</h3>
-<table>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="料金の比較表"><table>
 <tr><th>項目</th><th>XServer（個人）スタンダード</th><th>XServerビジネス</th></tr>
 <tr><td>月額料金（目安）</td><td>約990円〜</td><td>約5,500円〜</td></tr>
 <tr><td>SLA（稼働保証）</td><td>なし</td><td>99.9%稼働保証</td></tr>
@@ -133,7 +134,7 @@ footer a:hover{color:var(--white)}
 <tr><td>ディスク容量</td><td>300GB SSD</td><td>400GB SSD〜</td></tr>
 <tr><td>バックアップ</td><td>自動バックアップ（14日分）</td><td>自動バックアップ（14日分）</td></tr>
 <tr><td>請求書発行</td><td>なし（クレカ払い）</td><td>法人名での請求書対応</td></tr>
-</table>
+</table></div>
 <p class="pr-note">※料金・仕様は2026年8月時点の目安です。最新情報はXServer公式サイトでご確認ください。</p>
 
 <h3>XServerビジネスが必要かどうかの判断基準</h3>
@@ -149,21 +150,21 @@ footer a:hover{color:var(--white)}
 <h2>法人向けレンタルサーバー主要5社の比較</h2>
 
 <h3>料金・機能の5社比較表</h3>
-<table>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="比較表"><table>
 <tr><th>サービス名</th><th>法人向けプラン月額（目安）</th><th>SLA</th><th>WAF</th><th>専用IP</th><th>電話サポート</th></tr>
 <tr><td>XServerビジネス</td><td>約5,500円〜</td><td>99.9%</td><td>標準</td><td>あり</td><td>あり</td></tr>
 <tr><td>さくらのビジネスサーバ</td><td>約2,200円〜</td><td>99.99%〜</td><td>オプション</td><td>あり</td><td>あり</td></tr>
 <tr><td>ConoHa for BUSINESS</td><td>約1,320円〜</td><td>99.99%</td><td>標準</td><td>プランによる</td><td>あり</td></tr>
 <tr><td>ロリポップ！ビジネス</td><td>約2,200円〜</td><td>99.9%</td><td>標準</td><td>オプション</td><td>あり</td></tr>
 <tr><td>mixhost（法人利用可）</td><td>約1,078円〜</td><td>非公開</td><td>標準</td><td>なし</td><td>なし</td></tr>
-</table>
+</table></div>
 <p class="pr-note">※料金・仕様は2026年8月時点の目安です。各サービスの最新情報は公式サイトでご確認ください。</p>
 
 <h3>価格だけで選ばないための3つの視点</h3>
 <p>単純な月額料金ではConoHaやmixhostが低価格ですが、電話サポートの有無・SLAの水準・法人請求書対応の有無は事業規模によって重要度が変わります。たとえばスタートアップの初期段階でコストを抑えたい場合はConoHaの法人プランが選択肢になり、一方で安定稼働と電話サポートを最優先にするならXServerビジネスやさくらのビジネスサーバが上位に来ます。</p>
 
 <div class="pick-box">
-<span class="pick-badge">PR</span>
+<span class="pick-badge">紹介</span>
 <h4>XServerビジネス｜法人向け高品質レンタルサーバー</h4>
 <p>稼働率99.9%保証・専用IP・WAF標準搭載・電話サポートつきの法人向けレンタルサーバー。請求書払いにも対応します。</p>
 <ul>
@@ -174,8 +175,8 @@ footer a:hover{color:var(--white)}
 <li>電話サポートで緊急時も安心</li>
 </ul>
 <div class="pick-actions">
-<a class="pick-btn" href="#affiliate-xserver" rel="nofollow noopener" target="_blank">XServerビジネスの料金を確認する →</a>
-<a class="pick-btn-sub" href="#affiliate-xserver" rel="nofollow noopener" target="_blank">10日間無料トライアルを試す</a>
+<a class="pick-btn" href="https://business.xserver.ne.jp/price/" rel="nofollow noopener" target="_blank">XServerビジネスの料金を確認する →</a>
+<a class="pick-btn-sub" href="https://business.xserver.ne.jp/" rel="nofollow noopener" target="_blank">14日間の無料お試しを見る</a>
 </div>
 </div>
 <p class="pr-note">※本記事はアフィリエイトプログラムを含みます。リンク先の情報は公式サイトでご確認ください。</p>
@@ -256,6 +257,6 @@ footer a:hover{color:var(--white)}
 </div>
 </article>
 <nav class="ct-tools" aria-label="無料診断ツール" style="max-width:720px;margin:40px auto 0;padding:0 24px;font-size:14px;line-height:1.9"><p style="font-weight:700;margin:0 0 4px">無料の診断ツール(登録不要)</p><a href="https://clawtechjp.com/shikin/">資金繰り緊急度診断</a>｜<a href="https://nenshu.clawtechjp.com/">年収UPシミュレーター</a>｜<a href="https://souzoku.clawtechjp.com/">相続した家と土地 どうする診断</a>｜<a href="https://souba.clawtechjp.com/">匿名リアル相場チェッカー</a>｜<a href="https://kurashi.clawtechjp.com/">くらしのアプリ棚（個人開発アプリ）</a>｜<a href="https://tsuki.clawtechjp.com/">生年月日でわかる 月星座・数秘術・相性占い</a>｜<a class="souba-city" href="https://souba.clawtechjp.com/area/22207/">静岡県富士宮市の不動産売却相場</a></nav>
-<footer>&copy; 2026 ClawTech（クロウテック）｜<a href="./">ブログ一覧</a>｜<a href="../#company">会社概要</a><!--CT-RELATED:START--><div class="ct-sites" role="navigation" aria-label="ClawTech の関連サイト"><p>ClawTech の関連サイト</p><ul><li><a href="https://nenshu.clawtechjp.com/">年収UPシミュレーター</a></li><li><a href="https://souba.clawtechjp.com/">土地・不動産の相場チェッカー</a></li><li><a href="https://tochi-shindan.clawtechjp.com/">町名別 土地相場診断</a></li><li><a href="https://souzoku.clawtechjp.com/">相続した家と土地の診断</a></li><li><a href="https://kurashi.clawtechjp.com/">くらしのアプリ棚</a></li><li><a href="https://tsuki.clawtechjp.com/">月の占い(月星座・相性・数秘術)</a></li><li><a href="https://japan.clawtechjp.com/">Japan Local Kits(訪日客向けの英語ガイド)</a></li><li><a href="https://appdev.clawtechjp.com/">アプリ開発の詰まりと直し方</a></li></ul></div><style>.ct-sites{margin:16px 0 0;font-size:13px;line-height:1.5}.ct-sites p{margin:0;font-weight:700}.ct-sites ul{list-style:none;margin:0;padding:0}.ct-sites li{display:inline-block;margin:0 14px 0 0;max-width:100%}.ct-sites a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style><!--CT-RELATED:END--></footer>
+<footer>&copy; 2026 ClawTech（クロウテック）｜<a href="./">ブログ一覧</a>｜<a href="../tokushoho.html">会社概要</a><!--CT-RELATED:START--><div class="ct-sites" role="navigation" aria-label="ClawTech の関連サイト"><p>ClawTech の関連サイト</p><ul><li><a href="https://nenshu.clawtechjp.com/">年収UPシミュレーター</a></li><li><a href="https://souba.clawtechjp.com/">土地・不動産の相場チェッカー</a></li><li><a href="https://tochi-shindan.clawtechjp.com/">町名別 土地相場診断</a></li><li><a href="https://souzoku.clawtechjp.com/">相続した家と土地の診断</a></li><li><a href="https://kurashi.clawtechjp.com/">くらしのアプリ棚</a></li><li><a href="https://tsuki.clawtechjp.com/">月の占い(月星座・相性・数秘術)</a></li><li><a href="https://japan.clawtechjp.com/">Japan Local Kits(訪日客向けの英語ガイド)</a></li><li><a href="https://appdev.clawtechjp.com/">アプリ開発の詰まりと直し方</a></li></ul></div><style>.ct-sites{margin:16px 0 0;font-size:13px;line-height:1.5}.ct-sites p{margin:0;font-weight:700}.ct-sites ul{list-style:none;margin:0;padding:0}.ct-sites li{display:inline-block;margin:0 14px 0 0;max-width:100%}.ct-sites a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style><!--CT-RELATED:END--></footer>
 </body>
 </html>
