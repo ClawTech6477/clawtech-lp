@@ -66,6 +66,7 @@
   <p class="pr">［PR］本ページはアフィリエイト広告を含みます。掲載事業者から成果報酬を受け取る場合があります。</p>
 <figure class="aimg aimg--hero" data-aimg><img src="/shikin/blog/img/ai/shiharai-site-kosho-bunrei-hero-1280.webp" srcset="/shikin/blog/img/ai/shiharai-site-kosho-bunrei-hero-720.webp 720w, /shikin/blog/img/ai/shiharai-site-kosho-bunrei-hero-1280.webp 1280w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" width="1280" height="720" alt="small business office counter with hanko stamp and carved seal" fetchpriority="high" decoding="async"></figure>
 
+<p><a href="#bunrei" onclick="if(window.gtag)gtag('event','cta_click',{cta:'kosho_jump'})" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid currentColor;border-radius:999px;font-weight:700;text-decoration:none">メール文例6つへ進む ↓</a></p>
 <p>資金繰りの改善策として、ファクタリングやビジネスローンのような「お金を払って入金を早める・借りる」手段ばかりが紹介されます。しかし本来まっさきに検討すべきは、<strong>費用ゼロで入金そのものを早める交渉</strong>です。そして2026年、この交渉には強力な追い風が吹きました。法改正により、手形払いが禁止され、代金は「60日以内」の支払いが原則になったのです。</p>
 
   <h2>2026年に何が変わったか</h2>
@@ -300,7 +301,7 @@
   <p>運営: <a href="https://clawtechjp.com/">ClawTech（クロウテック）</a>｜<a href="../">資金繰り緊急度診断</a></p>
 <!--CT-RELATED:START--><div class="ct-sites" role="navigation" aria-label="ClawTech の関連サイト"><p>ClawTech の関連サイト</p><ul><li><a href="https://nenshu.clawtechjp.com/">年収UPシミュレーター</a></li><li><a href="https://souba.clawtechjp.com/">土地・不動産の相場チェッカー</a></li><li><a href="https://tochi-shindan.clawtechjp.com/">町名別 土地相場診断</a></li><li><a href="https://souzoku.clawtechjp.com/">相続した家と土地の診断</a></li><li><a href="https://kurashi.clawtechjp.com/">くらしのアプリ棚</a></li><li><a href="https://tsuki.clawtechjp.com/">月の占い(月星座・相性・数秘術)</a></li><li><a href="https://japan.clawtechjp.com/">Japan Local Kits(訪日客向けの英語ガイド)</a></li><li><a href="https://appdev.clawtechjp.com/">アプリ開発の詰まりと直し方</a></li></ul></div><style>.ct-sites{margin:16px 0 0;font-size:13px;line-height:1.5}.ct-sites p{margin:0;font-weight:700}.ct-sites ul{list-style:none;margin:0;padding:0}.ct-sites li{display:inline-block;margin:0 14px 0 0;max-width:100%}.ct-sites a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style><!--CT-RELATED:END--></footer>
 <script>
-(function(){if(!navigator.clipboard)return;
+(function(){if(!navigator.clipboard)return;var n;
 document.querySelectorAll('.mail').forEach(function(m,i){
  var b=document.createElement('button');b.type='button';b.textContent='この文例をコピー';
  b.style.cssText='display:block;min-height:48px;padding:0 20px;margin:8px 0 20px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer';
@@ -308,6 +309,10 @@ document.querySelectorAll('.mail').forEach(function(m,i){
  b.addEventListener('click',function(){navigator.clipboard.writeText(m.textContent.trim()).then(function(){
   b.textContent='コピーしました';if(window.gtag)gtag('event','template_copy',{template:'site-kosho-'+(i+1),transport_type:'beacon'});
   setTimeout(function(){b.textContent='この文例をコピー'},2500);
+  if(i!==4&&!n){n=document.createElement('a');n.className='diagcta';n.href='../?utm_source=blog&utm_medium=article&utm_campaign=site-kosho&utm_content=after-copy';
+   n.innerHTML='<b>返事が来るまで、資金は持ちますか → 30秒診断</b><p>連絡先の入力なし・営業電話は来ません。</p>';
+   n.addEventListener('click',function(){if(window.gtag)gtag('event','cta_click',{cta:'kosho_copy_shindan',transport_type:'beacon'})})}
+  if(i!==4&&n)b.after(n);
  },function(){b.textContent='コピーできませんでした。文を選んでコピーしてください'})});
  m.after(b);
 });})();
