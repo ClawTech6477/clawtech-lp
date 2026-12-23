@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>支払いサイト60日の数え方｜締め日から日数を出す計算と、2027年4月の変更</title><meta name="description" content="支払いサイトの60日は、締め日ではなく納品を受けた日から数えます。締め日と支払日を選ぶと最長の日数と、取適法の考え方に収まるかが出ます。手形・でんさいの扱い、対象になる会社の規模、2027年4月に始まる告示も公式資料で整理しました。">
+<link rel="canonical" href="https://clawtechjp.com/shikin/blog/shiharai-site-60nichi.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:title" content="支払いサイト60日の数え方｜締め日から日数を出す計算と、2027年4月の変更"><meta property="og:description" content="締め日と支払日を選ぶと、一番長く待つ分が何日目になるかが分かります。"><meta property="og:url" content="https://clawtechjp.com/shikin/blog/shiharai-site-60nichi.html">
+<meta property="og:image" content="https://clawtechjp.com/shikin/blog/img/ai/shiharai-site-kosho-bunrei-og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "支払いサイト60日の数え方｜締め日から日数を出す計算と、2027年4月の変更", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "ClawTech"}, "publisher": {"@type": "Organization", "name": "ClawTech", "url": "https://clawtechjp.com/"}, "mainEntityOfPage": "https://clawtechjp.com/shikin/blog/shiharai-site-60nichi.html", "inLanguage": "ja"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "支払いサイトの60日は、いつから数えますか？", "acceptedAnswer": {"@type": "Answer", "text": "納品を受けた日を1日目として数えます。締め日・検収が終わった日・請求書が届いた日からではありません。"}}, {"@type": "Question", "name": "月末締め・翌月末払いは60日を超えますか？", "acceptedAnswer": {"@type": "Answer", "text": "大の月が続くと最長62日目になりますが、公正取引委員会のテキストでは「受領後60日以内」を「受領後2か月以内」として運用し、支払遅延として問題とはしていない、と説明されています。"}}, {"@type": "Question", "name": "支払日が土日に当たる時、翌営業日に払ってよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "翌営業日に延ばすことを、前もって書面等で合意しておく必要があります。延ばした結果60日（2か月）を超える場合は、延ばす期間が2日以内の時に限られます。"}}, {"@type": "Question", "name": "小さい会社どうしの取引にも60日の決まりはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "2027年4月1日から、独占禁止法にもとづく告示により、取適法の規模の条件に当てはまらない製造委託等でも、受領から60日以内に支払わないことが原則として禁止されます。受注側の取引上の地位が劣っていないと認められる場合や、正当な理由がある場合は除かれます。"}}]}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#F4F6F5;--card:#FBFCFB;--ink:#1C2430;--soft:#55606C;--line:#D3DBD9;--ac:#1D4E89;--on:#fff;--ok:#1B6B43;--ng:#A92B18}
+@media(prefers-color-scheme:dark){:root{--bg:#12171D;--card:#1B222B;--ink:#E8ECF0;--soft:#A9B4C0;--line:#36414D;--ac:#8DB8EE;--on:#0E1722;--ok:#7BD3A4;--ng:#FF9C8A}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+.wrap{max-width:680px;margin:0 auto;padding:32px 18px 56px}
+.crumb,.meta,.note{font-size:12.5px;color:var(--soft)}.crumb{margin-bottom:16px}
+h1{font-size:clamp(22px,5.6vw,29px);line-height:1.45;margin-bottom:8px}
+h2{font-size:20px;line-height:1.5;margin:44px 0 12px}h3{font-size:16px;margin:24px 0 6px}
+p,ul,ol{font-size:15.5px;margin-bottom:15px}ul,ol{padding-left:22px}li{margin-bottom:7px}
+a{color:var(--ac);text-underline-offset:3px}:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.lead{font-size:16.5px;margin:16px 0 0}
+.calc{background:var(--card);border-radius:16px;padding:20px;margin:24px 0 12px;box-shadow:0 1px 2px #0002,0 8px 24px #0000000f}
+.calc h2{margin:0 0 12px}.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f .w{grid-column:1/-1}
+.f label{display:block;font-size:13px;font-weight:700}
+.f select{width:100%;min-height:48px;margin-top:4px;padding:0 10px;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:10px}
+.res{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.big{font-size:15px;margin:0}.big b{font-size:40px;line-height:1.2;font-variant-numeric:tabular-nums;margin-right:4px}
+.v{font-weight:700;font-size:17px;margin:2px 0 6px}.v.ok{color:var(--ok)}.v.ng{color:var(--ng)}
+.bar{position:relative;height:12px;border-radius:6px;background:var(--line);margin:14px 0 30px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--ok);transition:width .3s}.bar.ng i{background:var(--ng)}
+.bar span{position:absolute;left:50%;top:-4px;height:20px;border-left:2px solid var(--ink)}.bar em{position:absolute;left:50%;top:17px;transform:translateX(-50%);font-size:12px;font-style:normal;color:var(--soft);white-space:nowrap}
+.res p{font-size:14.5px;margin-bottom:8px}.res p a{display:inline-flex;align-items:center;min-height:44px}
+.sc{overflow-x:auto;margin-bottom:14px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.key{border-left:4px solid var(--ac);background:var(--card);padding:14px 16px;margin:0 0 16px;font-size:15.5px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 22px;border-radius:999px;background:var(--ac);color:var(--on);font-weight:700;text-decoration:none;margin:6px 0 10px;text-align:center}
+.end{background:var(--card);border-radius:16px;padding:20px;margin-top:40px}.end h2{margin-top:0}
+.footer{text-align:center;font-size:12.5px;color:var(--soft);padding:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RZ1TP2K3N0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RZ1TP2K3N0');</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfezmp82af");</script>
+</head><body>
+<div class="wrap">
+<nav class="crumb"><a href="../">資金繰り緊急度診断</a> › <a href="./">読みもの</a> › 支払いサイト60日の数え方</nav>
+<main>
+<h1>支払いサイト60日の数え方</h1>
+<p class="meta">更新: 2026-12-24｜公正取引委員会・中小企業庁のテキスト（令和8年11月版）と法律の原文で確認</p>
+<p class="lead">60日は、締め日ではなく<strong>納品を受けた日を1日目</strong>として数えます。締め日と支払日を選ぶと、一番長く待つ分が何日目になるかが出ます。</p>
+<section class="calc" aria-labelledby="calc-h">
+<h2 id="calc-h">今の支払条件を確かめる</h2>
+<div class="f">
+<label class="w">仕事の種類<select id="kind"><option value="g" selected>物・データなどを納める</option><option value="s">毎月つづく同じ作業（月まとめの条件あり）</option></select></label>
+<label>締め日<select id="close"><option value="5">5日</option><option value="10">10日</option><option value="15">15日</option><option value="20">20日</option><option value="25">25日</option><option value="31" selected>末日</option></select></label>
+<label>支払う月<select id="off"><option value="0">当月</option><option value="1">翌月</option><option value="2" selected>翌々月</option><option value="3">3か月後</option></select></label>
+<label>支払日<select id="pay"><option value="5">5日</option><option value="10">10日</option><option value="15">15日</option><option value="20">20日</option><option value="25">25日</option><option value="31" selected>末日</option></select></label>
+<label>支払い方<select id="how"><option value="f" selected>振込・現金</option><option value="d">でんさい・一括決済</option><option value="t">約束手形</option></select></label>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+</section>
+<p class="note">選んだ内容は氏名などと結びつけず、利用状況の集計にだけ使います。日数は2027〜2028年の全部の締め日で計算した最長です。「月まとめの条件」は<a href="#tsuki">下の説明</a>をご覧ください。違反かどうかを判定するものではありません。</p>
+
+<h2>よくある支払条件の早見表</h2>
+<p>物やデータを納める取引の場合です。</p>
+<div class="sc"><table><thead><tr><th>締め日・支払日</th><th>最長</th><th>60日（2か月）以内か</th></tr></thead><tbody>
+<tr><td>月末締め・翌月15日払い</td><td>46日目</td><td>収まる</td></tr>
+<tr><td>月末締め・翌月末払い</td><td>62日目</td><td>収まる（2か月以内の扱い）</td></tr>
+<tr><td>20日締め・翌月20日払い</td><td>62日目</td><td>収まる（2か月以内の扱い）</td></tr>
+<tr><td>20日締め・翌月末払い</td><td>72日目</td><td><strong>超える分が出る</strong></td></tr>
+<tr><td>25日締め・翌々月5日払い</td><td>72日目</td><td><strong>超える分が出る</strong></td></tr>
+<tr><td>月末締め・翌々月10日払い</td><td>72日目</td><td><strong>超える分が出る</strong></td></tr>
+<tr><td>月末締め・翌々月末払い</td><td>92日目</td><td><strong>超える分が出る</strong></td></tr>
+</tbody></table></div>
+<h3>月末締め・翌月末払いの「61日目・62日目」</h3>
+<p>31日まである月が入ると、1日に納めた分の支払いは61日目か62日目になります。公正取引委員会のテキストは、「受領後60日以内」を「受領後2か月以内」として運用していて、<strong>支払遅延として問題とはしていない</strong>と説明しています（65ページ）。月末締め・翌々月10日払いのように、締め日から1か月を超える形は別です。</p>
+
+<h2>2027年4月から、会社の規模を問わず60日が原則に</h2>
+<div class="key">「うちの取引は規模の条件に当たらないから関係ない」とは言えなくなります。</div>
+<p>2027年4月1日に、独占禁止法にもとづく新しい告示が始まります。取適法の規模の条件に当てはまらない取引でも、製造委託などの代金を、受け取った日から60日を過ぎても支払わないことが原則として禁止されます。</p>
+<p>除かれるのは、受注側の取引上の地位が発注側に劣っていないと認められる場合と、正当な理由がある場合です。正当な理由の例には、検査に時間がかかる取引で、発注の時に十分話し合い、合理的な理由で支払条件を決めた場合などが挙げられています。</p>
+<div class="sc"><table><thead><tr><th>いつ</th><th>何が変わるか</th></tr></thead><tbody>
+<tr><td>2026年1月1日</td><td>取適法が始まる。対象の取引では、この日以後の発注の代金を手形で払うことが禁止</td></tr>
+<tr><td>2026年9月30日</td><td>多くの金融機関が、手形・小切手を振り出せる最後の日に設定</td></tr>
+<tr><td>2027年3月31日</td><td>電子交換所での手形・小切手の交換が廃止</td></tr>
+<tr><td>2027年4月1日</td><td>規模を問わない「60日以内の支払い」の告示が始まる</td></tr>
+</tbody></table></div>
+
+<h2>取適法の対象になる会社の規模</h2>
+<p>仕事の種類ごとに、<strong>資本金か従業員数のどちらか</strong>が当てはまると対象になります。</p>
+<div class="sc"><table><thead><tr><th>仕事の種類</th><th>発注する側</th><th>受ける側（個人も含む）</th></tr></thead><tbody>
+<tr><td rowspan="3">製造・修理・納品先への運送、プログラムの作成、運送・倉庫保管・情報処理</td><td>資本金3億円を超える</td><td>3億円以下</td></tr>
+<tr><td>資本金1千万円を超え3億円以下</td><td>1千万円以下</td></tr>
+<tr><td>従業員300人を超える</td><td>300人以下</td></tr>
+<tr><td rowspan="3">デザイン・映像・文章などの作成、上の3つ以外のサービス</td><td>資本金5千万円を超える</td><td>5千万円以下</td></tr>
+<tr><td>資本金1千万円を超え5千万円以下</td><td>1千万円以下</td></tr>
+<tr><td>従業員100人を超える</td><td>100人以下</td></tr>
+</tbody></table></div>
+<p>建設業者どうしの建設工事の下請けは、取適法の対象から除かれています。決まった規格の品をそのまま買う取引も、原則として「委託」に当たりません。自社向けに加工してもらう場合は当たります。</p>
+
+<h2>手形サイト・でんさいの満期はどう見るか</h2>
+<p>手形サイトは、手形を振り出した日から満期日までの日数です。以前は、手形の期間が60日を超えると指導の対象でした（2024年11月から業種を問わず60日）。今は取適法の対象なら、<strong>何日の手形でも代金の支払いには使えません</strong>。</p>
+<p>でんさい（電子記録債権）や一括決済は使えますが、納品を受けた日から60日以内に決めた支払期日までに、手数料などを引かれず満額を受け取れることが条件です。「翌月末にでんさいを発行し、その60日後が満期」という形は、この条件に合いません。</p>
+
+<h2>間違えやすい4つの点</h2>
+<h3>請求書が遅れた時</h3>
+<p>請求書が届いていなくても、支払期日までに払う必要があります。請求が遅い相手には、早めに出してもらうよう声をかけます。</p>
+<h3>検収に時間がかかる時</h3>
+<p>検査をするかどうかに関係なく、受け取った日から数えます。「検収月末締め・翌月末払い」は、検収が翌月にずれると60日を超えるので、検査の日数を見込んで支払日を決めます。</p>
+<h3>支払日が土日・祝日の時</h3>
+<p>翌営業日に延ばすなら、<strong>前もって書面等で合意</strong>しておきます。延ばした結果60日（2か月）を超える場合は、延ばせるのは2日以内です。60日以内に収まるなら、合意があれば2日を超えても問題とされません。</p>
+<h3 id="tsuki">毎月つづく作業をまとめて払う時</h3>
+<p>サービスは、1回ごとに作業が終わった日から数えるのが原則です。次の3つがそろうと、締め日にまとめて提供を受けたものとして、締め日から60日（2か月）以内に払えます。</p>
+<ul><li>月ごとの締めで払うことを話し合って決め、発注書などに書いてある</li><li>その期間の代金、または計算の仕方が書いてある</li><li>同じ種類の作業が続いている</li></ul>
+
+<h2>払う側が、支払日を早める前に決めること</h2>
+<ol><li>取引先ごとに、締め日・支払日・支払い方・受け取った日の記録があるかを一覧にする</li><li>最長の日数が60日（2か月）を超える取引先から直す</li><li>支払いが早まる最初の月に、2か月分が重ならないかを資金繰り表で見る</li><li>振込手数料は払う側が持つ。支払いを早めた事を理由に、代金を下げない</li><li>休業日の扱いを含めて書面にし、取引先へ知らせる</li></ol>
+<p>知らせる文と覚書は、<a href="shiharai-site-kosho-bunrei.html#bunrei5">そのまま使えるメール文例（払う側・受け取る側の6つ）</a>にまとめています。</p>
+<p>遅れた時の利息は年14.6%です。100万円の支払いが、受け取った日から60日を過ぎた後30日遅れると、約12,000円になります（100万円×14.6%×30日÷365日）。</p>
+
+<section class="end"><h2>締めと支払いの作業も、短くできます</h2>
+<p>支払日を早めると、請求書の確認から振込までに使える日が減ります。受け取った日の記録、請求書との照合、支払予定表のうち、どれから自動にすると楽になるかを6つの質問で見られます。</p>
+<a class="btn" data-cta="site60_shindan" href="/shindan.html?src=shiharai-site-60nichi">減らせる作業を無料で診断する</a>
+<p class="note" style="margin:0">入金を待つ側で、今月の資金が心配な時は<a data-cta="site60_shikin" href="../?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=site60">資金繰りの30秒診断</a>へ。</p></section>
+
+<h2>困った時の相談先と、このページの根拠</h2>
+<p>対象になるかの判断や、相手が話し合いに応じない時は、<a href="https://www.zenkyo.or.jp/kakekomi/" rel="noopener">取引かけこみ寺</a>（相談無料・0120-418-618・平日9〜12時と13〜17時）に相談できます。</p>
+<ul class="note"><li><a href="https://www.jftc.go.jp/file/r8_tekisut.pdf" rel="noopener">公正取引委員会・中小企業庁「取適法テキスト」令和8年11月版（PDF）</a>: 数え方と休業日 65〜67ページ、手形の交換廃止と周知 214〜216ページ、2027年4月の告示 255〜259ページ</li>
+<li><a href="https://laws.e-gov.go.jp/law/331AC0000000120" rel="noopener">法律の原文（e-Gov）</a>: 対象 第2条、支払期日 第3条、遅延利息 第6条</li>
+<li><a href="https://www.jftc.go.jp/toriteki/toriteki_qa.html" rel="noopener">公正取引委員会 よくある質問</a>: 請求書の遅れ Q77、振込手数料 Q99</li></ul>
+<p class="note">一般的な説明です。個別の取引の判断は、上の窓口や弁護士に確かめてください。</p>
+</main></div>
+<footer class="footer">
+  <p>運営: <a href="https://clawtechjp.com/">ClawTech（クロウテック）</a>｜<a href="../">資金繰り緊急度診断</a></p>
+<!--CT-RELATED:START--><div class="ct-sites" role="navigation" aria-label="ClawTech の関連サイト"><p>ClawTech の関連サイト</p><ul><li><a href="https://nenshu.clawtechjp.com/">年収UPシミュレーター</a></li><li><a href="https://souba.clawtechjp.com/">土地・不動産の相場チェッカー</a></li><li><a href="https://tochi-shindan.clawtechjp.com/">町名別 土地相場診断</a></li><li><a href="https://souzoku.clawtechjp.com/">相続した家と土地の診断</a></li><li><a href="https://kurashi.clawtechjp.com/">くらしのアプリ棚</a></li><li><a href="https://tsuki.clawtechjp.com/">月の占い(月星座・相性・数秘術)</a></li><li><a href="https://japan.clawtechjp.com/">Japan Local Kits(訪日客向けの英語ガイド)</a></li><li><a href="https://appdev.clawtechjp.com/">アプリ開発の詰まりと直し方</a></li></ul></div><style>.ct-sites{margin:16px 0 0;font-size:13px;line-height:1.5}.ct-sites p{margin:0;font-weight:700}.ct-sites ul{list-style:none;margin:0;padding:0}.ct-sites li{display:inline-block;margin:0 14px 0 0;max-width:100%}.ct-sites a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style><!--CT-RELATED:END--></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},E=['kind','close','off','pay','how'].map($),box=$('res');
+function last(y,m){return new Date(y,m+1,0).getDate()}
+function dt(y,m,d){return new Date(y,m,Math.min(d,last(y,m)))}
+function days(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5)+1}
+function jp(d){return (d.getMonth()+1)+'月'+d.getDate()+'日'}
+function name(d){return d===31?'末日':d+'日'}
+var OFF=['当月','翌月','翌々月','3か月後の'];
+function calc(k,c,o,p){
+ if(o===0&&(p<=c))return null;
+ var best=null;
+ for(var i=0;i<24;i++){ // 2027年1月から2年分の締め日を全部見る
+  var cl=dt(2027,i,c),from=k==='g'?new Date(cl.getFullYear(),cl.getMonth(),1):cl;
+  if(k==='g'&&c!==31){var pr=dt(cl.getFullYear(),cl.getMonth()-1,c);from=new Date(pr.getFullYear(),pr.getMonth(),pr.getDate()+1)}
+  var pd=dt(cl.getFullYear(),cl.getMonth()+o,p),n=days(from,pd);
+  if(!best||n>best.n)best={n:n,from:from,pay:pd}
+ }
+ best.ok=k==='g'?(o===0||(o===1&&p<=c)):(o<2||(o===2&&p<=c));
+ return best;
+}
+window.__site60=calc;
+function show(){
+ var k=E[0].value,c=+E[1].value,o=+E[2].value,p=+E[3].value,h=E[4].value,r=calc(k,c,o,p),t='';
+ if(!r){box.innerHTML='<p class="v ng">この組み合わせでは、支払日が締め日より前になります。</p><p>支払う月か支払日を選び直してください。</p>';return 'invalid'}
+ var ok=r.ok&&h!=='t',start=k==='g'?'納品を受けた日':'締め日';
+ t+='<p class="big">'+start+'から数えて最長<br><b>'+r.n+'</b>日目</p>';
+ t+='<p class="v '+(ok?'ok':'ng')+'">'+(h==='t'?'手形での支払いは、取適法の対象なら日数に関係なく禁止です':ok?(r.n>60?'60日を少し超えますが「2か月以内」に収まる形です':'60日以内に収まる形です'):'60日（2か月）を超える分が出ます')+'</p>';
+ t+='<div class="bar'+(ok?'':' ng')+'" aria-hidden="true"><i style="width:'+Math.min(100,r.n/120*100)+'%"></i><span></span><em>60日</em></div>';
+ t+='<p>一番長く待つ例: '+(k==='g'?jp(r.from)+'に納めた分':jp(r.from)+'締めの分')+'が、'+jp(r.pay)+'の支払いになります。</p>';
+ if(!r.ok)t+='<p>'+name(c)+'締めのままなら、支払日を<strong>'+(k==='g'?'翌月':'翌々月')+name(c)+'まで</strong>に早めると収まります。</p><p><a data-cta="site60_bunrei" href="shiharai-site-kosho-bunrei.html#bunrei1">早めてほしいと頼む文例</a>　<a data-cta="site60_bunrei" href="shiharai-site-kosho-bunrei.html#bunrei5">早めると知らせる文例</a></p>';
+ else if(r.n>60)t+='<p>公正取引委員会のテキストは、大の月も小の月も同じ1か月として扱い、支払遅延として問題とはしていない、と説明しています。</p>';
+ if(h==='d')t+='<p>でんさい・一括決済は、<strong>満期日・決済日</strong>を「支払日」に入れて見てください。支払期日までに手数料なしで満額を受け取れない形は使えません。</p>';
+ box.innerHTML=t;return h==='t'?'tegata':ok?'ok':'over';
+}
+show();
+E.forEach(function(e){e.addEventListener('change',function(){var r=show();if(window.gtag)gtag('event','site60_calc',{result:r,terms:E.map(function(x){return x.value}).join('-'),transport_type:'beacon'})})});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-cta]');if(a&&window.gtag)gtag('event','cta_click',{cta:a.dataset.cta,transport_type:'beacon'})});
+})();</script></body></html>
