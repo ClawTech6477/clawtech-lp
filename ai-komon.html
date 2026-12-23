@@ -114,6 +114,11 @@ footer{background:var(--kachi-deep);padding:20px var(--pad);text-align:center;}
 footer p{font-size:12px;color:rgba(255,255,255,.35);}
 footer a{color:rgba(255,255,255,.35);}
 footer a:hover{color:var(--yamabuki);}
+/* 1224look */
+.contact,#contact{color:#fff;}
+.ct-lead-note{color:#fff!important;}
+footer p,footer a{color:rgba(255,255,255,.72);}
+footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "生成AI顧問・業務自動化｜ClawTech", "description": "20のAIエージェントを自社で稼働させている実績で、御社の業務自動化を支援。フォームを送るだけで翌日以内に提案します。オンライン面談不要で始められます。", "url": "https://clawtechjp.com/ai-komon.html", "provider": {"@type": "Organization", "name": "ClawTech", "url": "https://clawtechjp.com/"}}</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfeyltk7y2");</script>
@@ -262,7 +267,7 @@ footer a:hover{color:var(--yamabuki);}
   <div class="contact-inner">
     <h2 class="contact-h">課題を送るだけ。<br>オンライン面談不要で始められます。</h2>
     <p class="contact-note">フォームを送信するだけで、翌日以内に整理・提案をメールでお返しします。電話での勧誘は一切ありません。「まだ具体的じゃない」段階でも大丈夫です。</p>
-    <form class="form" id="contactForm" action="https://formspree.io/f/xpqjbyya" method="POST">
+    <form class="form" id="contactForm" action="https://formspree.io/f/xpqjbyya" method="POST" data-ct-lead="ai-komon">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none!important">
       <input type="hidden" name="_subject" value="【AI顧問相談】お問い合わせ">
       <input type="hidden" name="流入元" value="ai-komon">
@@ -302,17 +307,6 @@ footer a:hover{color:var(--yamabuki);}
   <p>&copy; 2026 ClawTech｜<a href="/">トップページ</a>｜<a href="/shindan.html">DX診断（30秒）</a>｜<a href="/meo.html">MEO対策</a></p>
 <!--CT-RELATED:START--><div class="ct-sites" role="navigation" aria-label="ClawTech の関連サイト"><p>ClawTech の関連サイト</p><ul><li><a href="https://nenshu.clawtechjp.com/">年収UPシミュレーター</a></li><li><a href="https://souba.clawtechjp.com/">土地・不動産の相場チェッカー</a></li><li><a href="https://tochi-shindan.clawtechjp.com/">町名別 土地相場診断</a></li><li><a href="https://souzoku.clawtechjp.com/">相続した家と土地の診断</a></li><li><a href="https://kurashi.clawtechjp.com/">くらしのアプリ棚</a></li><li><a href="https://tsuki.clawtechjp.com/">月の占い(月星座・相性・数秘術)</a></li><li><a href="https://japan.clawtechjp.com/">Japan Local Kits(訪日客向けの英語ガイド)</a></li><li><a href="https://appdev.clawtechjp.com/">アプリ開発の詰まりと直し方</a></li></ul></div><style>.ct-sites{margin:16px 0 0;font-size:13px;line-height:1.5}.ct-sites p{margin:0;font-weight:700}.ct-sites ul{list-style:none;margin:0;padding:0}.ct-sites li{display:inline-block;margin:0 14px 0 0;max-width:100%}.ct-sites a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style><!--CT-RELATED:END--></footer>
 
-<script>
-const form=document.getElementById('contactForm');
-if(form){form.addEventListener('submit',function(e){
-  e.preventDefault();
-  const btn=form.querySelector('button[type=submit]');
-  btn.disabled=true;btn.textContent='送信中...';
-  fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
-    .then(()=>{btn.textContent='送信しました ✓';form.reset();})
-    .catch(()=>{form.submit();})
-    .finally(()=>{setTimeout(()=>{btn.disabled=false;btn.textContent='送信する（無料・返信24h以内）';},3000);});
-});}
-</script>
+<script src="/ui/ct-lead.js" defer></script>
 </body>
 </html>

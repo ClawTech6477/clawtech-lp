@@ -163,6 +163,8 @@ footer a:hover{color:#fff;}
   .hero-btns{flex-direction:column;align-items:center;}
   .btn-primary,.btn-secondary{width:100%;max-width:320px;text-align:center;}
 }
+/* 1224look */
+@media(max-width:768px){.nav-links a:not(.nav-cta){display:none;}.nav-logo,.nav-cta{white-space:nowrap;}}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfeyltk7y2");</script>
 </head>
@@ -320,7 +322,7 @@ footer a:hover{color:#fff;}
         <a href="#contact" class="plan-btn">このプランで相談する</a>
       </div>
       <div class="plan-card popular fade-up" style="transition-delay:.07s">
-        <div class="popular-badge">👑 人気 No.1</div>
+        <div class="popular-badge">週1回の改善</div>
         <div class="plan-name">GROWTH</div>
         <div class="plan-price">¥79,800<span class="period">/月</span></div>
         <div class="plan-border"></div>
@@ -365,7 +367,7 @@ footer a:hover{color:#fff;}
       <div class="contact-urgency">🔥 先着3社様限定 初月50%OFF実施中</div>
     </div>
     <div class="contact-form fade-up">
-      <form action="https://formspree.io/f/xpqjbyya" method="POST">
+      <form action="https://formspree.io/f/xpqjbyya" method="POST" data-ct-lead="lp-kaizen">
         <!-- 2026-08-22: スパムボット対策(Formspree標準のハニーポット)。
              人間には見えない欄で、埋まっていた送信はFormspree側で破棄される。
              無料枠は月50件なので、bot送信で枠を食われると本物の問い合わせが届かなくなる -->
@@ -427,5 +429,6 @@ window.addEventListener('scroll', () => {
   backBtn.classList.toggle('show', window.scrollY > 400);
 });
 </script>
+<script src="/ui/ct-lead.js" defer></script>
 </body>
 </html>

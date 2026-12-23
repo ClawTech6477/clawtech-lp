@@ -172,6 +172,8 @@ footer a:hover{color:#fff;}
   .hero-btns{flex-direction:column;align-items:center;}
   .btn-primary,.btn-secondary{width:100%;max-width:320px;text-align:center;}
 }
+/* 1224look */
+@media(max-width:768px){.nav-links a:not(.nav-cta){display:none;}.nav-logo,.nav-cta{white-space:nowrap;}}
 </style>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfeyltk7y2");</script>
 </head>
@@ -304,12 +306,6 @@ footer a:hover{color:#fff;}
           <td class="badge-bad">✕ なし</td>
           <td class="badge-good">✓ 自動連携</td>
         </tr>
-        <tr>
-          <td>総合コスト削減</td>
-          <td class="badge-bad">基準値</td>
-          <td class="badge-med">約60%減</td>
-          <td class="badge-good">約75%減</td>
-        </tr>
       </tbody>
     </table>
   </div>
@@ -339,11 +335,11 @@ footer a:hover{color:#fff;}
         <a href="#contact" class="plan-btn">このプランで相談する</a>
       </div>
       <div class="plan-card popular fade-up" style="transition-delay:.07s">
-        <div class="popular-badge">👑 人気 No.1</div>
+        <div class="popular-badge">週に約3本</div>
         <div class="plan-name">GROWTH</div>
         <div class="plan-price">¥59,800<span class="period">/月</span></div>
         <div class="plan-border"></div>
-        <p class="plan-desc">本格的にSEOで集客したい方に。多くのお客様がこのプランで成果を出しています。</p>
+        <p class="plan-desc">本格的にSEOで集客したい方に。月12本を続けて出します。</p>
         <ul class="plan-features">
           <li>キーワード分析（月50件）</li>
           <li>AI記事自動生成（月12本）</li>
@@ -373,36 +369,6 @@ footer a:hover{color:#fff;}
   </div>
 </section>
 
-<!-- VOICE -->
-<section class="section" style="background:var(--light);">
-  <div class="section-inner">
-    <div class="section-header fade-up">
-      <span class="section-tag">Testimonials</span>
-      <h2 class="section-title">導入企業様の声</h2>
-    </div>
-    <div class="voice-grid">
-      <div class="voice-card fade-up">
-        <div class="voice-stars">★★★★★</div>
-        <div class="voice-result">月間オーガニック流入3倍に</div>
-        <p class="voice-text">導入3ヶ月でブログ記事が24本追加され、検索流入が3倍になりました。以前は記事1本書くのに3日かかっていたのが、今は完全自動です。</p>
-        <div class="voice-meta">IT企業 / 代表取締役 / 40代</div>
-      </div>
-      <div class="voice-card fade-up" style="transition-delay:.07s">
-        <div class="voice-stars">★★★★★</div>
-        <div class="voice-result">SEO費用を月40万→6万円に削減</div>
-        <p class="voice-text">大手SEO会社に月40万払っていましたが、ClawTechに変えて月6万円。成果はむしろ上がっています。競合分析が毎週自動でされるのが特に良い。</p>
-        <div class="voice-meta">製造業 / 営業部長 / 50代</div>
-      </div>
-      <div class="voice-card fade-up" style="transition-delay:.14s">
-        <div class="voice-stars">★★★★☆</div>
-        <div class="voice-result">問い合わせ数が月5件→18件に</div>
-        <p class="voice-text">SEOをやろうと思いつつ放置していましたが、これなら続けられます。記事のクオリティも想像より高く、お客様から「参考になった」と言われることが増えました。</p>
-        <div class="voice-meta">士業事務所 / 所長 / 30代</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CONTACT -->
 <section class="section contact" id="contact">
   <div class="contact-inner">
@@ -413,7 +379,7 @@ footer a:hover{color:#fff;}
       <div class="contact-urgency">🔥 先着5社様限定 初月50%OFF実施中</div>
     </div>
     <div class="contact-form fade-up">
-      <form action="https://formspree.io/f/xpqjbyya" method="POST">
+      <form action="https://formspree.io/f/xpqjbyya" method="POST" data-ct-lead="seo">
         <!-- 2026-08-22: スパムボット対策(Formspree標準のハニーポット)。
              人間には見えない欄で、埋まっていた送信はFormspree側で破棄される。
              無料枠は月50件なので、bot送信で枠を食われると本物の問い合わせが届かなくなる -->
@@ -471,5 +437,6 @@ window.addEventListener('scroll', () => {
   backBtn.classList.toggle('show', window.scrollY > 400);
 });
 </script>
+<script src="/ui/ct-lead.js" defer></script>
 </body>
 </html>
