@@ -1,0 +1,27 @@
+:root{--ct-accent:#c03a1e;--ct-accent-soft:#fbe9e4;--ct-on-accent:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ct-accent:#ff8a6b;--ct-accent-soft:rgba(255,138,107,.16);--ct-on-accent:#2a0d05}}
+.who{display:flex;align-items:center;gap:10px}
+.who .seg{flex:1}
+.next{background:var(--ct-accent);color:var(--ct-on-accent);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.next::before{content:"";position:absolute;right:-90px;top:-70px;width:260px;height:260px;border-radius:50%;border:14px solid currentColor;opacity:.13;box-shadow:0 0 0 14px transparent,0 0 0 26px currentColor}
+.next>*{position:relative}
+.next .when{font-size:1.75rem;font-weight:800;line-height:1.15}
+.next p{font-size:.875rem;line-height:1.6}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ans button{min-height:64px;border-radius:16px;font-weight:700;font-size:.9375rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(255,255,255,.18)}
+.ans [aria-pressed=true]{background:#fff;color:#8f2811}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu button{background:var(--ct-surface-2);border-radius:20px;min-height:96px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700}
+.menu .i{color:var(--ct-accent)}
+.menu small{font-weight:400;color:var(--ct-text-3);font-size:.75rem}
+.pb{display:flex;align-items:baseline;gap:6px}
+.pb b{font-size:2.75rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.graph{width:100%;height:auto;display:block}
+.graph text{font-size:11px;fill:var(--ct-text-3)}
+.day{width:52px;flex:none;text-align:center;font-weight:800;font-size:1.25rem;line-height:1.1}
+.day small{display:block;font-size:.6875rem;font-weight:600;color:var(--ct-text-3)}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--ct-surface-2)}
+.bar i{display:block;transition:width .35s var(--ct-ease)}
+.bar .a{background:var(--ct-ok)}.bar .l{background:#e8a317}.bar .n{background:var(--ct-line-strong)}
+.swatch{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}
+.newpb{animation:pop .5s var(--ct-ease)}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}}
