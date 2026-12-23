@@ -46,6 +46,7 @@
 }
 </script>
 
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   --primary:#0052CC;--primary-dark:#003D99;--primary-light:#EBF2FF;
@@ -64,8 +65,11 @@ a{text-decoration:none;color:inherit;}
 img{max-width:100%;}
 
 /* SCROLL ANIMATION */
-.fade-up{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
-.fade-up.visible{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion:no-preference){
+.js .fade-up{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+.js .fade-up.visible{opacity:1;transform:translateY(0);}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}.hero-badge .dot{animation:none;}}
 
 /* NAV */
 nav{position:fixed;top:0;width:100%;background:#fff;z-index:1000;padding:0 32px;height:64px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);}
@@ -107,7 +111,7 @@ nav{position:fixed;top:0;width:100%;background:#fff;z-index:1000;padding:0 32px;
 .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;max-width:900px;margin:0 auto;}
 .stat-item{text-align:center;padding:20px 16px;border-right:1px solid var(--border);}
 .stat-item:last-child{border-right:none;}
-.stat-num{font-size:clamp(32px,4vw,48px);font-weight:900;color:var(--primary);line-height:1;}
+.stat-num{white-space:nowrap;font-size:clamp(30px,3.4vw,42px);font-weight:900;color:var(--primary);line-height:1;}
 .stat-num sup{font-size:.5em;vertical-align:.4em;}
 .stat-label{font-size:12px;color:var(--gray);margin-top:6px;line-height:1.5;}
 
@@ -166,7 +170,7 @@ nav{position:fixed;top:0;width:100%;background:#fff;z-index:1000;padding:0 32px;
 .plan-card.popular{border-color:var(--primary);border-width:2px;}
 .popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;padding:4px 16px;border-radius:50px;font-size:11px;font-weight:700;white-space:nowrap;}
 .plan-name{font-size:12px;font-weight:700;color:var(--gray);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
-.plan-price{font-size:clamp(24px,3vw,36px);font-weight:900;color:var(--dark);margin-bottom:4px;line-height:1;}
+.plan-price{white-space:nowrap;font-size:clamp(24px,2.5vw,30px);font-weight:900;color:var(--dark);margin-bottom:4px;line-height:1;}
 .plan-price .yen{font-size:.55em;color:var(--primary);font-weight:900;}
 .plan-price .period{font-size:14px;color:var(--gray);font-weight:400;}
 .plan-border{border-top:3px solid var(--primary);margin:16px 0;}
@@ -216,7 +220,7 @@ nav{position:fixed;top:0;width:100%;background:#fff;z-index:1000;padding:0 32px;
 .faq-q .arrow{color:var(--primary);font-size:18px;transition:transform .3s;flex-shrink:0;}
 .faq-item.open .faq-q .arrow{transform:rotate(45deg);}
 .faq-a{font-size:14px;color:var(--gray);line-height:1.9;padding:0 24px;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;background:var(--light);}
-.faq-item.open .faq-a{max-height:200px;padding:18px 24px;}
+.faq-item.open .faq-a{max-height:420px;padding:18px 24px;}
 
 /* CTA / CONTACT */
 .contact{background:var(--primary);}
@@ -233,7 +237,7 @@ nav{position:fixed;top:0;width:100%;background:#fff;z-index:1000;padding:0 32px;
 .form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
 .btn-submit{background:var(--accent);color:#fff;padding:16px;border-radius:var(--radius);font-size:16px;font-weight:700;border:none;cursor:pointer;width:100%;transition:all var(--tr);box-shadow:0 4px 16px rgba(255,107,53,0.35);margin-top:4px;}
 .btn-submit:hover{background:var(--accent-dark);transform:scale(1.02);}
-.form-note{font-size:11px;color:var(--gray);margin-top:12px;line-height:1.6;text-align:center;}
+.contact-inner .form-note{font-size:12px;color:var(--gray);margin-top:12px;line-height:1.6;text-align:center;}
 .req{color:var(--accent);}
 
 /* FOOTER */
@@ -254,6 +258,8 @@ footer a:hover{color:#fff;}
 }
 @media(max-width:768px){
   nav{padding:0 16px;}
+  .nav-links{gap:14px;}
+  .nav-links a{white-space:nowrap;}
   .problem-grid,.voice-grid{grid-template-columns:1fr;}
   .hybrid-flow{grid-template-columns:1fr;gap:16px;}
   .hybrid-arrow{transform:rotate(90deg);margin:0 auto;}
@@ -264,6 +270,8 @@ footer a:hover{color:#fff;}
   #backToTop{bottom:18px;right:18px;}
 }
 @media(max-width:480px){
+  .nav-links a:not(.nav-cta):not([href="#plan"]){display:none;}
+  .form-group input,.form-group select,.form-group textarea{font-size:16px;}
   .hero-btns{flex-direction:column;align-items:center;}
   .btn-primary,.btn-secondary{width:100%;max-width:320px;text-align:center;}
 }
@@ -272,7 +280,7 @@ footer a:hover{color:#fff;}
 </head>
 <body>
 
-<nav>
+<nav aria-label="サイトナビゲーション">
   <a href="../" class="nav-logo" aria-label="ClawTech ホーム">
     <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M16 4C10 4 6 8 6 13c0 3 1.5 5.5 4 7l-2 6h16l-2-6c2.5-1.5 4-4 4-7 0-5-4-9-10-9z" fill="#0052CC"/>
@@ -282,14 +290,12 @@ footer a:hover{color:#fff;}
     </svg>
     ClawTech
   </a>
-  <nav aria-label="サイトナビゲーション">
-    <div class="nav-links">
+  <div class="nav-links">
       <a href="../">ホーム</a>
       <a href="../blog/">ブログ</a>
       <a href="#plan">料金</a>
       <a href="#contact" class="nav-cta">無料相談</a>
-    </div>
-  </nav>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -626,42 +632,42 @@ footer a:hover{color:#fff;}
     </div>
     <div class="faq-inner">
       <div class="faq-item fade-up">
-        <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">
           <span><span class="q-label">Q.</span>本当に初期費用は無料ですか？</span>
           <span class="arrow">+</span>
         </div>
         <div class="faq-a">はい、完全無料です。月額費用のみでご利用いただけます。契約前の相談・提案書・見積もりもすべて無料で対応しています。</div>
       </div>
       <div class="faq-item fade-up">
-        <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">
           <span><span class="q-label">Q.</span>最低契約期間はありますか？</span>
           <span class="arrow">+</span>
         </div>
         <div class="faq-a">3ヶ月からのご契約となります。3ヶ月以降は月単位で更新・解約が可能です。まずは3ヶ月お試しいただくことをおすすめしています。</div>
       </div>
       <div class="faq-item fade-up">
-        <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">
           <span><span class="q-label">Q.</span>どんな業種でも対応できますか？</span>
           <span class="arrow">+</span>
         </div>
         <div class="faq-a">BtoB向けビジネスであれば、基本的にどんな業種でも対応可能です。商材とターゲットを伺い、お受けできるかを無料相談の場でお伝えします。</div>
       </div>
       <div class="faq-item fade-up">
-        <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">
           <span><span class="q-label">Q.</span>成果が出なかった場合はどうなりますか？</span>
           <span class="arrow">+</span>
         </div>
         <div class="faq-a">開始から3ヶ月で商談のアポが1件も取れなかった場合、4ヶ月目の月額を無料にします(FULL COMMITプラン)。その他のプランも毎月の件数をもとに狙いを見直し、反応が出る形に組み直します。</div>
       </div>
       <div class="faq-item fade-up">
-        <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">
           <span><span class="q-label">Q.</span>先着3社の50%OFFキャンペーンはいつまでですか？</span>
           <span class="arrow">+</span>
         </div>
         <div class="faq-a">定員3社に達した時点で終了します。お問い合わせいただければ、現在の受付状況をお伝えします。</div>
       </div>
       <div class="faq-item fade-up">
-        <div class="faq-q" onclick="toggleFaq(this)">
+        <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">
           <span><span class="q-label">Q.</span>契約後すぐに対応してもらえますか？</span>
           <span class="arrow">+</span>
         </div>
@@ -681,7 +687,7 @@ footer a:hover{color:#fff;}
       <div class="contact-urgency">先着3社様限定 初月50%OFF</div>
     </div>
     <div class="contact-form fade-up">
-      <form id="salesForm" action="https://formspree.io/f/xpqjbyya" method="POST">
+      <form id="salesForm" action="https://formspree.io/f/xpqjbyya" method="POST" data-ct-lead="sales" data-ct-event="sales_lead">
         <!-- 2026-08-22: スパムボット対策(Formspree標準のハニーポット)。
              人間には見えない欄で、埋まっていた送信はFormspree側で破棄される。
              無料枠は月50件なので、bot送信で枠を食われると本物の問い合わせが届かなくなる -->
@@ -689,20 +695,20 @@ footer a:hover{color:#fff;}
         <input type="hidden" name="_subject" value="【AI営業代行】お問い合わせ">
         <input type="hidden" name="_next" value="https://clawtechjp.com/sales/thanks.html">
         <div class="form-group">
-          <label>会社名・お名前 <span class="req">*</span></label>
-          <input type="text" name="name" placeholder="例：株式会社〇〇　山田 太郎" required>
+          <label for="sf-name">お名前 <span class="req">*</span></label>
+          <input type="text" id="sf-name" name="name" placeholder="例：山田 太郎" autocomplete="name" required>
         </div>
         <div class="form-group">
-          <label>メールアドレス <span class="req">*</span></label>
-          <input type="email" name="email" placeholder="例：info@example.com" required>
+          <label for="sf-email">メールアドレス <span class="req">*</span></label>
+          <input type="email" id="sf-email" name="email" autocomplete="email" placeholder="例：info@example.com" required>
         </div>
         <div class="form-group">
-          <label>会社名・屋号</label>
-          <input type="text" name="company" placeholder="株式会社〇〇">
+          <label for="sf-company">会社名・屋号</label>
+          <input type="text" id="sf-company" name="company" autocomplete="organization" placeholder="株式会社〇〇">
         </div>
         <div class="form-group">
-          <label>ご興味のプラン</label>
-          <select name="plan" aria-label="ご希望のプラン">
+          <label for="sf-plan">ご興味のプラン</label>
+          <select id="sf-plan" name="plan">
             <option value="">▼ プランを選択（未定でもOK）</option>
             <option value="ライト">LIGHT（¥29,800/月）</option>
             <option value="スタンダード">STANDARD（¥59,800/月）</option>
@@ -712,8 +718,8 @@ footer a:hover{color:#fff;}
           </select>
         </div>
         <div class="form-group">
-          <label>現在の課題・お問い合わせ内容</label>
-          <textarea name="message" placeholder="例：〇〇業界の新規顧客を月3社増やしたい、営業担当がいない、など"></textarea>
+          <label for="sf-msg">現在の課題・お問い合わせ内容</label>
+          <textarea id="sf-msg" name="message" placeholder="例：〇〇業界の新規顧客を月3社増やしたい、営業担当がいない、など"></textarea>
         </div>
         <button type="submit" class="btn-submit">無料相談を申し込む →</button>
         <p class="form-note">送信後24時間以内にご返信します。営業・スパムメールは一切送りません。<br>個人情報はサービス提供目的のみに使用します。</p>
@@ -746,18 +752,13 @@ window.addEventListener('scroll', () => {
   backBtn.classList.toggle('show', window.scrollY > 400);
 });
 
-// 2026-11-10 問い合わせ送信をGA4に送る(lp_ga4_cycle の LP実験判定=sales_lead/セッション で採否を決める)
-document.getElementById('salesForm').addEventListener('submit',function(){
-  var pl=this.querySelector('select');
-  gtag('event','sales_lead',{page:'sales',plan:pl?pl.value:'',transport_type:'beacon'});
-});
-
 function toggleFaq(el) {
   const item = el.closest('.faq-item');
   const isOpen = item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-  if(!isOpen) item.classList.add('open');
+  document.querySelectorAll('.faq-item').forEach(i => {i.classList.remove('open');i.querySelector('.faq-q').setAttribute('aria-expanded','false');});
+  if(!isOpen){item.classList.add('open');el.setAttribute('aria-expanded','true');}
 }
 </script>
+<script src="/ui/ct-lead.js" defer></script>
 </body>
 </html>

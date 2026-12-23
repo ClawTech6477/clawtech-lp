@@ -472,7 +472,7 @@ label.fl{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;margi
   .chat-fab{right:16px;bottom:72px;}
   .chat-widget{right:12px;bottom:72px;}
 }
-.hh1 .nb{display:inline-block}
+.hh1 .nb,.h-eyebrow .nb{display:inline-block}
 
 /* ===== 2026-11-18 スリム化(UU「長すぎ・見づらい」) ===== */
 body{font-size:16px;}
@@ -624,7 +624,7 @@ label.fl{font-size:14px;}
 <!-- 1. FV -->
 <section id="hero">
   <div class="hw">
-    <p class="h-eyebrow">LP制作・業務自動化｜¥98,000〜・最短7営業日</p>
+    <p class="h-eyebrow">LP制作・業務自動化｜<span class="nb">¥98,000〜・最短7営業日</span></p>
     <h1 class="hh1"><span class="nb">自社で20台のAIが</span><span class="nb">毎日稼働中。</span><br><em><span class="nb">その仕組みを、</span><span class="nb">そのまま御社に</span><span class="nb">移植します。</span></em></h1>
     <p class="h-lead">中小企業の集客ページと定型作業の自動化を、作る人が直接お受けします。</p>
     <div class="ha">
@@ -763,7 +763,7 @@ label.fl{font-size:14px;}
         <ul class="contact-facts"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>相談・見積もりは無料</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>NDA（秘密保持契約）締結可</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>オンラインで全国対応</span></li></ul>
         <a class="side-shindan" href="https://clawtechjp.com/shindan.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'contact','cta':'shindan'})">先に30秒の無料DX診断で、自社の優先順位を見る →</a>
       </div>
-      <form id="contactForm" action="https://formspree.io/f/xpqjbyya" method="POST">
+      <form id="contactForm" action="https://formspree.io/f/xpqjbyya" method="POST" data-ct-lead="top">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none!important">
         <input type="hidden" name="_subject" value="【ClawTech】お問い合わせ">
         <div class="frow">
@@ -867,7 +867,7 @@ function typing(ms,cb){var t=el('div','cb-msg bot');var d=el('div','cb-typing');
 function startLead(ctx){leadState={data:{},message:lastText||''};if(ctx&&ctx.service)leadState.data.service=ctx.service;typing(500,function(){appendMsg('bot','ありがとうございます。\n下の項目をご記入ください。');runLeadStep(0);});}
 function runLeadStep(i){if(i>=LEAD.length){submitLead();return;}var step=LEAD[i];var fields=step.fields;appendMiniForm(fields,leadState.data,function(vals){Object.keys(vals).forEach(function(k){leadState.data[k]=vals[k];});runLeadStep(i+1);});}
 function appendMiniForm(fields,preset,onNext){var wrap=el('div','cb-msg bot');var card=el('div','cb-miniform');var getters={};fields.forEach(function(f){var g=el('div','cb-mf-group');var lbl=el('label','cb-mf-label',f.label+(f.required?'<span class="cb-mf-req">*</span>':''));g.appendChild(lbl);if(f.type==='chips'){var row=el('div','cb-mf-chips');var sel=preset[f.name]||null;f.options.forEach(function(opt){var b=el('button','cb-mf-chip'+(opt===sel?' active':''),opt);b.type='button';b.addEventListener('click',function(){Array.prototype.forEach.call(row.querySelectorAll('.cb-mf-chip'),function(c){c.classList.remove('active');});b.classList.add('active');sel=opt;chk();});row.appendChild(b);});g.appendChild(row);getters[f.name]=function(){return sel;};}else{var inp2=document.createElement('input');inp2.type=f.type||'text';inp2.className='cb-mf-input';inp2.placeholder=f.placeholder||'';inp2.addEventListener('input',chk);g.appendChild(inp2);getters[f.name]=function(){return inp2.value.trim();};}card.appendChild(g);});var nb=el('button','cb-mf-next','次へ →');nb.type='button';nb.disabled=!fields.every(function(f){return !f.required;});function chk(){nb.disabled=!fields.every(function(f){if(!f.required)return true;var v=getters[f.name]();if(f.type==='email')return v&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);return!!v;});}chk();nb.addEventListener('click',function(){var vals={};fields.forEach(function(f){vals[f.name]=getters[f.name]();});Array.prototype.forEach.call(card.querySelectorAll('input,button'),function(e){e.disabled=true;});nb.textContent='✓ 送信しました';onNext(vals);});card.appendChild(nb);wrap.appendChild(card);cbBody.appendChild(wrap);scrollBot();}
-function submitLead(){/* 2026-11-18: 以前は送信せずに「ご連絡します」と表示していた。フォームと同じ宛先へ実際に送る */var d=leadState.data,fd=new FormData();fd.append('_subject','【ClawTech】チャットからの相談');['name','company','email','hope','service'].forEach(function(k){if(d[k])fd.append(k,d[k]);});fd.append('message',leadState.message||'');fd.append('source','chatbot');leadState=null;fetch('https://formspree.io/f/xpqjbyya',{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;try{gtag('event','cta_click',{'page':'lp-top','position':'chatbot','cta':'submit'});}catch(e){}appendMsg('bot','ありがとうございます！\n24時間以内にメールでご連絡します。');appendRestartLink();}).catch(function(){appendMsg('bot','送信できませんでした。お手数ですが、ページ下の相談フォームからお送りください。');appendCTAs([{label:'相談フォームへ',big:true,href:'#contact'}]);});}
+function submitLead(){/* 2026-11-18: 以前は送信せずに「ご連絡します」と表示していた。フォームと同じ宛先へ実際に送る */var d=leadState.data,fd=new FormData();fd.append('_subject','【ClawTech】チャットからの相談');['name','company','email','hope','service'].forEach(function(k){if(d[k])fd.append(k,d[k]);});fd.append('message',leadState.message||'');fd.append('source','chatbot');leadState=null;fetch('https://formspree.io/f/xpqjbyya',{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;try{gtag('event','cta_click',{'page':'lp-top','position':'chatbot','cta':'submit'});window.CTLead&&CTLead.sent('chatbot');}catch(e){}appendMsg('bot','ありがとうございます！\n24時間以内にメールでご連絡します。');appendRestartLink();}).catch(function(){appendMsg('bot','送信できませんでした。お手数ですが、ページ下の相談フォームからお送りください。');appendCTAs([{label:'相談フォームへ',big:true,href:'#contact'}]);});}
 function welcome(){cbBody.innerHTML='';showBackbar(false);leadState=null;typing(600,function(){appendMsg('bot','こんにちは！<strong>藍</strong>です。\nどんなことでもお気軽にどうぞ。');appendChips([{label:'Webサイトを作りたい',flow:'homepage'},{label:'アプリを作りたい',flow:'app'},{label:'業務を自動化したい',flow:'automation'},{label:'MEO・SEOについて',flow:'seo'},{label:'料金を知りたい',flow:'pricing'},{label:'その他・相談したい',flow:'other'}],function(item){handleChip(item);});});}
 function handleChip(item){appendMsg('user',item.label);showBackbar(true);switch(item.flow){case 'homepage':flowSvc('homepage');break;case 'app':flowSvc('app');break;case 'automation':flowAuto();break;case 'seo':flowSvc('seo');break;case 'pricing':flowPricing();break;default:flowDefault();}}
 function flowSvc(key){var s=K.services[key];typing(700,function(){var txt='<strong>'+s.name+'</strong>'+(s.price?'\n費用: '+s.price:'')+(s.turnaround?'\n納期: '+s.turnaround:'')+(s.maintenance?'\n保守: '+s.maintenance:'');appendMsg('bot',txt);appendCTAs([{label:'相談する（無料）',big:true,fn:function(){startLead({service:s.name});}},{label:'料金表を見る',ghost:true,href:'#pricing'}]);appendRestartLink();});}
@@ -911,5 +911,6 @@ var el=document.getElementById('teamRow');if(!el)return;el.innerHTML=T.map(funct
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ClawTechはどのような企業や個人が利用対象ですか", "acceptedAnswer": {"@type": "Answer", "text": "個人や中小規模の事業者が主な対象で、AIを活用した業務の自動化や開発支援、無料の診断ツールを提供しています。"}}, {"@type": "Question", "name": "ClawTechで提供されている主なサービスは何ですか", "acceptedAnswer": {"@type": "Answer", "text": "AIを使った業務の自動化、Webやアプリの開発、無料で使える診断ツールの提供が主なサービス内容です。"}}, {"@type": "Question", "name": "ClawTechの運営元はどこですか", "acceptedAnswer": {"@type": "Answer", "text": "ClawTechの運営はClawTechが行っています。"}}, {"@type": "Question", "name": "ClawTechの診断ツールは有料ですか", "acceptedAnswer": {"@type": "Answer", "text": "ClawTechが提供する診断ツールは無料で使えるものとして案内されています。"}}]}</script>
 </section>
 <!--LLMO:END-->
+<script src="/ui/ct-lead.js" defer></script>
 </body>
 </html>
