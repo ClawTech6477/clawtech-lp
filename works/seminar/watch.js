@@ -1,6 +1,7 @@
 import { phase, narrow, unpack, load, jp, mmss, seed, pack, sessions } from './core.js';
 const $ = id => document.getElementById(id), bench = $('bench');
-const conf = unpack(location.hash.slice(1)) || (() => { const s = seed().items[0]; return unpack(pack({ ...s, id: s.id })); })();
+// 設定は URL に載せない。載せると、他人が作った題やリンクをこのドメインで出せてしまう(なりすまし)。URL は番号だけ
+const box = load(), item = box.items.find(x => x.id === location.hash.slice(1)) ?? seed().items[0], conf = unpack(pack({ ...item, owner: box.me }));
 const LEAD = 60e3;      // 開始の何ミリ秒前に動画を読み始めるか
 const SLACK = 1.0;      // これより離れたら合わせ直す(秒)
 

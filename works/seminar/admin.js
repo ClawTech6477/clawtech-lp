@@ -3,7 +3,7 @@ let S = load(), tab = 'mine', cur = S.items[0]?.id, err = {}, draft = null;
 const app = document.getElementById('app'), me = () => S.users.find(u => u.id === S.me);
 const h = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) { if (v == null || v === false) continue; if (n.startsWith('on')) e[n] = v; else if (n === 'value' || n === 'checked' || n === 'disabled') e[n] = v; else e.setAttribute(n, v === true ? '' : v); } e.append(...k.flat().filter(x => x != null && x !== false)); return e; };
 let tt; const say = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('is-on'), 2600); };
-const link = s => new URL('./watch.html#' + pack({ owner: S.me, title: s.title, video: s.video, len: s.len, rule: s.rule, ctas: s.ctas, end: s.end, note: s.note }), location.href).href;
+const link = s => new URL('./watch.html#' + s.id, location.href).href;
 const status = s => { const p = phase(Date.now(), { sessions: sessions(s.rule, Date.now()), len: s.len }); return p.state === 'live' ? '開催中' : p.next ? `次は ${jp(p.next)}` : 'すべて終了'; };
 const dayStr = d => new Date(d * 864e5).toISOString().slice(0, 10), hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 const open = s => { const r = s?.rule ?? {}, b = s?.ctas ?? []; draft = { id: s?.id ?? null, title: s?.title ?? '', url: s?.url ?? '', kind: r.kind ?? 'day', time: hhmm(r.time ?? 1200), dows: [...(r.dows ?? [2, 5])], n: r.n ?? 3, base: dayStr(r.base ?? Math.floor((Date.now() + JST) / 864e5)), days: (r.days ?? []).map(toJst),
