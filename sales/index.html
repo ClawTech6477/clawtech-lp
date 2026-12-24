@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>営業リスト作成と電話営業の準備｜どこに・何を話すかを用意｜ClawTech</title>
-<meta name="description" content="電話で新しい取引先を探したい会社のための、営業の下準備。狙う会社のリスト、話す台本、結果を残す表を用意し、次にかける順番を一緒に見直します。相談と見積もりは無料。">
+<meta name="description" content="電話で新しい取引先を探したい会社のための、営業の下準備。狙う会社のリスト、話す台本、結果を残す表を用意します。50社の準備一式で33,000円（税込）。相談は無料。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clawtechjp.com/sales/">
 <meta property="og:image" content="https://clawtechjp.com/assets/og-image.jpg">
@@ -25,8 +25,9 @@
   "@type": "LocalBusiness",
   "name": "ClawTech"
  },
- "description": "電話で新しい取引先を探したい会社のための、営業の下準備。狙う会社のリスト、話す台本、結果を残す表を用意し、次にかける順番を一緒に見直します。相談と見積もりは無料。",
- "areaServed": "JP"
+ "description": "電話で新しい取引先を探したい会社のための、営業の下準備。狙う会社のリスト、話す台本、結果を残す表を用意します。50社の準備一式で33,000円（税込）。相談は無料。",
+ "areaServed": "JP",
+ "offers": {"@type": "Offer", "price": "33000", "priceCurrency": "JPY", "description": "50社のリスト、台本1本、結果を残す表（税込・1回きり）", "url": "https://clawtechjp.com/sales/"}
 }
 </script>
 
@@ -40,7 +41,7 @@
    "name": "電話もかけてもらえますか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "いいえ。電話をかけるのは御社の方です。かける先、話す内容、結果を残す表をこちらで用意し、かけた後の見直しまで手伝います。"
+    "text": "いいえ。電話をかけるのは御社の方です。かける先、話す内容、結果を残す表をこちらで用意します。かけた後の見直しは、別料金で手伝います。"
    }
   },
   {
@@ -48,7 +49,7 @@
    "name": "リストの会社は、どこから探しますか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "御社がお持ちの名簿と、国税庁の法人番号公表サイトなど、利用が認められている公開情報を使います。電話番号は、その会社が自社サイトで公開している代表番号だけを載せ、見つからない会社はそう書きます。1社ごとに出どころを残します。"
+    "text": "御社がお持ちの名簿と、国税庁の法人番号公表サイトなど、利用が認められている公開情報を使います。電話番号は、その会社が自社サイトで公開している代表番号だけを載せ、見つからない会社は別の会社に替えます。1社ごとに出どころを残します。"
    }
   },
   {
@@ -64,7 +65,7 @@
    "name": "アポの件数は約束してもらえますか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "お約束していません。件数は商材や相手で変わるためです。かけた結果を数え、次に誰へ、何から話すかを直します。"
+    "text": "お約束していません。件数は商材や相手で変わるためです。かけた数、話せた数、約束の数は、お渡しする表で数えられます。"
    }
   },
   {
@@ -80,7 +81,7 @@
    "name": "料金はいくらですか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "リストの件数と、台本や見直しをどこまで頼むかで変わるため、内容を伺ってから見積もりをお渡しします。相談と見積もりは無料です。"
+    "text": "50社のリスト、台本1本、結果を残す表で33,000円（税込）です。1回きりで、月額はありません。51社目からと、かけた後の見直しは、内容を伺って見積もりをお渡しします。相談と見積もりは無料です。"
    }
   }
  ]
@@ -138,14 +139,15 @@ footer{padding:32px 0;font-size:var(--ct-fs-sm);color:var(--ct-text-3);backgroun
 @media(max-width:600px){.got{grid-template-columns:1fr}.hero{padding:28px 0 48px}.sec{padding:52px 0}.split,.steps{grid-template-columns:1fr}.acts .ct-btn{width:100%}.acts{gap:4px}.rep{padding:20px 16px}.rep dl div{grid-template-columns:6em 1fr auto;gap:8px}.con form{padding:20px 16px}.steps li{display:grid;grid-template-columns:36px 1fr;gap:14px}.steps h3{margin-top:4px}}
 .f select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px}
 .kick{font-weight:700;color:var(--ct-link);margin:0 0 10px;font-size:var(--ct-fs-sm)}.early{margin-top:20px;padding:18px 20px;border-radius:var(--ct-r-lg);background:var(--ct-surface);line-height:1.8}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 32px;align-items:center;margin-top:20px;padding:24px;border-radius:var(--ct-r-lg);background:var(--ct-surface);box-shadow:var(--ct-shadow-1,0 1px 3px #0002)}.price h3{margin:0}.price .yen{margin:4px 0 0;font-weight:700}.price .yen span{font-size:36px;line-height:1.2}.price .yen small{font-weight:400}.price ul{margin:0;padding-left:20px;line-height:1.9;list-style:disc}.price li{display:list-item}.price .small{grid-column:1/-1;margin:0}
 .ct-sites{margin:16px 0 0;font-size:13px;line-height:1.9}.ct-sites p{margin:0;font-weight:700}.ct-sites ul{list-style:none;margin:0;padding:0}.ct-sites li{display:inline-block;margin:0 14px 0 0}</style></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/">ClawTech</a><a href="#get">お渡しする物</a><a href="#contact">相談する</a></div></header>
 <main>
 <section class="hero"><div class="wrap"><div>
 <p class="kick">営業リスト作成と電話営業の準備</p><h1><span>どの会社に電話して、</span><span>何から話すか。</span><span>かける前の準備を引き受けます。</span></h1>
-<p class="lead">狙う会社のリスト、話す台本、結果を残す表を用意します。電話をかけるのは御社の方です。かけた結果を見て、次の相手と話し方を一緒に直します。</p>
+<p class="lead">狙う会社のリスト、話す台本、結果を残す表を用意します。電話をかけるのは御社の方です。</p>
 <div class="acts"><a class="ct-btn ct-btn--primary" href="#contact">無料で相談する</a><a class="sub" href="#get">お渡しする物を見る</a></div>
-<p class="small" style="margin-top:16px">相談と見積もりは無料です。料金は内容を伺ってからお出しします。</p>
+<p class="small" style="margin-top:16px"><strong>50社のリスト・台本・結果の表で33,000円（税込）</strong>。1回きりで、月額はありません。相談は無料です。</p>
 </div>
 <aside class="rep" aria-label="お渡しするリストの1社分の見本"><header><span>リストの1社分</span><span class="ct-pill">見本</span></header>
 <div class="card"><h3>電話の前に見る</h3><dl><div><dt>会社</dt><dd>○○製作所（金属加工・社員30名ほど）</dd></div><div><dt>選んだ理由</dt><dd>自社サイトで新しい工場の求人を出している</dd></div><div><dt>最初の一言</dt><dd>「新しい工場の備品のことで、ご担当の方はいらっしゃいますか」</dd></div><div><dt>出どころ</dt><dd>会社の公式サイト・法人番号公表サイト</dd></div></dl></div>
@@ -153,17 +155,18 @@ footer{padding:32px 0;font-size:var(--ct-fs-sm);color:var(--ct-text-3);backgroun
 <p class="small" style="margin-top:12px">形の見本です。会社と内容は架空のものです。</p></aside>
 </div></section>
 <section class="sec" id="get"><div class="wrap"><div class="hd"><h2>お渡しする物</h2></div>
-<div class="got"><div><h3>電話をかける会社のリスト</h3><p>会いたい相手の条件を決め、御社の名簿と公開情報から選びます。選んだ理由と出どころを1社ごとに付け、かける順に並べます。</p></div><div><h3>話す台本</h3><p>受付での最初の一言、担当者に聞く事、よくある断り方への返し方を、読める長さで書きます。</p></div><div><h3>結果を残す表</h3><p>結果は選ぶだけ、書くのは相手の言葉と次にする事だけ。かけた数、話せた数、約束の数は自動で集計します。</p></div><div><h3>次の順番と話し方の見直し</h3><p>どの業種で話が進み、どこで断られたかを数え、次にかける相手と台本を直します。</p></div></div>
+<div class="got"><div><h3>電話をかける会社のリスト</h3><p>会いたい相手の条件を決め、御社の名簿と公開情報から選びます。選んだ理由と出どころを1社ごとに付け、かける順に並べます。</p></div><div><h3>話す台本</h3><p>受付での最初の一言、担当者に聞く事、よくある断り方への返し方を、読める長さで書きます。</p></div><div><h3>結果を残す表</h3><p>結果は選ぶだけ、書くのは相手の言葉と次にする事だけ。かけた数、話せた数、約束の数は自動で集計します。</p></div><div><h3>次の順番と話し方の見直し（別料金）</h3><p>ご希望の方だけ。どの業種で話が進み、どこで断られたかを数え、次にかける相手と台本を直します。</p></div></div>
+<div class="price" id="price"><div><h3>50社の準備一式</h3><p class="yen"><span class="ct-num">33,000</span>円<small>（税込・1回きり）</small></p></div><ul><li>電話をかける会社のリスト 50社</li><li>話す台本 1本（断られた時の返し方つき）</li><li>結果を残す表</li></ul><p class="small">51社目からと、かけた後の見直しは見積もりです。代表番号を公開していない会社は、別の会社に替えて50社にします。</p></div>
 <div class="split"><div class="us"><h3>御社にお願いすること</h3><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>電話をかけること（1人いれば始められます）</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>会いたい相手と、伝えたい強みを教えること</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>かけた結果を表に入れること</span></li></ul></div>
 <div class="you"><h3>お受けしていないこと</h3><ul style="margin-top:12px;line-height:2"><li style="display:block;margin:0">電話をかける代行</li><li style="display:block;margin:0">メールやSNSの一斉送信</li><li style="display:block;margin:0">商談への同席や代行</li><li style="display:block;margin:0">アポの件数の約束</li></ul></div></div></div></section>
-<section class="sec sec--s"><div class="wrap"><h2>相談から始まるまで</h2><ol class="steps"><li><span class="n ct-num">1</span><div><h3>無料相談（30分・オンライン）</h3><p>商材、会いたい相手、電話をかける方がいるかを伺います。お受けできるかも、この場でお伝えします。</p></div></li><li><span class="n ct-num">2</span><div><h3>見積もり</h3><p>リストの件数、頼む範囲、期間を決めて、金額をお渡しします。ここまで無料です。</p></div></li><li><span class="n ct-num">3</span><div><h3>準備</h3><p>リスト、台本、結果を残す表を作ります。かける前に一緒に読み合わせます。</p></div></li><li><span class="n ct-num">4</span><div><h3>電話と見直し</h3><p>御社の方が電話をかけ、結果をもとに次の順番と話し方を直します。</p></div></li></ol></div></section>
-<section class="sec"><div class="wrap"><h2>よくある質問</h2><div class="faqs"><details class="ct-faq"><summary>電話もかけてもらえますか？</summary><p>いいえ。電話をかけるのは御社の方です。かける先、話す内容、結果を残す表をこちらで用意し、かけた後の見直しまで手伝います。</p></details><details class="ct-faq"><summary>リストの会社は、どこから探しますか？</summary><p>御社がお持ちの名簿と、国税庁の法人番号公表サイトなど、利用が認められている公開情報を使います。電話番号は、その会社が自社サイトで公開している代表番号だけを載せ、見つからない会社はそう書きます。1社ごとに出どころを残します。</p></details><details class="ct-faq"><summary>メールやSNSの一斉送信は頼めますか？</summary><p>お受けしていません。電話営業の準備に絞っています。</p></details><details class="ct-faq"><summary>アポの件数は約束してもらえますか？</summary><p>お約束していません。件数は商材や相手で変わるためです。かけた結果を数え、次に誰へ、何から話すかを直します。</p></details><details class="ct-faq"><summary>営業の担当がいなくても使えますか？</summary><p>電話をかける方が1人必要です。営業の経験がなくても読めるように、最初の一言と、よく聞かれる質問への答えを台本に書きます。</p></details><details class="ct-faq"><summary>料金はいくらですか？</summary><p>リストの件数と、台本や見直しをどこまで頼むかで変わるため、内容を伺ってから見積もりをお渡しします。相談と見積もりは無料です。</p></details></div></div></section>
+<section class="sec sec--s"><div class="wrap"><h2>相談から始まるまで</h2><ol class="steps"><li><span class="n ct-num">1</span><div><h3>無料相談（30分・オンライン）</h3><p>商材、会いたい相手、電話をかける方がいるかを伺います。お受けできるかも、この場でお伝えします。</p></div></li><li><span class="n ct-num">2</span><div><h3>内容の確認</h3><p>50社の条件と、お渡しする日を決めます。追加がある時は見積もりをお渡しします。ここまで無料です。</p></div></li><li><span class="n ct-num">3</span><div><h3>準備</h3><p>リスト、台本、結果を残す表を作ります。かける前に一緒に読み合わせます。</p></div></li><li><span class="n ct-num">4</span><div><h3>電話と見直し</h3><p>御社の方が電話をかけ、結果を表に残します。次の順番と話し方の見直しは、ご希望の時に別料金で手伝います。</p></div></li></ol></div></section>
+<section class="sec"><div class="wrap"><h2>よくある質問</h2><div class="faqs"><details class="ct-faq"><summary>電話もかけてもらえますか？</summary><p>いいえ。電話をかけるのは御社の方です。かける先、話す内容、結果を残す表をこちらで用意します。かけた後の見直しは、別料金で手伝います。</p></details><details class="ct-faq"><summary>リストの会社は、どこから探しますか？</summary><p>御社がお持ちの名簿と、国税庁の法人番号公表サイトなど、利用が認められている公開情報を使います。電話番号は、その会社が自社サイトで公開している代表番号だけを載せ、見つからない会社は別の会社に替えます。1社ごとに出どころを残します。</p></details><details class="ct-faq"><summary>メールやSNSの一斉送信は頼めますか？</summary><p>お受けしていません。電話営業の準備に絞っています。</p></details><details class="ct-faq"><summary>アポの件数は約束してもらえますか？</summary><p>お約束していません。件数は商材や相手で変わるためです。かけた数、話せた数、約束の数は、お渡しする表で数えられます。</p></details><details class="ct-faq"><summary>営業の担当がいなくても使えますか？</summary><p>電話をかける方が1人必要です。営業の経験がなくても読めるように、最初の一言と、よく聞かれる質問への答えを台本に書きます。</p></details><details class="ct-faq"><summary>料金はいくらですか？</summary><p>50社のリスト、台本1本、結果を残す表で33,000円（税込）です。1回きりで、月額はありません。51社目からと、かけた後の見直しは、内容を伺って見積もりをお渡しします。相談と見積もりは無料です。</p></details></div></div></section>
 <section class="sec sec--s con" id="contact"><div class="wrap"><div><h2><span>まず、会いたい相手を</span><span>教えてください</span></h2><div style="margin-top:20px"><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>メールで返信します</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>相談と見積もりは無料です</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>電話番号の記入はいりません</span></li></ul></div><p class="co">ClawTech（クロウテック）<br>東京都・全国オンライン対応<br><a href="/tokushoho.html">特定商取引法に基づく表記</a></p></div>
 <form action="https://formspree.io/f/xpqjbyya" method="POST" data-ct-lead="sales" data-ct-event="sales_lead" data-ct-done="送信しました。メールでお返事します。"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none!important"><input type="hidden" name="_subject" value="【営業リスト・電話営業の準備】お問い合わせ"><input type="hidden" name="_next" value="https://clawtechjp.com/sales/thanks.html">
 <div class="f"><label for="n">お名前 <em>（会社名があれば一緒に）</em></label><input id="n" name="name" autocomplete="name" required></div>
 <div class="f"><label for="e">メールアドレス</label><input id="e" type="email" name="email" autocomplete="email" required></div>
 <div class="f"><label for="m">会いたい相手・困っていること <em>（任意）</em></label><textarea id="m" name="message" placeholder="例: 県内の工務店に電話したいが、どこからかければいいか分からない"></textarea></div>
-<div class="f"><label for="pl">頼みたいこと <em>（任意）</em></label><select id="pl" name="plan"><option value="未定">まだ決まっていない</option><option value="リスト">リストを作ってほしい</option><option value="名簿の整理">持っている名簿を整理したい</option><option value="台本">話す台本がほしい</option><option value="全部">リストから見直しまで全部</option></select></div>
+<div class="f"><label for="pl">頼みたいこと <em>（任意）</em></label><select id="pl" name="plan"><option value="未定">まだ決まっていない</option><option value="リスト">リストを作ってほしい</option><option value="名簿の整理">持っている名簿を整理したい</option><option value="台本">話す台本がほしい</option><option value="50社の準備一式">50社の準備一式（33,000円）</option><option value="全部">一式と、かけた後の見直しも</option></select></div>
 <button type="submit" class="ct-btn ct-btn--primary ct-btn--block">無料で相談する</button><p class="small" style="margin-top:12px">送った内容は返信のために使います。<a href="/privacy.html">プライバシーポリシー</a></p></form></div></section>
 </main><footer><div class="wrap"><a href="/">ホーム</a><a href="/blog/">ブログ</a><a href="/sales/seo.html">SEO自動化</a><a href="/sales/lp-kaizen.html">LP改善</a><a href="/privacy.html">プライバシーポリシー</a><a href="/tokushoho.html">特定商取引法に基づく表記</a><!--CT-RELATED:START--><div class="ct-sites" role="navigation" aria-label="ClawTech の関連サイト"><p>ClawTech の関連サイト</p><ul><li><a href="https://nenshu.clawtechjp.com/">年収UPシミュレーター</a></li><li><a href="https://souba.clawtechjp.com/">土地・不動産の相場チェッカー</a></li><li><a href="https://tochi-shindan.clawtechjp.com/">町名別 土地相場診断</a></li><li><a href="https://souzoku.clawtechjp.com/">相続した家と土地の診断</a></li><li><a href="https://kurashi.clawtechjp.com/">くらしのアプリ棚</a></li><li><a href="https://tsuki.clawtechjp.com/">月の占い(月星座・相性・数秘術)</a></li><li><a href="https://japan.clawtechjp.com/">Japan Local Kits(訪日客向けの英語ガイド)</a></li><li><a href="https://appdev.clawtechjp.com/">アプリ開発の詰まりと直し方</a></li></ul></div><!--CT-RELATED:END--><p style="margin-top:8px">© 2026 ClawTech</p></div></footer>
 <script>document.querySelectorAll('a[href="#contact"]').forEach(function(a){a.addEventListener('click',function(){gtag('event','cta_click',{page:'sales',position:a.closest('.hero')?'hero':'header',cta:'consult'})})})</script><script src="/ui/ct-lead.js" defer></script></body></html>
