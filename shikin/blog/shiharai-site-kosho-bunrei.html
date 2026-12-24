@@ -51,6 +51,17 @@
   table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.6;margin:0 0 16px;background:var(--paper-2);}
   th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;}
   th{font-weight:700;}
+/* 1224fill */
+  .fill{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 20px;}
+  .fill-t{font-size:14px;line-height:1.7;margin-bottom:14px;}
+  .fill-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;}
+  .fill label{display:block;min-width:0;font-size:13.5px;font-weight:700;line-height:1.6;}
+  .fill input,.fill select{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 12px;border:1px solid #7A8794;border-radius:8px;background:#fff;color:var(--ink);font:400 16px/1.4 inherit;font-family:inherit;}
+  .fill input::placeholder{color:#697582;}
+  .fill :focus-visible{outline:3px solid var(--ai);outline-offset:1px;}
+  .fill-r{font-size:14px;line-height:1.7;margin:14px 0 0;}
+  .fill-r:empty{display:none;}
+  .mail .in{background:#DCE8F6;border-radius:3px;}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZ1TP2K3N0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RZ1TP2K3N0');</script>
@@ -88,6 +99,18 @@
   <p>「全取引を即時に短縮してほしい」は通りにくくても、「新規発注分から60日以内に」「一部を先行支払いに」のような段階案なら受け入れられやすくなります。</p>
 
   <h2 id="bunrei">そのまま使えるメール文例</h2>
+  <div class="fill" id="fill" data-clarity-mask="true" hidden>
+    <p class="fill-t"><b>先に入れると、文例1〜5に入ります</b><br>空けたままでも使えます。入れた内容は、送信も保存もしません。</p>
+    <div class="fill-g">
+      <label>相手の会社名<input data-k="to" type="text" autocomplete="off" placeholder="例: 〇〇株式会社"></label>
+      <label>相手の担当者の名字<input data-k="toname" type="text" autocomplete="off" placeholder="例: 山田"></label>
+      <label>自分の会社名<input data-k="me" type="text" autocomplete="organization" placeholder="例: △△工業株式会社"></label>
+      <label>自分の名字<input data-k="myname" type="text" autocomplete="family-name" placeholder="例: 佐藤"></label>
+      <label>今の締め日と支払日<select data-k="now"><option value="">選んでください</option><option data-d="62">月末締め・翌月末払い</option><option data-d="72">20日締め・翌月末払い</option><option data-d="72">月末締め・翌々月10日払い</option><option data-d="72">25日締め・翌々月5日払い</option><option data-d="92">月末締め・翌々月末払い</option></select></label>
+      <label>変えたい条件<select data-k="want"><option value="">選んでください</option><option>月末締め・翌月末払い</option><option>月末締め・翌月20日払い</option><option>月末締め・翌月15日払い</option></select></label>
+    </div>
+    <p class="fill-r" role="status"></p>
+  </div>
   <p>立場と場面で選んでください。どれもボタンでコピーできます。</p>
   <div style="overflow-x:auto"><table><thead><tr><th>あなたの立場</th><th>場面</th><th>文例</th></tr></thead><tbody>
   <tr><td rowspan="4">代金を受け取る側</td><td>支払いを早めてほしい</td><td><a href="#bunrei1">文例1</a></td></tr>
@@ -103,28 +126,28 @@
   <p class="note">日数は納品した日を1日目として、2026〜2027年の全部の納品日で計算した最長です。公正取引委員会の運用基準は「毎月25日納品締切、翌々月5日支払」を、60日を超える支払いの例に挙げています。月末締め・翌月末払いは暦の都合で61〜62日目になる事がありますが、公正取引委員会のテキストは「受領後2か月以内」として運用し、支払遅延として問題とはしていないと説明しています。自社の締め日の日数は<a href="shiharai-site-60nichi.html">支払いサイト60日の数え方（計算つき）</a>で確かめられます。出典: <a href="https://www.jftc.go.jp/toriteki/legislation/unyou.html" rel="noopener">公正取引委員会 運用基準</a></p>
 
   <h3 id="bunrei1">文例1: 支払サイトの短縮相談（基本形）</h3>
-  <div class="mail">件名: お支払条件の確認のお願い（中小受託取引適正化法への対応）
+  <div class="mail" data-clarity-mask="true">件名: お支払条件の確認のお願い（中小受託取引適正化法への対応）
 
-〇〇株式会社
-購買ご担当 〇〇様
+<span data-f="to">〇〇株式会社</span>
+購買ご担当 <span data-f="toname">〇〇</span>様
 
-いつもお世話になっております。〇〇の〇〇です。
+いつもお世話になっております。<span data-f="me">〇〇</span>の<span data-f="myname">〇〇</span>です。
 
 2026年1月施行の取引適正化に関する法改正（手形払いの禁止・
 支払期日60日以内の原則）を受け、弊社でも各お取引先様と
 お支払条件の確認を進めております。
 
-現在、貴社とのお取引ではお支払サイトが〔月末締め翌々月末払い〕と
-なっておりますが、法改正の趣旨に沿い、〔月末締め翌月末払い〕
+現在、貴社とのお取引ではお支払サイトが<span data-f="now">〔月末締め翌々月末払い〕</span>と
+なっておりますが、法改正の趣旨に沿い、<span data-f="want">〔月末締め翌月末払い〕</span>
 へのご変更についてご相談させていただけないでしょうか。
 
 まずは新規のご発注分からの適用でも構いません。
 お手数をおかけしますが、ご検討のほどよろしくお願いいたします。</div>
   <h3 id="bunrei2">文例2: 手形・長期サイトが残っている場合</h3>
-  <div class="mail">件名: お支払方法の見直しに関するご相談
+  <div class="mail" data-clarity-mask="true">件名: お支払方法の見直しに関するご相談
 
-〇〇株式会社
-経理ご担当 〇〇様
+<span data-f="to">〇〇株式会社</span>
+経理ご担当 <span data-f="toname">〇〇</span>様
 
 いつもお世話になっております。
 
@@ -137,12 +160,12 @@
 移行時期を含めてご相談させてください。</div>
   <h3 id="bunrei3">文例3: 断られた・返事がない時の2通目</h3>
   <p>全部を一度に変えてもらうのは難しくても、範囲と時期をせまくすると話が進むことがあります。断られた理由を聞き、選べる案を2つか3つ出します。</p>
-  <div class="mail">件名: お支払条件のご相談について（再度のお願い）
+  <div class="mail" data-clarity-mask="true">件名: お支払条件のご相談について（再度のお願い）
 
-〇〇株式会社
-購買ご担当 〇〇様
+<span data-f="to">〇〇株式会社</span>
+購買ご担当 <span data-f="toname">〇〇</span>様
 
-いつもお世話になっております。〇〇の〇〇です。
+いつもお世話になっております。<span data-f="me">〇〇</span>の<span data-f="myname">〇〇</span>です。
 
 〇月〇日にご相談したお支払条件の件、ご検討いただきありがとうございます。
 すぐの変更は難しいとのこと、承知いたしました。
@@ -160,7 +183,7 @@
 
   <h3 id="bunrei4">文例4: 得意先へまとめて出す案内文</h3>
   <p>お願いの文なので、相手の返事を待つ形にします。「〇月から変更いたします」と決まった事のようには書きません。</p>
-  <div class="mail">件名: お支払条件の見直しのお願い
+  <div class="mail" data-clarity-mask="true">件名: お支払条件の見直しのお願い
 
 お取引先 各位
 
@@ -174,13 +197,13 @@
 これを機に、弊社ではお取引先の皆様に、
 お支払条件の見直しをお願いしております。
 
-　お願いしたい条件: 〔月末締め・翌月末日・銀行振込〕
+　お願いしたい条件: <span data-f="want" data-tail="・銀行振込">〔月末締め・翌月末日・銀行振込〕</span>
 　お願いしたい時期: 〔2027年〇月ご発注分から〕
 
 今の条件からの変更が難しい場合は、個別にご相談いたします。
 お手数ですが、〇月〇日までに担当者へご意向をお知らせください。
 
-〇〇株式会社　〇〇部　担当: 〇〇
+<span data-f="me">〇〇株式会社</span>　〇〇部　担当: <span data-f="myname">〇〇</span>
 電話: 〇〇　メール: 〇〇</div>
 
   <h3 id="bunrei5">文例5: 払う側から取引先への変更のお知らせ</h3>
@@ -190,7 +213,7 @@
     <li><strong>手形を電子記録債権に替えるだけで終わらせない。</strong>満期日が支払期日より後で、受注側が支払期日に現金を受け取るために割引などをする必要がある時は、支払遅延になります（同 80）。決済の手数料を負担させることも、合意の有無にかかわらず違反です（同 81）。</li>
     <li><strong>手数料を持つ分だけ、代金を一方的に下げない。</strong>買いたたきなどに当たるおそれがある、とされています（<a href="https://www.jftc.go.jp/toriteki/toriteki_ryuijiko" rel="noopener">公正取引委員会の留意事項</a>）。</li>
   </ul>
-  <div class="mail">件名: お支払条件の変更のお知らせ
+  <div class="mail" data-clarity-mask="true">件名: お支払条件の変更のお知らせ
 
 お取引先 各位
 
@@ -200,8 +223,8 @@
 弊社からのお支払条件を次のとおり変更いたします。
 
 　対象: 〔2027年〇月〇日以降の発注分〕
-　締め日・支払日: 〔変更前〕月末締め・翌々月末払い
-　　　　　　　　　〔変更後〕月末締め・翌月〇日払い
+　締め日・支払日: 〔変更前〕<span data-f="now">月末締め・翌々月末払い</span>
+　　　　　　　　　〔変更後〕<span data-f="want">月末締め・翌月〇日払い</span>
 　支払方法: 〔変更前〕約束手形
 　　　　　　〔変更後〕銀行振込（振込手数料は弊社負担）
 
@@ -211,13 +234,13 @@
 この案内について気になる点があれば、返信ではなく、
 これまでにご存じの弊社の電話番号でお確かめください。
 
-〇〇株式会社　経理部　担当: 〇〇
+<span data-f="me">〇〇株式会社</span>　経理部　担当: <span data-f="myname">〇〇</span>
 電話: 〇〇</div>
   <p>締め日や支払日を変えると、請求書の受け取り・支払予定表・振込の準備も変わります。手作業の多い会社は、変更に合わせて減らせる作業があります。<a href="/shindan.html?src=shiharai-site-kosho-bunrei" onclick="if(window.gtag)gtag('event','cta_click',{cta:'kosho_shindan',position:'notice',link_id:'kosho_shindan_notice',transport_type:'beacon'})">どの作業から減らすかを見る無料診断（6問）</a></p>
 
   <h3 id="bunrei6">文例6: 支払条件を取り交わす覚書</h3>
   <p>メールで合意した後、条件を1枚にまとめて両者で持ちます。今の取引基本契約書に支払条件が書いてある場合は、その条項を変える形にします。</p>
-  <div class="mail">支払条件の変更に関する覚書
+  <div class="mail" data-clarity-mask="true">支払条件の変更に関する覚書
 
 〇〇株式会社（以下「甲」という）と〇〇株式会社（以下「乙」という）は、
 甲乙間の〇年〇月〇日付〔取引基本契約書〕（以下「原契約」という）の
@@ -301,14 +324,25 @@
   <p>運営: <a href="https://clawtechjp.com/">ClawTech（クロウテック）</a>｜<a href="../">資金繰り緊急度診断</a></p>
 <!--CT-RELATED:START--><div class="ct-sites" role="navigation" aria-label="ClawTech の関連サイト"><p>ClawTech の関連サイト</p><ul><li><a href="https://nenshu.clawtechjp.com/">年収UPシミュレーター</a></li><li><a href="https://souba.clawtechjp.com/">土地・不動産の相場チェッカー</a></li><li><a href="https://tochi-shindan.clawtechjp.com/">町名別 土地相場診断</a></li><li><a href="https://souzoku.clawtechjp.com/">相続した家と土地の診断</a></li><li><a href="https://kurashi.clawtechjp.com/">くらしのアプリ棚</a></li><li><a href="https://tsuki.clawtechjp.com/">月の占い(月星座・相性・数秘術)</a></li><li><a href="https://japan.clawtechjp.com/">Japan Local Kits(訪日客向けの英語ガイド)</a></li><li><a href="https://appdev.clawtechjp.com/">アプリ開発の詰まりと直し方</a></li></ul></div><style>.ct-sites{margin:16px 0 0;font-size:13px;line-height:1.5}.ct-sites p{margin:0;font-weight:700}.ct-sites ul{list-style:none;margin:0;padding:0}.ct-sites li{display:inline-block;margin:0 14px 0 0;max-width:100%}.ct-sites a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style><!--CT-RELATED:END--></footer>
 <script>
+/* 2026-12-24 1回入れた名前と条件を文例1〜5へ入れる。判定 2027-01-21: template_fill 5回以上かつ template_copy が増える。0〜1なら外す */
+(function(){var f=document.getElementById('fill');if(!f)return;f.hidden=false;var sent={},out=f.querySelector('.fill-r');
+document.querySelectorAll('.mail [data-f]').forEach(function(s){s.dataset.o=s.textContent});
+f.addEventListener('input',function(e){var k=e.target.dataset.k,v=e.target.value.trim();if(!k)return;
+ document.querySelectorAll('.mail [data-f="'+k+'"]').forEach(function(s){s.textContent=v?v+(s.dataset.tail||''):s.dataset.o;s.classList.toggle('in',!!v)});
+ if(k==='now'){var d=+(e.target.selectedOptions[0].dataset.d||0);
+  out.innerHTML=!d?'':d>62?'今の条件だと、納品から支払いまで<strong>最長'+d+'日</strong>。60日を超える納品分が出ます。<a href="#bunrei1">早めてほしいと頼む文例1へ</a>':'今の条件だと、納品から支払いまで最長'+d+'日。「2か月以内」の扱いで収まります。';}
+ if(v&&!sent[k]){sent[k]=1;if(window.gtag)gtag('event','template_fill',{template:'site-kosho',link_id:'fill_'+k,transport_type:'beacon'})}
+});})();
+</script>
+<script>
 (function(){if(!navigator.clipboard)return;var n;
 document.querySelectorAll('.mail').forEach(function(m,i){
  var b=document.createElement('button');b.type='button';b.textContent='この文例をコピー';
  b.style.cssText='display:block;min-height:48px;padding:0 20px;margin:8px 0 20px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer';
  b.setAttribute('aria-live','polite');
  b.addEventListener('click',function(){navigator.clipboard.writeText(m.textContent.trim()).then(function(){
-  b.textContent='コピーしました';if(window.gtag)gtag('event','template_copy',{template:'site-kosho-'+(i+1),link_id:'site-kosho-'+(i+1),transport_type:'beacon'});
-  setTimeout(function(){b.textContent='この文例をコピー'},2500);
+  var z=(m.textContent.match(/〇+/g)||[]).length;b.textContent=z?'コピーしました（〇の空欄があと'+z+'か所）':'コピーしました';if(window.gtag)gtag('event','template_copy',{template:'site-kosho-'+(i+1),link_id:'site-kosho-'+(i+1),transport_type:'beacon'});
+  setTimeout(function(){b.textContent='この文例をコピー'},4000);
   if(i!==4&&!n){n=document.createElement('a');n.className='diagcta';n.href='../?utm_source=blog&utm_medium=article&utm_campaign=site-kosho&utm_content=after-copy';
    n.innerHTML='<b>返事が来るまで、資金は持ちますか → 30秒診断</b><p>連絡先の入力なし・営業電話は来ません。</p>';
    n.addEventListener('click',function(){if(window.gtag)gtag('event','cta_click',{cta:'kosho_copy_shindan',link_id:'kosho_copy_shindan',transport_type:'beacon'})})}
