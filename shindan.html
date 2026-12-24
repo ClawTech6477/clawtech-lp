@@ -90,7 +90,7 @@ a{color:var(--ai-mid)}
 .cta:disabled{background:#cbd5e1;box-shadow:none;color:#94a3b8;cursor:not-allowed}
 
 /* ---- result ---- */
-#result{scroll-margin-top:16px}
+#result{scroll-margin-top:74px}
 .verdict{background:var(--kachi);background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;border-radius:var(--radius);padding:32px 22px;text-align:center;margin-bottom:16px;color:#fff}
 .verdict .cap{font-family:var(--f-mono);font-size:12px;font-weight:700;color:#9AA5B8;letter-spacing:.08em}
 .lvnum{font-family:var(--f-display);font-size:52px;font-weight:800;color:var(--yamabuki);line-height:1.1;margin:6px 0 2px}
@@ -102,6 +102,8 @@ a{color:var(--ai-mid)}
 .reco{background:var(--aijiro);border:1.5px solid #D6E0EE;border-radius:var(--radius);padding:22px;margin-bottom:18px}
 .reco h3{font-size:15px;font-weight:800;color:var(--kachi);margin-bottom:6px}
 .reco p{font-size:13px;color:#334155;margin-bottom:14px}
+.reco .why{border-left:3px solid var(--ai-mid);padding-left:10px;font-weight:700;color:var(--kachi)}
+.reco .rest{margin:14px 0 0}
 
 .leadcard{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px}
 .leadcard h3{font-size:15px;font-weight:800;margin-bottom:4px;color:var(--sumi)}
@@ -118,7 +120,7 @@ a{color:var(--ai-mid)}
 .retrybtn{display:block;width:100%;text-align:center;padding:13px;border:1.5px solid var(--line);border-radius:8px;font-size:13px;font-weight:700;color:var(--hai);background:#fff;margin-top:4px}
 .retrybtn:hover{color:var(--kachi);border-color:var(--kachi)}
 
-.note{font-size:11px;color:#94a3b8;margin-top:20px;line-height:1.8}
+.note{font-size:11px;color:#596272;margin-top:20px;line-height:1.8}
 .hidden{display:none}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #result.show{animation:rise .4s ease}
@@ -162,7 +164,7 @@ footer a:hover{color:#fff}
     <ul>
       <li>あなたの会社の<b>DX成熟度（Lv1〜Lv5）</b></li>
       <li>業種に合わせた<b>次に取るべき一手</b></li>
-      <li>今のレベルに合う<b>ClawTechのサービス</b></li>
+      <li>あなたの答えに合う<b>ClawTechのサービス</b></li>
     </ul>
     <p class="mini">6問タップするだけ。メールアドレス不要で結果表示。</p>
   </section>
@@ -174,8 +176,8 @@ footer a:hover{color:#fff}
   <section class="card" aria-label="診断フォーム">
 
     <div class="q">
-      <span class="q-lbl"><span class="q-num">Q1</span>業種は？</span>
-      <div class="opts" id="q1">
+      <span class="q-lbl" id="l1"><span class="q-num">Q1</span>業種は？</span>
+      <div class="opts" role="group" aria-labelledby="l1" id="q1">
         <button data-v="kensetsu" data-s="2">建設・工務店</button>
         <button data-v="inshoku" data-s="2">飲食</button>
         <button data-v="biyou" data-s="2">美容・サロン</button>
@@ -187,8 +189,8 @@ footer a:hover{color:#fff}
     </div>
 
     <div class="q">
-      <span class="q-lbl"><span class="q-num">Q2</span>自社ホームページはありますか？</span>
-      <div class="opts" id="q2">
+      <span class="q-lbl" id="l2"><span class="q-num">Q2</span>自社ホームページはありますか？</span>
+      <div class="opts" role="group" aria-labelledby="l2" id="q2">
         <button data-v="none" data-s="0">ない</button>
         <button data-v="old" data-s="1">古い（5年以上更新なし）</button>
         <button data-v="active" data-s="2">ある（更新中）</button>
@@ -197,8 +199,8 @@ footer a:hover{color:#fff}
     </div>
 
     <div class="q">
-      <span class="q-lbl"><span class="q-num">Q3</span>Googleマップで自社を検索したことは？</span>
-      <div class="opts" id="q3">
+      <span class="q-lbl" id="l3"><span class="q-num">Q3</span>Googleマップで自社を検索したことは？</span>
+      <div class="opts" role="group" aria-labelledby="l3" id="q3">
         <button data-v="never" data-s="0">ない</button>
         <button data-v="unregistered" data-s="1">あるが未登録</button>
         <button data-v="left" data-s="2">登録済み放置</button>
@@ -207,8 +209,8 @@ footer a:hover{color:#fff}
     </div>
 
     <div class="q">
-      <span class="q-lbl"><span class="q-num">Q4</span>見積書・請求書・予約管理はどうしてる？</span>
-      <div class="opts" id="q4">
+      <span class="q-lbl" id="l4"><span class="q-num">Q4</span>見積書・請求書・予約管理はどうしてる？</span>
+      <div class="opts" role="group" aria-labelledby="l4" id="q4">
         <button data-v="paper" data-s="0">紙・電話</button>
         <button data-v="excel" data-s="1">Excel</button>
         <button data-v="tool" data-s="2">一部ツール</button>
@@ -217,8 +219,8 @@ footer a:hover{color:#fff}
     </div>
 
     <div class="q">
-      <span class="q-lbl"><span class="q-num">Q5</span>AIを業務で使ったことは？</span>
-      <div class="opts" id="q5">
+      <span class="q-lbl" id="l5"><span class="q-num">Q5</span>AIを業務で使ったことは？</span>
+      <div class="opts" role="group" aria-labelledby="l5" id="q5">
         <button data-v="none" data-s="0">ない</button>
         <button data-v="personal" data-s="1">個人で少し</button>
         <button data-v="partial" data-s="2">一部業務で</button>
@@ -227,8 +229,8 @@ footer a:hover{color:#fff}
     </div>
 
     <div class="q">
-      <span class="q-lbl"><span class="q-num">Q6</span>新規集客の主な経路は？</span>
-      <div class="opts" id="q6">
+      <span class="q-lbl" id="l6"><span class="q-num">Q6</span>新規集客の主な経路は？</span>
+      <div class="opts" role="group" aria-labelledby="l6" id="q6">
         <button data-v="wom" data-s="0">紹介・口コミのみ</button>
         <button data-v="flyer" data-s="1">チラシ・広告</button>
         <button data-v="half" data-s="2">Web半々</button>
@@ -252,7 +254,9 @@ footer a:hover{color:#fff}
     <div class="reco">
       <h3 id="recoTitle">次の一手</h3>
       <p id="recoBody"></p>
+      <p id="recoWhy" class="why"></p>
       <a href="/" id="recoBtn" class="cta" style="display:block;text-align:center">相談してみる</a>
+      <p id="recoRest" class="rest"></p>
     </div>
 
     <div class="leadcard">
@@ -272,6 +276,7 @@ footer a:hover{color:#fff}
         <input type="hidden" name="Q5_AI活用" id="fQ5">
         <input type="hidden" name="Q6_集客" id="fQ6">
         <input type="hidden" name="流入元" id="fSrc">
+        <input type="hidden" name="最初の勧め" id="fRec">
         <div class="leadrow">
           <input type="email" name="email" id="leadEmail" placeholder="example@email.com" aria-label="メールアドレス" required autocomplete="email">
           <button type="submit" class="leadbtn" id="leadSubmit">レポートを受け取る</button>
@@ -306,32 +311,63 @@ const INDUSTRY_LABEL = {
   shigyou:"士業", kouri:"小売", other:"その他"
 };
 
-// ===== Lv別 判定・推奨サービス（業種別に一部文言を差し替え） =====
+// ===== 段階(合計点)。表示だけに使い、勧めは下の pickReco が答えから選ぶ =====
 const LV_DATA = [
-  { min:0,  max:4,  name:"紙と電話（アナログ経営）",
-    msg:"多くの業務がまだ紙・電話ベース。1つずつ置き換えれば、減らせる手間が多い段階です。",
-    title:"まずは「見つけてもらえる」ホームページを",
-    body:"ホームページが無い・古いままだと、検索した人に、営業時間や料金が伝わりません。LPは¥98,000〜・最短7営業日で作ります。" },
-  { min:5,  max:7,  name:"発信ゼロ（存在感なし）",
-    msg:"ホームページはあっても、Googleマップ経由の集客をまだ活かせていません。",
-    title:"MEO対策で「検索されたときに見つかる」会社へ",
-    body:"営業時間・写真・クチコミへの返信がそろっているかを見ます。近くの3店との差を、無料で1枚にまとめることもできます。",
-    link:"/meo.html" },
-  { min:8,  max:10, name:"一部デジタル化（道具はあるが散在）",
-    msg:"ツールはいくつか使っているものの、業務ごとにバラバラで手間が残っています。",
-    title:"予約・見積・請求のバラバラ管理を自動化",
-    body:"同じ内容を何度も入力している作業を1つ選び、そこから自動にします。作業1つ分で¥98,000〜です。" },
-  { min:11, max:13, name:"Web集客中心（仕組み化進行中）",
-    msg:"Web経由の集客が主軸になりつつあり、AI活用も部分的に始まっています。",
-    title:"業務の一部をAIエージェントに任せるフェーズです",
-    body:"営業メール自動生成・問い合わせBot・議事録自動化などが候補です。まず無料相談で優先順位を整理しましょう。",
-    link:"/ai-komon.html" },
-  { min:14, max:99, name:"AI活用経営（攻めのDX）",
-    msg:"すでに組織的にAI・自動化を活用できている先進レベルです。",
-    title:"月次AI顧問で仕組みをさらに磨き込む",
-    body:"第三者視点でのAI戦略レビュー・新ツール選定・追加実装をまとめてサポート。月¥148,000の定期顧問プランがあります。",
-    link:"/ai-komon.html" }
+  { min:0,  max:4,  name:"これから始める段階" },
+  { min:5,  max:7,  name:"手を付け始めた段階" },
+  { min:8,  max:10, name:"半分ほど進んだ段階" },
+  { min:11, max:13, name:"だいぶ進んだ段階" },
+  { min:14, max:99, name:"仕上げの段階" }
 ];
+
+// ===== 勧め。題と順番は scripts/sales/shindan_report.py(メールのレポート)と同じ。片方を直したら両方直す =====
+const TOPIC = { q2:"ホームページ", q3:"Googleマップ", q4:"見積・請求・予約", q5:"業務でのAI", q6:"集客の経路" };
+const SHOP = ["inshoku","biyou","iryou","kouri"];   // 客が来店する業種 = 地図を先に
+const EXAMPLE = { kensetsu:"見積書の作成と、現場写真の整理", inshoku:"予約の受付と、空き状況の返事", biyou:"予約の受付と、前回の施術内容の確認",
+  iryou:"予約の変更の受付と、受付時間の案内", shigyou:"必要書類の案内と、締切の連絡", kouri:"在庫の問い合わせと、入荷の連絡" };
+const PAGE_PRICE = "1枚もののページ(LP)の制作は¥98,000〜・最短7営業日です。";
+const AUTO_PRICE = "作業1つ分の自動化は¥98,000〜です。";
+const MAP_PRICE = "今の見え方と近くの3店との差は、無料で1枚にまとめます。毎月の更新と口コミの返信案づくりは月20,000円(税込・1店舗)です。";
+const AI_FREE = "どの作業から任せられるかは、無料で整理してメールでお返しします。";
+const GO_CONTACT = { path:"/", hash:"#contact", btn:"無料で相談する" };
+const GO_MAP = { path:"/meo.html", hash:"#apply", btn:"無料で今の見え方を見てもらう" };
+const GO_AI = { path:"/ai-komon.html", hash:"#contact", btn:"無料で相談する" };
+const RECO = {
+  q2:{ go:GO_CONTACT,
+    none:["仕事の内容と連絡先が分かるページを1枚持つ", "よく聞かれる質問、料金の目安、頼み方を1枚にまとめます。"+PAGE_PRICE],
+    old:["ホームページの古い情報を直す", "料金・営業時間・担当者が今と合っているか、スマホで読みやすいかを見て直します。作り直す時は、"+PAGE_PRICE] },
+  q3:{ go:GO_MAP,
+    never:["Googleマップで自社が出るかを確かめる", "まず自社名を検索して、出てくるかを見ます。出なければ、無料で登録できます。"+MAP_PRICE],
+    unregistered:["Googleマップに店・会社を登録する", "登録は無料です。営業時間・電話・住所と、外観や仕事の写真を入れます。"+MAP_PRICE],
+    left:["登録したままのGoogleマップを今の情報に直す", "営業時間・電話が今と合っているか、返事をしていない口コミが無いかを見ます。"+MAP_PRICE] },
+  q4:{ go:GO_CONTACT, example:true,
+    paper:["くり返す作業を1つだけ、紙から移す", "一番時間を使っている作業を1つ選び、そこから移します。"+AUTO_PRICE],
+    excel:["Excelの手入力を1か所減らす", "同じ内容を2回以上入力している所を1つ選び、そこから自動にします。"+AUTO_PRICE],
+    tool:["ツールの間の写し作業をなくす", "人が写している項目を書き出し、足りない1か所だけをつなぎます。"+AUTO_PRICE] },
+  q5:{ go:GO_AI,
+    none:["AIに下書きを1つ任せてみる", "案内文や返信の下書きを1つ頼み、人が読んで直してから使います。お客様の名前や個人情報は入れない、と先に決めます。"+AI_FREE],
+    personal:["個人で使っているAIを、会社のやり方にする", "うまくいった頼み方を1つ共有し、入れてよい情報といけない情報を1枚に書きます。"+AI_FREE],
+    partial:["AIに任せる作業を1つ増やす", "今の使い方に似た作業を1つ選び、確かめる人を決めます。"+AI_FREE+"続けて相談したい時は、月次AI顧問(月¥148,000〜・最低3ヶ月〜)もあります。"] },
+  q6:{ go:GO_CONTACT,
+    wom:["紹介のほかに、見つけてもらう入口を1つ足す", "新しいお客様に「何で知ったか」を聞き、今あるホームページとGoogleマップのどちらを入口に育てるかを決めます。"],
+    flyer:["広告から来た人数を数えられるようにする", "チラシや広告ごとに合言葉か別のQRコードを付け、問い合わせのきっかけを記録します。反応の無い物を止める判断ができます。"],
+    half:["Webの入口ごとに問い合わせを数える", "地図・検索・SNSのどこから来たかを分けて記録し、問い合わせの多いページから直します。"] }
+};
+const RECO_NONE = { title:"急いで直す所は見つかりませんでした",
+  body:"次は、問い合わせの数や作業の時間を、月に1回同じ数え方で記録するのがお勧めです。気になる作業があれば、無料の相談で一緒に整理します。",
+  why:"手が付いていない答えが無かったので、サービスは勧めていません。" };
+
+// まだ手が付いていない答えを、勧める順に並べる。①「これから」(0・1点)が先、「途中」(2点)が後 ②同じなら 見つけてもらう→くり返す作業→集客→AI
+function pickReco(ans){
+  const order = (SHOP.includes(ans.q1.v) ? ["q3","q2"] : ["q2","q3"]).concat(["q4","q6","q5"]);
+  const open = order.filter(q=>RECO[q][ans[q].v]);
+  return open.filter(q=>ans[q].s<2).concat(open.filter(q=>ans[q].s>=2));
+}
+function lvMessage(ans, open){
+  const later = open.filter(q=>ans[q].s<2).length, half = open.length-later, done = 5-open.length;
+  return "ホームページ・Googleマップ・事務・AI・集客の5つのうち、" +
+    [["手が回っている所が",done],["途中の所が",half],["これからの所が",later]].filter(x=>x[1]).map(x=>`${x[0]}${x[1]}つ`).join("、") + "です。";
+}
 
 function lvIndexFromScore(score){
   for(let i=0;i<LV_DATA.length;i++){ if(score>=LV_DATA[i].min && score<=LV_DATA[i].max) return i; }
@@ -363,16 +399,17 @@ function sync(){
 
 QIDS.forEach(id=>{
   document.querySelectorAll(`#${id} button`).forEach(b=>{
+    b.setAttribute("aria-pressed","false");
     b.onclick = ()=>{
-      document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.remove("on"));
-      b.classList.add("on");
+      document.querySelectorAll(`#${id} button`).forEach(x=>{ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
+      b.classList.add("on"); b.setAttribute("aria-pressed","true");
       st[id] = { v:b.dataset.v, s:+b.dataset.s, label:b.textContent.trim() };
       firstTouch(); renderProgress(); sync();
     };
   });
 });
 
-let lastLv = 0;
+let lastLv = 0, lastReco = "none";
 
 document.getElementById("go").onclick = ()=>{
   const score = QIDS.reduce((sum,id)=>sum + st[id].s, 0);
@@ -382,15 +419,24 @@ document.getElementById("go").onclick = ()=>{
 
   document.getElementById("lv").textContent = lastLv;
   document.getElementById("lvname").textContent = lvData.name;
-  document.getElementById("msg").textContent = lvData.msg;
 
-  const industryLabel = INDUSTRY_LABEL[st.q1.v] || "貴社";
-  document.getElementById("recoTitle").textContent = lvData.title;
-  document.getElementById("recoBody").textContent = `${industryLabel}の場合: ${lvData.body}`;
+  const open = pickReco(st), top = open[0];
+  lastReco = top || "none";
+  document.getElementById("msg").textContent = lvMessage(st, open);
+  const quote = q=>`${q==="q3"&&st.q3.v==="never" ? "Googleマップで自社を検索した事" : TOPIC[q]}「${st[q].label}」`;
+  const [title, text] = top ? RECO[top][st[top].v] : [RECO_NONE.title, RECO_NONE.body];
+  const ex = top && RECO[top].example && EXAMPLE[st.q1.v];
+  document.getElementById("recoTitle").textContent = title;
+  document.getElementById("recoBody").textContent = (ex ? `${INDUSTRY_LABEL[st.q1.v]}なら、${ex}あたりが始めやすい候補です。` : "") + text;
+  document.getElementById("recoWhy").textContent = top ? `${top.toUpperCase()} の答え、${quote(top)}を見て、これを最初に勧めています。` : RECO_NONE.why;
+  const rest = document.getElementById("recoRest");
+  rest.textContent = open.length>1 ? "その次に見る所: " + open.slice(1).map(quote).join(" → ") : "";
+  rest.classList.toggle("hidden", open.length<2);
 
+  const go = top ? RECO[top].go : GO_CONTACT;
   const recoBtn = document.getElementById("recoBtn");
-  const lvLink = lvData.link || `/?src=shindan-lv${lastLv}-${SRC}#contact`;
-  recoBtn.href = lvLink.includes('?') ? lvLink : `${lvLink}?src=shindan-lv${lastLv}-${SRC}`;
+  recoBtn.textContent = go.btn;
+  recoBtn.href = `${go.path}?src=${encodeURIComponent(`shindan-lv${lastLv}-${SRC}`)}${go.hash}`;
 
   // hidden fields for lead form
   document.getElementById("fLv").value = `Lv${lastLv}（${lvData.name}）`;
@@ -401,6 +447,7 @@ document.getElementById("go").onclick = ()=>{
   document.getElementById("fQ5").value = st.q5.label;
   document.getElementById("fQ6").value = st.q6.label;
   document.getElementById("fSrc").value = SRC;
+  document.getElementById("fRec").value = title;
   document.getElementById("leadForm").dataset.ctKind = `lv${lastLv}`;
   document.getElementById("leadSubject").value = `【DX診断リード】Lv${lastLv} / ${SRC}`;
 
@@ -414,15 +461,18 @@ document.getElementById("go").onclick = ()=>{
   track("shindan_complete", {score:score, lv:lastLv, src:SRC});
 };
 
+document.getElementById("recoBtn").addEventListener("click", ()=>track("cta_click", {page:"shindan", position:"result", cta:lastReco, lv:lastLv, src:SRC}));
+
 // ===== もう一度診断する =====
 document.getElementById("retry").onclick = ()=>{
-  QIDS.forEach(id=>{ st[id]=null; document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.remove("on")); });
+  QIDS.forEach(id=>{ st[id]=null; document.querySelectorAll(`#${id} button`).forEach(x=>{ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); }); });
   renderProgress(); sync();
   document.getElementById("result").classList.add("hidden");
   document.getElementById("result").classList.remove("show");
   document.getElementById("leadOk").classList.remove("show");
   document.getElementById("leadForm").style.display = "";
   window.scrollTo({top:0, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  document.querySelector("#q1 button").focus({preventScroll:true});
 };
 
 </script>
