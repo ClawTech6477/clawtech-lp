@@ -35,7 +35,7 @@
 <p class="sub">注射と体重をシンプルに記録するアプリです。アカウント登録は不要です。</p>
 
 <h2>基本の使い方(3ステップ)</h2>
-<div class="step"><b>1. 注射を記録する</b><br>ホーム画面の「注射を記録」から、打った部位を選ぶだけです。次回の予定日が自動で表示されます。</div>
+<div class="step"><b>1. 注射を記録する</b><br>「今日」の画面の「投与を記録」を押すだけです。次回の予定日が自動で表示されます。</div>
 <div class="step"><b>2. 体重を記録する</b><br>体重計に乗ったタイミングで入力します。グラフで変化を振り返れます。kg / lb はいつでも切り替えられます。</div>
 <div class="step"><b>3. 体調を記録する</b><br>吐き気・便秘などを一覧から選ぶだけです。曜日ごとの傾向を「傾向」タブで確認できます。</div>
 
@@ -48,13 +48,13 @@
 <p>不要です。メールアドレスもパスワードも登録しません。</p></details>
 
 <details><summary>機種変更するとデータはどうなりますか</summary>
-<p>現在のバージョンでは、記録は端末ごとに保存されています。機種変更時のデータ引き継ぎ機能は今後のアップデートで対応予定です。</p></details>
+<p>記録は、匿名のIDと結び付けてサーバー(Supabase)に保存されます。IDの控えはお使いの端末の中にあります。メールアドレスなどの登録が無いため、別の端末へ記録を移す機能は、今はありません。</p></details>
 
 <details><summary>体重の単位を変えたい</summary>
 <p>設定タブから kg / lb を切り替えられます。過去に記録した分も切り替えた単位で表示されます。</p></details>
 
 <details><summary>記録したデータを削除したい</summary>
-<p>設定タブの「すべてのデータを削除」から、アプリ内に保存されている記録をすべて消去できます。</p></details>
+<p>設定タブの「すべてのデータを削除」から、投与・体重・副作用の記録と設定をすべて消去できます。</p></details>
 
 <details><summary>英語で使えますか</summary>
 <p>使えます。初回起動時に言語を選べます。設定タブからいつでも変更できます。</p></details>
@@ -76,7 +76,7 @@
 <p class="sub">A simple log for your doses and weight. No account required.</p>
 
 <h2>Getting started</h2>
-<div class="step"><b>1. Log a dose</b><br>Tap "Log dose" on the Today screen and pick the injection site. The countdown to your next scheduled dose updates automatically.</div>
+<div class="step"><b>1. Log a dose</b><br>Tap "Log dose" on the Today screen. The countdown to your next scheduled dose updates automatically.</div>
 <div class="step"><b>2. Log your weight</b><br>Add it whenever you step on the scale. Switch between kg and lb at any time.</div>
 <div class="step"><b>3. Log side effects</b><br>Pick from a list of common symptoms and add how intense it felt. Check the "Trends" tab to see patterns by day of the week.</div>
 
@@ -89,13 +89,13 @@
 <p>No. There is no email address, password or profile to fill in.</p></details>
 
 <details><summary>What happens to my data if I get a new phone?</summary>
-<p>In the current version, entries are stored per device. Transferring your data to a new phone is planned for a future update.</p></details>
+<p>Your entries are stored on our server (Supabase) under an anonymous ID, and the key to that ID is kept on your device. Because there is no email or sign-up, the app cannot move your entries to another device at the moment.</p></details>
 
 <details><summary>How do I change between kg and lb?</summary>
 <p>Open the Settings tab. Entries you already logged will be shown in the unit you choose.</p></details>
 
 <details><summary>How do I delete my data?</summary>
-<p>Settings tab → "Delete all my data". This permanently removes everything stored in the app.</p></details>
+<p>Settings tab → "Delete all my data". This permanently removes your dose, weight and side-effect entries and your settings.</p></details>
 
 <h2>Contact</h2>
 <div class="contact">
