@@ -8,6 +8,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/ui/ct-ui.css">
 <script src="/ui/ct-motion.js" defer></script>
+<script src="/ui/ct-lead.js" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZ1TP2K3N0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RZ1TP2K3N0');</script>
 <style>
@@ -78,9 +79,8 @@
 .pl-plan p{margin:0;color:var(--ct-text-2);font-size:.9rem}
 .pl-form{display:grid;gap:12px;background:var(--ct-surface);border-radius:20px;padding:20px;box-shadow:var(--ct-shadow-2)}
 .pl-form textarea{min-height:6.5em}
-.pl-done{display:none}
-.pl-form.is-sent .pl-fields{display:none}
-.pl-form.is-sent .pl-done{display:block}
+.pl-form{scroll-margin-top:84px}
+.ct-dock.is-away{visibility:hidden}
 .pl-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#16181d;color:#fff;padding:10px 16px;border-radius:999px;font-size:.85rem;transition:.25s;pointer-events:none;z-index:50}
 .pl-toast.is-on{opacity:1;transform:translate(-50%,0)}
 .pl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
@@ -269,7 +269,7 @@
 <h3>業務の自動化</h3><span class="pl-price">¥98,000〜</span><span class="ct-caption">最短7営業日</span><p>転記・集計・通知など、毎日手で回している作業を1つ自動にします。止まった時に知らせる仕組みも付けます。</p></div>
 <div class="pl-plan" data-ct-reveal><span class="pl-k">止まらない運用まで</span>
 <h3>月次AI顧問</h3><span class="pl-price">¥148,000/月</span><span class="ct-caption">3か月〜</span><p>止まった時の直し方、指示文の改善、新しいAIへの切り替えまで毎月見ます。複数の作業をつなぐ構築は¥298,000〜で別途お見積り。</p></div></div>
-<form class="pl-form" action="https://formspree.io/f/xpqjbyya" method="POST" data-ct-reveal>
+<form class="pl-form" id="ask" data-ct-lead="prompts" data-ct-done="受け付けました。内容を読んで、メールでお返事します。" action="https://formspree.io/f/xpqjbyya" method="POST" data-ct-reveal>
 <div class="pl-fields ct-stack">
 <h3 class="ct-h3" style="margin:0">課題を1つ送ってください</h3>
 <p class="ct-hint" style="margin:0">できること・費用の目安をメールでお返しします。</p>
@@ -285,14 +285,13 @@
 <button class="ct-btn ct-btn--primary ct-btn--block" type="submit">この内容で相談する</button>
 <p class="ct-caption" style="margin:0">送った内容は返信のためだけに使います。<a href="/privacy.html">プライバシーポリシー</a></p>
 </div>
-<div class="pl-done ct-stack" role="status"><h3 class="ct-h3">受け付けました</h3><p class="ct-body">内容を読んで、メールでお返事します。</p></div>
 </form>
 </div></section>
 </main>
 <footer class="ct-container ct-section"><p class="ct-note">AIに仕事を任せる中で効いた型を、一般向けに書き直して公開しています。下の「架空のお店」は説明用の作り話で、実在の会社・当社の構成ではありません。
 プロンプトの閲覧・コピーに登録は要りません。結果は使うAIや環境によって変わります。<br>
 運営: ClawTech ・ <a href="https://x.com/UDfsrq4P6R87229">X: ハル</a> ・ <a href="/">会社案内</a> ・ <a href="/privacy.html">プライバシーポリシー</a> ・ <a href="/tokushoho.html">特定商取引法に基づく表記</a></p><!--CT-RELATED:START--><div class="ct-sites" role="navigation" aria-label="ClawTech の関連サイト"><p>ClawTech の関連サイト</p><ul><li><a href="https://nenshu.clawtechjp.com/">年収UPシミュレーター</a></li><li><a href="https://souba.clawtechjp.com/">土地・不動産の相場チェッカー</a></li><li><a href="https://tochi-shindan.clawtechjp.com/">町名別 土地相場診断</a></li><li><a href="https://souzoku.clawtechjp.com/">相続した家と土地の診断</a></li><li><a href="https://kurashi.clawtechjp.com/">くらしのアプリ棚</a></li><li><a href="https://tsuki.clawtechjp.com/">月の占い(月星座・相性・数秘術)</a></li><li><a href="https://japan.clawtechjp.com/">Japan Local Kits(訪日客向けの英語ガイド)</a></li><li><a href="https://appdev.clawtechjp.com/">アプリ開発の詰まりと直し方</a></li></ul></div><style>.ct-sites{margin:16px 0 0;font-size:13px;line-height:1.5}.ct-sites p{margin:0;font-weight:700}.ct-sites ul{list-style:none;margin:0;padding:0}.ct-sites li{display:inline-block;margin:0 14px 0 0;max-width:100%}.ct-sites a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style><!--CT-RELATED:END--></footer>
-<div class="ct-dock"><a class="ct-btn ct-btn--primary ct-btn--block" href="#consult" data-cta="dock">この仕組みを自社に入れる相談</a></div>
+<div class="ct-dock"><a class="ct-btn ct-btn--primary ct-btn--block" href="#ask" data-cta="dock">この仕組みを自社に入れる相談</a></div>
 <div class="pl-toast" id="pl-toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
@@ -331,10 +330,8 @@ var fill=function(i){if(i>=sl.length){dm.classList.add('is-done');return}var s=s
 var t=setInterval(function(){s.textContent=to.slice(0,++k);if(k>=to.length){clearInterval(t);s.classList.remove('is-typing');s.classList.add('is-filled');setTimeout(function(){fill(i+1)},380)}},110)};
 if(rm||!('IntersectionObserver' in window))done();else{var ob=new IntersectionObserver(function(es){if(es[0].isIntersecting){ob.disconnect();setTimeout(function(){fill(0)},700)}});ob.observe(dm)}}
 var f=document.querySelector('.pl-form');
-if(f)f.addEventListener('submit',function(e){e.preventDefault();var btn=f.querySelector('[type=submit]');btn.disabled=true;
-fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){
-if(r.ok){f.classList.add('is-sent');ev('generate_lead',{source:'prompts'})}else{btn.disabled=false;say('送れませんでした。時間をおいてもう一度お試しください')}},
-function(){btn.disabled=false;say('通信できませんでした。電波の良い所でもう一度お試しください')})});
+var dk=document.querySelector('.ct-dock');
+if(f&&dk&&'IntersectionObserver' in window)new IntersectionObserver(function(es){dk.classList.toggle('is-away',es[es.length-1].isIntersecting||!f.isConnected)}).observe(f);
 var fl=document.querySelectorAll('.pl-filter button');
 fl.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k');
 fl.forEach(function(x){x.setAttribute('aria-pressed',x===b)});

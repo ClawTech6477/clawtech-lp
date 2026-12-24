@@ -102,9 +102,9 @@ a{text-decoration:none;color:inherit;}
   width:100%;padding:11px 14px;
   border:1px solid rgba(255,255,255,.15);border-radius:4px;
   background:rgba(255,255,255,.07);color:var(--white);
-  font-family:var(--f-b);font-size:14px;transition:border-color .2s;
+  font-family:var(--f-b);font-size:16px;transition:border-color .2s;
 }
-.form input::placeholder,.form textarea::placeholder{color:rgba(255,255,255,.35);}
+.form input::placeholder,.form textarea::placeholder{color:rgba(255,255,255,.72);}
 .form input:focus,.form select:focus,.form textarea:focus{border-color:var(--yamabuki);outline:none;}
 .form select option{background:var(--kachi-deep);}
 .form textarea{min-height:110px;resize:vertical;}
@@ -271,8 +271,8 @@ footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none!important">
       <input type="hidden" name="_subject" value="【AI顧問相談】お問い合わせ">
       <input type="hidden" name="流入元" value="ai-komon">
-      <input type="email" name="email" placeholder="メールアドレス（必須）" required autocomplete="email">
-      <input type="text" name="company" placeholder="会社名・屋号（任意）">
+      <input type="email" name="email" placeholder="メールアドレス（必須）" aria-label="メールアドレス（必須）" required autocomplete="email">
+      <input type="text" name="company" placeholder="会社名・屋号（任意）" aria-label="会社名・屋号（任意）" autocomplete="organization">
       <select name="industry" aria-label="業種">
         <option value="">業種（任意）</option>
         <option>製造・建設</option>
@@ -296,7 +296,7 @@ footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
         <option>月次AI顧問（¥148,000/月）</option>
         <option>まだ決めていない</option>
       </select>
-      <textarea name="message" placeholder="今困っていること・自動化したい業務・試したことなど、何でも書いてください（任意）"></textarea>
+      <textarea name="message" aria-label="今困っていること（任意）" placeholder="今困っていること・自動化したい業務・試したことなど、何でも書いてください（任意）"></textarea>
       <button type="submit" class="btn btn-gold" style="width:100%;font-size:15px;padding:15px;justify-content:center;">送信する（無料・返信24h以内）</button>
       <p class="form-hint">送信後、担当者よりメールでご連絡します · オンライン面談は必要な場合のみご提案</p>
     </form>
