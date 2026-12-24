@@ -268,6 +268,7 @@ img, svg, video, canvas { display: block; max-width: 100%; }
 .ct-cta-card > .ct-pr, .ct-cta-card > .ct-eyebrow { justify-self: start; }
 .ct-cta-card .ct-h3 { line-height: 1.45; }
 .ct-body > .ct-cta-card + .ct-cta-card { margin-top: var(--ct-s-4); }
+.ct-cta-card + .ct-h2, .ct-cta-card + h2 { margin-top: var(--ct-s-7); }   /* 案内の枠のすぐ下の見出しが枠にくっつかないように(年収の集計ページ・2026-12-24) */
 
 /* パンくず・関連記事(内部リンクは site_focus_loop の重み順で並ぶ) */
 .ct-crumb { padding-block: var(--ct-s-3); font-size: var(--ct-fs-sm); color: var(--ct-text-2); }
@@ -328,3 +329,27 @@ img, svg, video, canvas { display: block; max-width: 100%; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   [data-ct-reveal] { opacity: 1; transform: none; }
 }
+
+/* 読みやすさ(2026-12-24): 表・本文・注記のすぐ下の見出しと本文が詰まっていた。表はスマホで右の列が切れていたので、列の余白を詰めて1画面に入る列を増やす */
+.ct-scroll-x + .ct-h2, .ct-scroll-x + h2, .ct-body + .ct-h2, .ct-note + .ct-h2, .ct-grid + .ct-h2 { margin-top: var(--ct-s-7); }
+.ct-h2 + .ct-scroll-x, .ct-body + .ct-scroll-x, .ct-scroll-x + .ct-body, .ct-scroll-x + .ct-note, .ct-h2 + .ct-body { margin-top: var(--ct-s-4); }
+@media (max-width: 600px) {
+  .ct-scroll-x > .ct-table th, .ct-scroll-x > .ct-table td { padding-left: var(--ct-s-2); padding-right: var(--ct-s-2); }
+  .ct-scroll-x > .ct-table td.n { min-width: 7em; }
+  .ct-scroll-x > .ct-table :is(th,td):first-child { padding-left: 0; }
+  .ct-scroll-x > .ct-table :is(th,td):last-child { padding-right: 0; }
+}
+
+/* 表をスマホ1画面に収める(2026-12-24 夜): 見出しを区切りのよい所で折り返し、1列目も折り返す。広告の「ほかの相談先を見る」の押し場所 */
+@media (max-width: 600px) {
+  .ct-scroll-x > .ct-table th { white-space: normal; line-height: 1.35; vertical-align: bottom; word-break: auto-phrase; text-wrap: balance; }
+  .ct-scroll-x > .ct-table :is(th,td) { padding-left: 5px; padding-right: 5px; }
+  .ct-scroll-x > .ct-table td:first-child { white-space: normal; min-width: 6.5em; }
+  .ct-scroll-x > .ct-table :is(th,td):first-child { padding-left: 0; }
+  .ct-scroll-x > .ct-table :is(th,td):last-child { padding-right: 0; }
+}
+.cta-more > summary { display: flex; align-items: center; gap: var(--ct-s-2); min-height: 48px; font-weight: 700; cursor: pointer; }
+.cta-more > summary::-webkit-details-marker { display: none; }
+.cta-more > summary::before { content: ""; flex: none; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.cta-more[open] > summary::before { transform: rotate(45deg); }
+.cta-more[open] > summary { margin-bottom: var(--ct-s-3); }
