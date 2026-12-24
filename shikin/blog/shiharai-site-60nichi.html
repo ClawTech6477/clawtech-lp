@@ -168,5 +168,5 @@ function show(){
 }
 show();
 E.forEach(function(e){e.addEventListener('change',function(){var r=show();if(window.gtag)gtag('event','site60_calc',{result:r,terms:E.map(function(x){return x.value}).join('-'),transport_type:'beacon'})})});
-document.addEventListener('click',function(e){var a=e.target.closest('[data-cta]');if(a&&window.gtag)gtag('event','cta_click',{cta:a.dataset.cta,transport_type:'beacon'})});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-cta]');if(a&&window.gtag)gtag('event','cta_click',{cta:a.dataset.cta,link_id:a.dataset.cta,transport_type:'beacon'})});
 })();</script></body></html>

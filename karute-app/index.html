@@ -387,7 +387,7 @@ footer p{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em}
 <!-- FLOATING CTA -->
 <div id="float-cta" aria-label="無料相談">
   <button class="float-dismiss" onclick="document.getElementById('float-cta').remove()" aria-label="閉じる">✕</button>
-  <a href="#contact" class="float-btn" onclick="gtag('event','cta_click',{'page':'karute','position':'float'});document.getElementById('float-cta').remove()">
+  <a href="#contact" class="float-btn" onclick="gtag('event','cta_click',{'page':'karute','position':'float','link_id':'karute_float'});document.getElementById('float-cta').remove()">
     <i class="fa-solid fa-comments" aria-hidden="true"></i>無料相談（24h返信）
   </a>
 </div>
@@ -444,7 +444,7 @@ footer p{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em}
     <h1 class="hero-h1"><span class="nb">ホットペッパーに頼らず</span><br><span class="kachi-em nb">リピーターが増える</span><span class="nb">仕組みを、</span><br><span class="nb">あなたのお店専用に。</span></h1>
     <div class="hero-btns">
       <a href="#app-preview" class="btn btn-primary" onclick="gtag('event','demo_open',{'page':'karute','position':'hero'})"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>見本を触ってみる（登録なし）</a>
-      <a href="#contact" class="btn btn-ghost" onclick="gtag('event','cta_click',{'page':'karute','position':'hero'})"><i class="fa-solid fa-comments" aria-hidden="true"></i>無料相談する（24h以内返信）</a>
+      <a href="#contact" class="btn btn-ghost" onclick="gtag('event','cta_click',{'page':'karute','position':'hero','link_id':'karute_hero'})"><i class="fa-solid fa-comments" aria-hidden="true"></i>無料相談する（24h以内返信）</a>
       <a href="#pricing" class="hero-price">料金を見る</a>
     </div>
     <p class="hero-sub">来店履歴・施術内容・お客様の好みをカルテとして一元管理し、次回提案や誕生日クーポンを自動化。予約プラットフォームの掲載費・手数料に頼らず、顧客データを自店舗の資産にできます。</p>
@@ -501,7 +501,7 @@ footer p{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em}
       <div class="prob-card"><div class="pi"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i></div><p>予約変更・キャンセルのやり取りが電話やDMに集中して大変</p></div>
     </div>
     <div style="text-align:center;margin-top:48px" data-aos="fade-up" data-aos-delay="200">
-      <a href="#contact" class="btn btn-primary" onclick="gtag('event','cta_click',{'page':'karute','position':'mid'})"><i class="fa-solid fa-comments" aria-hidden="true"></i>無料で現状を相談する</a>
+      <a href="#contact" class="btn btn-primary" onclick="gtag('event','cta_click',{'page':'karute','position':'mid','link_id':'karute_mid'})"><i class="fa-solid fa-comments" aria-hidden="true"></i>無料で現状を相談する</a>
       <p style="font-size:13px;color:var(--hai);margin-top:10px">機能・費用感、何でもOK。返信24h以内。</p>
     </div>
   </div>
@@ -524,7 +524,7 @@ footer p{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em}
       </div>
       <div class="preview-ask">
         <p>項目や見た目は、お店に合わせて変えられます。</p>
-        <a href="#contact" class="btn btn-primary" onclick="gtag('event','cta_click',{'page':'karute','position':'after_demo'})"><i class="fa-solid fa-comments" aria-hidden="true"></i>自分のお店用に相談する</a>
+        <a href="#contact" class="btn btn-primary" onclick="gtag('event','cta_click',{'page':'karute','position':'after_demo','link_id':'karute_after_demo'})"><i class="fa-solid fa-comments" aria-hidden="true"></i>自分のお店用に相談する</a>
       </div>
       <p class="phone-caption"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> タップして操作できます（入力データはこの画面にのみ一時保存され、後で消去されます）</p>
       <a href="demo/index.html" target="_blank" rel="noopener" class="btn btn-ghost" style="margin-top:18px"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>フルスクリーンで試す →</a>
