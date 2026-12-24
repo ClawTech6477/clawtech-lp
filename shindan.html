@@ -437,6 +437,8 @@ document.getElementById("go").onclick = ()=>{
   const recoBtn = document.getElementById("recoBtn");
   recoBtn.textContent = go.btn;
   recoBtn.href = `${go.path}?src=${encodeURIComponent(`shindan-lv${lastLv}-${SRC}`)}${go.hash}`;
+  // 相談の欄へ答えを渡す(URL には載せない・このタブの中だけ)。受け取りは ui/ct-lead.js
+  try{ sessionStorage.setItem("ct_shindan", `業種「${st.q1.label}」 / ` + Object.keys(TOPIC).map(quote).join(" / ") + ` / 結果 Lv${lastLv} / 最初の勧め「${title}」`); }catch(e){}
 
   // hidden fields for lead form
   document.getElementById("fLv").value = `Lv${lastLv}（${lvData.name}）`;
@@ -466,6 +468,7 @@ document.getElementById("recoBtn").addEventListener("click", ()=>track("cta_clic
 // ===== もう一度診断する =====
 document.getElementById("retry").onclick = ()=>{
   QIDS.forEach(id=>{ st[id]=null; document.querySelectorAll(`#${id} button`).forEach(x=>{ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); }); });
+  try{ sessionStorage.removeItem("ct_shindan"); }catch(e){}
   renderProgress(); sync();
   document.getElementById("result").classList.add("hidden");
   document.getElementById("result").classList.remove("show");

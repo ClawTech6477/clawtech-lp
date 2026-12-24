@@ -41,12 +41,27 @@
           b.style.cssText='display:block;width:100%;min-height:48px;margin-top:10px;padding:10px 16px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer';
           b.addEventListener('click',function(){if(form.reportValidity())HTMLFormElement.prototype.submit.call(form);});
           n.appendChild(b);
+          // 送れなかった時だけ、直接の連絡先を出す(2026-12-24 UU の OK)
+          var m=document.createElement('span'),a=document.createElement('a');
+          m.style.cssText='display:block;margin-top:10px;font-weight:400';a.href='mailto:opcl6477@gmail.com';a.textContent='opcl6477@gmail.com';
+          a.style.cssText='display:inline-block;padding:10px 0;color:inherit;text-decoration:underline;overflow-wrap:anywhere';
+          m.appendChild(document.createTextNode('それでも送れない時は、このアドレスへ直接メールをください: '));m.appendChild(a);n.appendChild(m);
           btn.disabled=false;btn.innerHTML=label;busy=false;
           n.scrollIntoView({block:'center'});
         });
     });
   }
+  // 無料診断の結果から来た人だけ: 診断の答えを、見える形で相談に付ける(外せる)。URL には載せず sessionStorage で受け取る(2026-12-24)
+  function carry(form){
+    var t='';try{t=sessionStorage.getItem('ct_shindan')||'';}catch(e){}
+    if(!t||src().indexOf('shindan-lv')!==0||form.dataset.ctLead==='shindan')return;
+    var l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span');
+    l.className='ct-lead-carry';l.style.cssText='display:flex;gap:10px;align-items:flex-start;margin:14px 0;padding:10px 0;min-height:44px;font-size:13px;line-height:1.7;font-weight:400;text-align:left;color:inherit;cursor:pointer';
+    c.type='checkbox';c.checked=true;c.name='診断の答え';c.value=t;c.style.cssText='width:20px;height:20px;margin:2px 0 0;flex:none';
+    s.textContent='診断の答えも一緒に送る: '+t;s.style.cssText='min-width:0;overflow-wrap:anywhere';
+    l.appendChild(c);l.appendChild(s);var b=form.querySelector('[type=submit]');b.parentNode.insertBefore(l,b);
+  }
   window.CTLead={sent:sent};
-  function init(){document.querySelectorAll('form[data-ct-lead]').forEach(bind);}
+  function init(){document.querySelectorAll('form[data-ct-lead]').forEach(function(f){bind(f);carry(f);});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
