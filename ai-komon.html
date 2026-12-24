@@ -123,6 +123,36 @@ footer{background:var(--kachi-deep);padding:20px var(--pad);text-align:center;}
 footer p{font-size:12px;color:rgba(255,255,255,.35);}
 footer a{color:rgba(255,255,255,.35);}
 footer a:hover{color:var(--yamabuki);}
+/* 打ち直しの例 */
+#examples{scroll-margin-top:40px;}
+#examples .nb{display:inline-block;}
+#examples summary{word-break:auto-phrase;}
+.ex{background:var(--white);border:1px solid var(--line);border-radius:6px;}
+.ex+.ex{margin-top:12px;}
+.ex summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:16px 24px;cursor:pointer;list-style:none;font-size:17px;font-weight:700;color:var(--kachi);line-height:1.5;}
+.ex summary::-webkit-details-marker{display:none;}
+.ex summary svg{flex:none;transition:transform .2s;}
+.ex[open] summary svg{transform:rotate(180deg);}
+.ex-body{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;padding:4px 24px 24px;}
+.ex-body h3{font-size:14px;font-weight:700;color:var(--sumi);margin-bottom:6px;}
+.ex-body p,.ex-body li{font-size:14px;line-height:1.8;color:#4B5563;}
+.ex-body ol,.ex-body ul{padding-left:1.4em;}
+.ex-after{border-left:3px solid var(--yamabuki);padding-left:18px;}
+.ex-scope{border-top:1px solid var(--line);padding-top:16px;}
+.ex-ask{grid-column:1/-1;}
+.ex-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ai-mid);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;}
+.ex-note{margin-top:16px;font-size:13px;line-height:1.8;color:var(--hai);}
+.try{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;align-items:center;}
+.try h3{font-family:var(--f-d);font-size:20px;font-weight:800;color:var(--kachi);line-height:1.5;margin-bottom:8px;}
+.try p{font-size:14px;line-height:1.9;color:#4B5563;}
+.try-go{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:0 24px;border:1.5px solid var(--kachi);border-radius:4px;color:var(--kachi);font-size:15px;font-weight:700;}
+.try-go:hover{background:var(--kachi);color:var(--white);}
+.try table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);font-size:14px;}
+.try th,.try td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);line-height:1.6;}
+.try th{font-size:13px;color:var(--hai);font-weight:500;}
+.try td+td{font-weight:700;color:var(--kachi);}
+.try .stop{color:#B42318;}
+@media(max-width:680px){.ex summary{padding:14px 18px;font-size:16px;}.ex-body{grid-template-columns:1fr;gap:18px;padding:0 18px 18px;}.try{grid-template-columns:1fr;}}
 /* 1224look */
 .contact,#contact{color:#fff;}
 .ct-lead-note{color:#fff!important;}
@@ -156,7 +186,56 @@ footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="examples">
+  <div class="wrap">
+    <h2 class="sec-h">同じ内容を、<span class="nb">打ち直していませんか</span></h2>
+    <p class="sec-lead">1つの作業の自動化で頼める例です。近い物を開いてください。</p>
+    <details class="ex" open>
+      <summary>注文メールを、表と請求書に書き写している<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="ex-body">
+        <div><h3>今の手順</h3><ol><li>注文メールを開く</li><li>品名・数・届け先を表に打つ</li><li>同じ内容を請求書にも打つ</li></ol></div>
+        <div class="ex-after"><h3>作った後</h3><p>届いたメールから品名・数・届け先を読み取り、表に1行足して、請求書の下書きまで作ります。人は中身を見て、送るだけです。読み取れない所は空けて知らせます。</p></div>
+        <div class="ex-scope"><h3>98,000円に入る物</h3><ul><li>受信箱1つ・表1つ・請求書のひな形1つ</li><li>使い方の説明書と、納品後1か月の修正無料</li></ul></div>
+        <div class="ex-scope"><h3>入らない物(別に見積もり)</h3><ul><li>会計ソフトへの登録</li><li>手書きやFAXの読み取り</li></ul></div>
+        <p class="ex-ask"><a class="ex-link" href="#contact" data-ask="注文メールを、表と請求書に書き写している" onclick="gtag('event','cta_click',{page:'ai-komon',position:'ex-order',cta:'contact'})">この作業に近い、と相談する</a></p>
+      </div>
+    </details>
+    <details class="ex">
+      <summary>取引先のExcelを、自社の表に打ち直している<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="ex-body">
+        <div><h3>今の手順</h3><ol><li>届いたExcelを開く</li><li>列の順番や日付の書き方を直す</li><li>自社の表へ1行ずつ写す</li></ol></div>
+        <div class="ex-after"><h3>作った後</h3><p>届いた表を入れると、日付・全角の数字・列の順番を自社の形にそろえて足します。おかしい行は止めて、理由を出します。</p></div>
+        <div class="ex-scope"><h3>98,000円に入る物</h3><ul><li>届く表の形1種類・写す先の表1つ</li><li>使い方の説明書と、納品後1か月の修正無料</li></ul></div>
+        <div class="ex-scope"><h3>入らない物(別に見積もり)</h3><ul><li>取引先ごとに形が違う表をまとめて扱う事</li><li>表の代わりになる専用の管理画面</li></ul></div>
+        <p class="ex-ask"><a class="ex-link" href="#contact" data-ask="取引先のExcelを、自社の表に打ち直している" onclick="gtag('event','cta_click',{page:'ai-komon',position:'ex-excel',cta:'contact'})">この作業に近い、と相談する</a></p>
+      </div>
+    </details>
+    <details class="ex">
+      <summary>問い合わせを、顧客の表に写してから返信している<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="ex-body">
+        <div><h3>今の手順</h3><ol><li>問い合わせメールを読む</li><li>名前と用件を表に写す</li><li>似た返信を探して書き直す</li></ol></div>
+        <div class="ex-after"><h3>作った後</h3><p>用件ごとに分けて表に足し、返信の下書きを作ります。送信は人が確かめてからです。</p></div>
+        <div class="ex-scope"><h3>98,000円に入る物</h3><ul><li>受信箱1つ・表1つ・返信の型5つまで</li><li>使い方の説明書と、納品後1か月の修正無料</li></ul></div>
+        <div class="ex-scope"><h3>入らない物(別に見積もり)</h3><ul><li>人が見ない自動の返信</li><li>LINE や電話の受付</li></ul></div>
+        <p class="ex-ask"><a class="ex-link" href="#contact" data-ask="問い合わせを、顧客の表に写してから返信している" onclick="gtag('event','cta_click',{page:'ai-komon',position:'ex-inquiry',cta:'contact'})">この作業に近い、と相談する</a></p>
+      </div>
+    </details>
+    <p class="ex-note">作り方の例で、お客さまの実績ではありません。件数や今の道具によって金額が変わる時は、作る前に見積もりでお伝えします。AIなどの利用料がかかる場合も、見積もりに書きます。</p>
+    <div class="try">
+      <div>
+        <h3>表の取り込みは、今すぐ試せます</h3>
+        <p>見本を開き、「Excelから取り込む」→「見本の表を貼ってみる」の順に押してください。登録はいりません。見本は案件管理の画面ごと作った物なので、同じ画面一式は別の見積もりです。</p>
+        <a class="try-go" href="/works/desk/" onclick="gtag('event','cta_click',{page:'ai-komon',position:'examples',cta:'works-desk'})">見本を触ってみる</a>
+      </div>
+      <table>
+        <thead><tr><th scope="col">貼った表</th><th scope="col">取り込んだ後</th></tr></thead>
+        <tbody><tr><td>￥１２０，０００</td><td>¥120,000</td></tr><tr><td>4.6万</td><td>¥46,000</td></tr><tr><td>2月30日</td><td class="stop">無い日付です(止める)</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
   <div class="wrap">
     <h2 class="sec-h">料金と、できること</h2>
     <p class="sec-lead">相談だけ、作るところまで、作った後も続けて見る、の3段です。次の段へ進むかは、そのつど決められます。</p>
@@ -186,7 +265,7 @@ footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
           <li>LINE・Discord で自動で答える仕組み</li>
           <li>社内の資料を探して答えるAI</li>
           <li>営業メール・提案文自動生成</li>
-          <li>使い方の説明書と、2週間のサポート込み</li>
+          <li>使い方の説明書と、納品後1か月の修正無料</li>
         </ul>
         <div class="tier-arrow">→ 続ける場合だけ顧問へ</div>
       </div>
@@ -232,7 +311,7 @@ footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
         <span class="flow-num">03</span>
         <div class="flow-body">
           <strong>作成・お渡し（2〜4週間）</strong>
-          <p>作っている間は毎週、進み具合をお知らせします。使い方の説明書と、2週間のサポートが付きます。</p>
+          <p>作っている間は毎週、進み具合をお知らせします。使い方の説明書が付き、納品後1か月は修正無料です。</p>
         </div>
       </li>
       <li class="flow-item">
@@ -324,6 +403,17 @@ footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
   <p>&copy; 2026 ClawTech｜<a href="/">トップページ</a>｜<a href="/shindan.html">DX診断（30秒）</a>｜<a href="/meo.html">MEO対策</a></p>
 <!--CT-RELATED:START--><div class="ct-sites" role="navigation" aria-label="ClawTech の関連サイト"><p>ClawTech の関連サイト</p><ul><li><a href="https://nenshu.clawtechjp.com/">年収UPシミュレーター</a></li><li><a href="https://souba.clawtechjp.com/">土地・不動産の相場チェッカー</a></li><li><a href="https://tochi-shindan.clawtechjp.com/">町名別 土地相場診断</a></li><li><a href="https://souzoku.clawtechjp.com/">相続した家と土地の診断</a></li><li><a href="https://kurashi.clawtechjp.com/">くらしのアプリ棚</a></li><li><a href="https://tsuki.clawtechjp.com/">月の占い(月星座・相性・数秘術)</a></li><li><a href="https://japan.clawtechjp.com/">Japan Local Kits(訪日客向けの英語ガイド)</a></li><li><a href="https://appdev.clawtechjp.com/">アプリ開発の詰まりと直し方</a></li></ul></div><style>.ct-sites{margin:16px 0 0;font-size:13px;line-height:1.5}.ct-sites p{margin:0;font-weight:700}.ct-sites ul{list-style:none;margin:0;padding:0}.ct-sites li{display:inline-block;margin:0 14px 0 0;max-width:100%}.ct-sites a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}</style><!--CT-RELATED:END--></footer>
 
+<script>
+/* 例から相談へ進んだ時、書く事のひな形を入れる。自分で書いた文は消さない */
+(function(){
+  var f=document.getElementById('contactForm'),last='';if(!f)return;
+  document.querySelectorAll('[data-ask]').forEach(function(a){a.addEventListener('click',function(){
+    var m=f.elements.message,s=f.elements.service;
+    if(!m.value||m.value===last){last=m.value='近い作業: '+a.dataset.ask+'\n今使っている道具: \n1週間の件数: ';}
+    if(!s.value)s.selectedIndex=1;
+  });});
+})();
+</script>
 <script src="/ui/ct-lead.js" defer></script>
 </body>
 </html>
