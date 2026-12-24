@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AURUM PERSONAL GYM — 結果にコミットする、完全個室の高級ジム</title>
+<title>【LPの見本】AURUM PERSONAL GYM — 結果にコミットする、完全個室の高級ジム</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://clawtechjp.com/works/gym.html">
-<meta name="description" content="AURUMは、完全個室・専属トレーナーによる結果保証付きのパーソナルトレーニングジム。東京・渋谷。無料体験トレーニング実施中。">
-<meta property="og:title" content="AURUM PERSONAL GYM — 結果にコミットする、完全個室の高級ジム">
-<meta property="og:description" content="AURUMは、完全個室・専属トレーナーによる結果保証付きのパーソナルトレーニングジム。東京・渋谷。無料体験トレーニング実施中。">
+<meta name="description" content="ClawTech が作ったLPの見本です。架空のジムで、料金・実績・返金保証も架空です。LP制作は98,000円〜。">
+<meta property="og:title" content="【LPの見本】AURUM PERSONAL GYM — 結果にコミットする、完全個室の高級ジム">
+<meta property="og:description" content="ClawTech が作ったLPの見本です。架空のジムで、料金・実績・返金保証も架空です。LP制作は98,000円〜。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clawtechjp.com/works/gym.html">
 <meta property="og:image" content="https://clawtechjp.com/assets/og-image.jpg">
@@ -261,10 +261,20 @@ footer{background:var(--dark);border-top:1px solid var(--bd);padding:60px 0 36px
 <body>
 
 <!-- 制作デモ明記バナー（正直化対応） -->
-<div id="ct-demo-banner" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#10254C;color:#fff;text-align:center;font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;font-size:12px;font-weight:700;padding:9px 16px;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.15)">
-  制作デモページです（実在の企業・案件ではありません）— このクオリティを<strong>¥98,000〜</strong>で制作します <a href="/#contact" style="color:#F0C158;text-decoration:underline;margin-left:6px">相談する→</a>
-</div>
-<style>#nav{top:38px!important}</style>
+<div id="ct-demo-banner" role="note"><span><b>見本です。</b>料金・実績・返金保証も架空です</span><span>LP制作 98,000円〜・最短7営業日 <a href="/?src=works-gym#contact" onclick="gtag('event','cta_click',{page:'works-gym',position:'banner',cta:'contact',transport_type:'beacon'})">無料で相談</a></span></div>
+<style>
+:root{--ct-bar:44px}
+#ct-demo-banner{position:fixed;top:0;left:0;right:0;z-index:99999;height:var(--ct-bar);display:flex;align-items:center;justify-content:center;gap:0 24px;padding:0 12px;background:#10254C;color:#fff;font:500 13px/1.6 'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;letter-spacing:0;text-align:center}
+#ct-demo-banner a{color:#F0C158;text-decoration:underline;font-weight:700;display:inline-block;padding:10px 4px}
+body{padding-top:var(--ct-bar)}#nav{top:var(--ct-bar)!important}html{scroll-padding-top:calc(var(--ct-bar) + 64px)}
+#ct-sample-end{background:#10254C;color:#fff;padding:48px 20px 48px;font:400 15px/1.9 'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;letter-spacing:0;text-align:left}
+#ct-sample-end>div{max-width:720px;margin:0 auto}
+#ct-sample-end h2{margin:0 0 12px;font:700 22px/1.5 'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;letter-spacing:0;color:#fff}
+#ct-sample-end p{margin:0 0 20px;color:#fff}
+#ct-sample-end a{color:#fff;text-decoration:underline;display:inline-flex;align-items:center;min-height:48px;margin-right:20px}
+#ct-sample-end a.go{background:#E8A511;color:#0A1834;font-weight:700;text-decoration:none;border-radius:999px;padding:0 28px}
+@media(max-width:768px){:root{--ct-bar:72px}#ct-demo-banner{flex-direction:column;font-size:12px}#ct-demo-banner a{padding:4px}}
+</style>
 
 <!-- Mobile CTA -->
 <div id="mob-cta">
@@ -505,7 +515,7 @@ footer{background:var(--dark);border-top:1px solid var(--bd);padding:60px 0 36px
     <div class="sec-head reveal">
       <div class="eyebrow">Results</div>
       <h2 class="sec-title">会員様の<em>変化</em></h2>
-      <p class="sec-sub">実際のAURUM会員様のビフォーアフター（掲載許可取得済み）</p>
+      <p class="sec-sub">見本用に作った架空の例です</p>
     </div>
     <div class="trans-grid">
       <div class="trans-card reveal">
@@ -613,12 +623,17 @@ footer{background:var(--dark);border-top:1px solid var(--bd);padding:60px 0 36px
     <div class="cta-logo">Aurum Personal Gym</div>
     <h2>あなたの変化は、<br>今日から始まります。</h2>
     <p class="sub">まずは無料体験トレーニングへ。60分間、専属トレーナーがあなたの現在地と理想の体への最短ルートをお伝えします。</p>
-    <a href="#" class="btn btn-gold btn-lg" style="margin-bottom:8px">無料体験トレーニングを予約する <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#ct-sample-end" class="btn btn-gold btn-lg" style="margin-bottom:8px">無料体験トレーニングを予約する <i class="fa-solid fa-arrow-right"></i></a>
     <p class="cta-fine">完全無料 · 入会強要なし · 所要時間60分 · 渋谷駅徒歩3分</p>
   </div>
 </section>
 
 <!-- FOOTER -->
+<section id="ct-sample-end" aria-label="ClawTech からのご案内"><div>
+<h2>ここまでが、ClawTech が作ったLPの見本です。</h2>
+<p>予約や購入のボタンは動きません。上に書かれた料金・実績・返金保証は見本用の文で、当社の約束ではありません。<br>LP制作は98,000円〜、最短7営業日です。見積もりは無料で、24時間以内にメールで返信します。</p>
+<a class="go" href="/?src=works-gym#contact" onclick="gtag('event','cta_click',{page:'works-gym',position:'sample_end',cta:'contact',transport_type:'beacon'})">無料で相談する</a><a href="/works/">ほかの見本を見る</a></div></section>
+
 <footer>
   <div class="container">
     <div class="footer-inner">
@@ -628,17 +643,17 @@ footer{background:var(--dark);border-top:1px solid var(--bd);padding:60px 0 36px
       </div>
       <div class="footer-col">
         <h4>メニュー</h4>
-        <a href="#">ダイエットプログラム</a>
-        <a href="#">ボディメイク</a>
-        <a href="#">筋力強化</a>
-        <a href="#">施設案内</a>
+        <a href="#ct-sample-end">ダイエットプログラム</a>
+        <a href="#ct-sample-end">ボディメイク</a>
+        <a href="#ct-sample-end">筋力強化</a>
+        <a href="#ct-sample-end">施設案内</a>
       </div>
       <div class="footer-col">
         <h4>その他</h4>
-        <a href="#">無料体験予約</a>
-        <a href="#">アクセス</a>
-        <a href="#">プライバシーポリシー</a>
-        <a href="#">お問い合わせ</a>
+        <a href="#ct-sample-end">無料体験予約</a>
+        <a href="#ct-sample-end">アクセス</a>
+        <a href="#ct-sample-end">プライバシーポリシー</a>
+        <a href="#ct-sample-end">お問い合わせ</a>
       </div>
     </div>
     <div class="footer-bottom">

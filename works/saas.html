@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>FLOWBOARD — チームの仕事を、もっとスムーズに。</title>
+<title>【LPの見本】FLOWBOARD — チームの仕事を、もっとスムーズに。</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://clawtechjp.com/works/saas.html">
-<meta name="description" content="FLOWBOARDはAI搭載のプロジェクト管理ツール。タスク・進捗・チームコミュニケーションを一元管理。無料から始められます。">
-<meta property="og:title" content="FLOWBOARD — チームの仕事を、もっとスムーズに。">
-<meta property="og:description" content="FLOWBOARDはAI搭載のプロジェクト管理ツール。タスク・進捗・チームコミュニケーションを一元管理。無料から始められます。">
+<meta name="description" content="ClawTech が作ったLPの見本です。架空のサービスで、料金・導入企業・口コミも架空です。LP制作は98,000円〜。">
+<meta property="og:title" content="【LPの見本】FLOWBOARD — チームの仕事を、もっとスムーズに。">
+<meta property="og:description" content="ClawTech が作ったLPの見本です。架空のサービスで、料金・導入企業・口コミも架空です。LP制作は98,000円〜。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://clawtechjp.com/works/saas.html">
 <meta property="og:image" content="https://clawtechjp.com/assets/og-image.jpg">
@@ -269,7 +269,7 @@ footer{background:#0F172A;padding:56px 0 40px;color:rgba(255,255,255,.45)}
 
 /* Responsive */
 @media(max-width:1024px){
-  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-inner{grid-template-columns:minmax(0,1fr);text-align:center}
   .hero-sub,.hero-btns,.hero-trust{margin-left:auto;margin-right:auto;justify-content:center}
   .ui-card{max-width:420px;margin:0 auto}
   .notif{display:none}
@@ -309,10 +309,20 @@ footer{background:#0F172A;padding:56px 0 40px;color:rgba(255,255,255,.45)}
 <body>
 
 <!-- 制作デモ明記バナー（正直化対応） -->
-<div id="ct-demo-banner" style="position:fixed;top:0;left:0;right:0;z-index:99999;background:#10254C;color:#fff;text-align:center;font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;font-size:12px;font-weight:700;padding:9px 16px;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.15)">
-  制作デモページです（実在の企業・案件ではありません）— このクオリティを<strong>¥98,000〜</strong>で制作します <a href="/#contact" style="color:#F0C158;text-decoration:underline;margin-left:6px">相談する→</a>
-</div>
-<style>#nav{top:38px!important}</style>
+<div id="ct-demo-banner" role="note"><span><b>見本です。</b>料金・導入企業・口コミも架空です</span><span>LP制作 98,000円〜・最短7営業日 <a href="/?src=works-saas#contact" onclick="gtag('event','cta_click',{page:'works-saas',position:'banner',cta:'contact',transport_type:'beacon'})">無料で相談</a></span></div>
+<style>
+:root{--ct-bar:44px}
+#ct-demo-banner{position:fixed;top:0;left:0;right:0;z-index:99999;height:var(--ct-bar);display:flex;align-items:center;justify-content:center;gap:0 24px;padding:0 12px;background:#10254C;color:#fff;font:500 13px/1.6 'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;letter-spacing:0;text-align:center}
+#ct-demo-banner a{color:#F0C158;text-decoration:underline;font-weight:700;display:inline-block;padding:10px 4px}
+body{padding-top:var(--ct-bar)}#nav{top:var(--ct-bar)!important}html{scroll-padding-top:calc(var(--ct-bar) + 64px)}
+#ct-sample-end{background:#10254C;color:#fff;padding:48px 20px 48px;font:400 15px/1.9 'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;letter-spacing:0;text-align:left}
+#ct-sample-end>div{max-width:720px;margin:0 auto}
+#ct-sample-end h2{margin:0 0 12px;font:700 22px/1.5 'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;letter-spacing:0;color:#fff}
+#ct-sample-end p{margin:0 0 20px;color:#fff}
+#ct-sample-end a{color:#fff;text-decoration:underline;display:inline-flex;align-items:center;min-height:48px;margin-right:20px}
+#ct-sample-end a.go{background:#E8A511;color:#0A1834;font-weight:700;text-decoration:none;border-radius:999px;padding:0 28px}
+@media(max-width:768px){:root{--ct-bar:72px}#ct-demo-banner{flex-direction:column;font-size:12px}#ct-demo-banner a{padding:4px}}
+</style>
 
 <!-- Mobile CTA bar -->
 <div style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:999;padding:12px 16px;background:#fff;border-top:1px solid var(--bd);box-shadow:0 -4px 20px rgba(0,0,0,.1)" id="mob-bar">
@@ -334,7 +344,7 @@ footer{background:#0F172A;padding:56px 0 40px;color:rgba(255,255,255,.45)}
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta-wrap">
-      <a href="#" class="nav-login" style="font-size:14px;font-weight:600;color:var(--t-gray);margin-right:6px">ログイン</a>
+      <a href="#ct-sample-end" class="nav-login" style="font-size:14px;font-weight:600;color:var(--t-gray);margin-right:6px">ログイン</a>
       <a href="#cta-final" class="btn btn-indigo" style="padding:10px 22px;font-size:14px;min-height:40px">無料で始める</a>
       <button class="nav-toggle" onclick="document.getElementById('nav-mob').classList.toggle('open')">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -370,7 +380,7 @@ footer{background:#0F172A;padding:56px 0 40px;color:rgba(255,255,255,.45)}
           <a href="#features" class="btn btn-outline">機能を見る →</a>
         </div>
         <div class="hero-trust">
-          <span class="trust-text">導入企業</span>
+          <span class="trust-text" style="white-space:nowrap">特長</span>
           <div class="trust-logos">
             <span class="trust-badge">クレジットカード不要</span>
             <span class="trust-badge">即日利用開始</span>
@@ -452,7 +462,7 @@ footer{background:#0F172A;padding:56px 0 40px;color:rgba(255,255,255,.45)}
 
 <!-- LOGOS STRIP -->
 <div id="logos">
-  <p class="logos-label">多くの企業チームが導入中</p>
+  <p class="logos-label">見本用の架空の社名です</p>
   <div class="logos-row">
     <div class="logo-item">NEXTECH</div>
     <div class="logo-item">GLOBAL·CO</div>
@@ -599,7 +609,7 @@ footer{background:#0F172A;padding:56px 0 40px;color:rgba(255,255,255,.45)}
   <div class="container">
     <div class="sec-head reveal">
       <div class="tag tag-indigo" style="margin-bottom:12px">Voices</div>
-      <h2 class="section-title">導入チームのリアルな声</h2>
+      <h2 class="section-title">導入チームの声(見本用の架空の例)</h2>
     </div>
     <div class="voices-grid">
       <div class="voice-card reveal">
@@ -650,12 +660,17 @@ footer{background:#0F172A;padding:56px 0 40px;color:rgba(255,255,255,.45)}
       <div class="cta-badge"><i class="fa-solid fa-circle-check"></i>いつでもキャンセル可</div>
       <div class="cta-badge"><i class="fa-solid fa-circle-check"></i>5分でセットアップ</div>
     </div>
-    <a href="#" class="btn btn-white btn-lg"><i class="fa-solid fa-bolt" style="color:var(--indigo)"></i>無料トライアルを始める</a>
+    <a href="#ct-sample-end" class="btn btn-white btn-lg"><i class="fa-solid fa-bolt" style="color:var(--indigo)"></i>無料トライアルを始める</a>
     <p class="cta-note">※ Pro / Enterpriseプランへのアップグレードは、トライアル終了後にご選択いただけます</p>
   </div>
 </section>
 
 <!-- FOOTER -->
+<section id="ct-sample-end" aria-label="ClawTech からのご案内"><div>
+<h2>ここまでが、ClawTech が作ったLPの見本です。</h2>
+<p>予約や購入のボタンは動きません。上に書かれた料金・導入企業・口コミは見本用の文で、当社の約束ではありません。<br>LP制作は98,000円〜、最短7営業日です。見積もりは無料で、24時間以内にメールで返信します。</p>
+<a class="go" href="/?src=works-saas#contact" onclick="gtag('event','cta_click',{page:'works-saas',position:'sample_end',cta:'contact',transport_type:'beacon'})">無料で相談する</a><a href="/works/">ほかの見本を見る</a></div></section>
+
 <footer>
   <div class="container">
     <div class="footer-inner">
@@ -668,17 +683,17 @@ footer{background:#0F172A;padding:56px 0 40px;color:rgba(255,255,255,.45)}
       </div>
       <div class="footer-col">
         <h4>プロダクト</h4>
-        <a href="#">機能一覧</a>
-        <a href="#">料金プラン</a>
-        <a href="#">導入事例</a>
-        <a href="#">アップデート情報</a>
+        <a href="#ct-sample-end">機能一覧</a>
+        <a href="#ct-sample-end">料金プラン</a>
+        <a href="#ct-sample-end">導入事例</a>
+        <a href="#ct-sample-end">アップデート情報</a>
       </div>
       <div class="footer-col">
         <h4>サポート</h4>
-        <a href="#">ヘルプセンター</a>
-        <a href="#">お問い合わせ</a>
-        <a href="#">セキュリティ</a>
-        <a href="#">プライバシーポリシー</a>
+        <a href="#ct-sample-end">ヘルプセンター</a>
+        <a href="#ct-sample-end">お問い合わせ</a>
+        <a href="#ct-sample-end">セキュリティ</a>
+        <a href="#ct-sample-end">プライバシーポリシー</a>
       </div>
     </div>
     <div class="footer-bottom">

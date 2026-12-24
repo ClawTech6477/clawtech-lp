@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
-<title>触れる見本｜ClawTech</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; form-action 'none'; base-uri 'none'">
+<title>業務システムとLPの見本｜ClawTech</title>
+<meta name="description" content="ClawTech が作った業務システムとLPの見本です。登録なしで触れます。店名や金額は架空です。">
 <link rel="stylesheet" href="./assets/ct-ui.css">
 <style>
 body{margin:0;background:var(--ct-bg);color:var(--ct-text);font-family:var(--ct-font);line-height:1.8}
@@ -19,15 +20,32 @@ p{margin:0 0 18px;font-size:.9375rem}
 article:first-of-type .go{background:var(--ct-accent);color:var(--ct-on-accent)}
 .n{font-size:.8125rem;color:var(--ct-text-3);margin-top:28px}
 @media(max-width:760px){main{padding:32px 18px 48px}article{grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 0}}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1080px;margin:0 auto;padding:12px 24px 0}
+.brand a{min-height:48px;display:inline-flex;align-items:center;color:var(--ct-text);font-weight:700;text-decoration:none}
+.brand a+a{font-size:.875rem;color:var(--ct-text-2);text-decoration:underline}
+main{padding-top:28px}.lead{margin-bottom:36px}
+.ask{margin:36px 0 0;padding:32px;border-radius:16px;background:var(--ct-surface);box-shadow:var(--ct-shadow-1)}
+.ask dl{margin:0 0 22px}.ask dl div{display:flex;flex-wrap:wrap;gap:0 20px;padding:10px 0;border-bottom:1px solid var(--ct-line)}
+.ask dt{min-width:13em;font-weight:700}.ask dd{margin:0}
+.ask .go{background:var(--ct-accent);color:var(--ct-on-accent)}
+.lp{padding:36px 0 0;border-top:1px solid var(--ct-line)}.lp ul{margin:0;padding:0;list-style:none}
+.lp a{display:inline-flex;align-items:center;min-height:48px;color:var(--ct-text);font-weight:700}
+@media(max-width:760px){.brand{padding:4px 18px 0}main{padding-top:4px}.lead{margin-bottom:20px}article{padding:20px 0}.ask{padding:24px 18px}}
 </style>
 </head>
-<body><main>
+<body><header class="brand"><a href="/">ClawTech</a><a href="/?src=works#contact" data-cta="header">無料で相談する</a></header><main>
 <h1>触ってから決められる、業務システムの見本</h1>
-<p class="lead">登録は要りません。名前や金額はすべて架空で、入力した内容はお使いの端末の中だけに残ります。</p>
+<p class="lead">中小企業やお店向けの見本です。登録なしで触れます。名前や金額は架空で、入力した内容はお使いの端末の中だけに残ります。<br><b>LP 98,000円〜、アプリ 198,000円〜、業務システムは見積もり無料。</b></p>
 <article><a href="./desk/"><img src="./shots/desk1.png?v=2" width="2560" height="1720" alt="今日手を打つ案件と、月ごとの請求額が並ぶ画面"></a><div><h2>Excelの案件管理を、見積・請求までできるWebに</h2><p>Excelの表をそのまま貼ると、日付や数字の間違いを見つけて取り込みます。納期・請求もれ・入金おくれは自動で並びます。</p><a class="go" href="./desk/">案件管理を触ってみる</a></div></article>
 <article><a href="./club/"><img src="./shots/club1.png" width="2560" height="1720" alt="左に会員のスマホ、右に運営の出欠の画面"></a><div><h2>クラブの出欠・試合の申込・自己ベスト</h2><p>子どもが1回押すだけで返事ができ、運営の人数がその場で変わります。LINEのメニューから開く画面です。</p><a class="go" href="./club/">出欠を押してみる</a></div></article>
 <article><a href="./marche/"><img src="./shots/marche1.png" width="2560" height="1720" alt="スタンプが19個たまった会員証と、出店申込の一覧"></a><div><h2>マルシェの会員証と出店の申込</h2><p>紙の会員証の代わりです。出店した時だけスタンプがたまり、期限がのび、20個で無料特典が出ます。</p><a class="go" href="./marche/">会員証を見てみる</a></div></article>
 <article><a href="./seminar/"><img src="./shots/seminar1.png" width="2560" height="1720" alt="セミナーの設定画面と、スマホの視聴ページ"></a><div><h2>決めた時刻に始まる、録画セミナーの配信</h2><p>途中から開いても、読み込み直しても、開始時刻から数えた今の場面につながります。申し込みのボタンは決めた時間に出ます。</p><a class="go" href="./seminar/">配信の設定を触ってみる</a></div></article>
 <article><a href="./overlay/"><img src="./shots/overlay1.png" width="1360" height="880" alt="倉庫の映像に認識の枠が重なり、右に誤差の数値が並ぶMacアプリ"></a><div><h2>映像に認識結果を重ねて、誤差を見るMacアプリ</h2><p>絵と枠を同じコマで描き、センサの値との差をグラフ・PDF・CSVに出します。Mac専用なので、操作の動画で紹介します。</p><a class="go" href="./overlay/">動画で見てみる</a></div></article>
+<section class="lp"><h2>LP(1枚の紹介ページ)の見本</h2><p>店もブランドも架空です。ページの中の料金・実績・返金保証も、見本用に書いた物です。</p>
+<ul><li><a href="./beauty.html">スキンケアのブランド</a></li><li><a href="./gym.html">パーソナルジム</a></li><li><a href="./saas.html">業務用のWebサービス</a></li></ul></section>
+<section class="ask"><h2>頼む時の費用と期間の目安</h2>
+<dl><div><dt>LP</dt><dd>98,000円〜・最短7営業日</dd></div><div><dt>iPhone・Androidアプリ</dt><dd>198,000円〜・4〜8週間</dd></div><div><dt>業務システム</dt><dd>内容を聞いてから見積もり(無料)</dd></div></dl>
+<p>困っている事を一言送ってください。できる事・費用・期間を、24時間以内にメールでお返しします。金額が決まってから作り始めます。</p>
+<a class="go" href="/?src=works#contact" data-cta="bottom">無料で相談する</a></section>
 <p class="n">ClawTech が自主制作した見本です。実在のお客さまの画面ではありません。</p>
-</main></body></html>
+</main><script src="./assets/list-ga.js"></script></body></html>
