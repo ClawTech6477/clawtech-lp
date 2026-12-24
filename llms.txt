@@ -9,6 +9,7 @@
 - [MEO対策](https://clawtechjp.com/meo.html)
 - [資金繰りの診断と解説](https://clawtechjp.com/shikin/)
 - [支払いサイト交渉の進め方と文例](https://clawtechjp.com/shikin/blog/shiharai-site-kosho-bunrei.html)
+- [電話営業の台本(会社名を入れると受付から留守番電話まで1本できる)](https://clawtechjp.com/sales/call-script.html)
 - [Googleビジネスプロフィールの管理・運用代行 頼み方と費用の見方](https://clawtechjp.com/blog/google-business-profile-management-agency.html)
 - [ホームページ制作費用の相場と選び方](https://clawtechjp.com/blog/homepage-cost-2026.html)
 - [仕事でそのまま使えるAIへの指示文集](https://clawtechjp.com/prompts/)
