@@ -39,8 +39,8 @@
     {"@type": "Question", "name": "本当に初期費用は無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、完全無料です。月額費用のみでご利用いただけます。契約前の相談・提案書・見積もりもすべて無料で対応しています。"}},
     {"@type": "Question", "name": "最低契約期間はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "3ヶ月からのご契約となります。3ヶ月以降は月単位で更新・解約が可能です。まずは3ヶ月お試しいただくことをおすすめしています。"}},
     {"@type": "Question", "name": "どんな業種でも対応できますか？", "acceptedAnswer": {"@type": "Answer", "text": "BtoB向けビジネスであれば、基本的にどんな業種でも対応可能です。商材とターゲットを伺い、お受けできるかを無料相談の場でお伝えします。"}},
-    {"@type": "Question", "name": "成果が出なかった場合はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "開始から3ヶ月で商談のアポが1件も取れなかった場合、4ヶ月目の月額を無料にします(FULL COMMITプラン)。その他のプランも毎月の件数をもとに狙いを見直し、反応が出る形に組み直します。"}},
-    {"@type": "Question", "name": "先着3社の50%OFFキャンペーンはいつまでですか？", "acceptedAnswer": {"@type": "Answer", "text": "定員3社に達した時点で終了します。お問い合わせいただければ、現在の受付状況をお伝えします。"}},
+    {"@type": "Question", "name": "成果が出なかった場合はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "アポの件数はお約束していません。毎月の件数をもとに狙う相手と文面を見直し、反応が出る形に組み直します。"}},
+    {"@type": "Question", "name": "早めに相談すると、何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "開始日はご相談いただいた順に決めるので、早いほど希望の日を選びやすくなります。提案書と見積もりは契約前に無料でお渡しします。申し込むかどうかは、見てから決めてください。"}},
     {"@type": "Question", "name": "契約後すぐに対応してもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "ご契約後、最短3日でセットアップ（AIシステム設定・リスト作成・スクリプト制作）が完了し、最短5日で営業活動を開始できます。お急ぎの場合はご相談ください。"}}
   ]
 }
@@ -227,7 +227,7 @@ nav{position:fixed;top:0;width:100%;background:#fff;z-index:1000;padding:0 32px;
 .contact-inner{max-width:640px;margin:0 auto;text-align:center;}
 .contact-inner h2{font-size:clamp(22px,4vw,36px);font-weight:900;color:#fff;margin-bottom:10px;}
 .contact-inner p{color:rgba(255,255,255,.8);font-size:15px;margin-bottom:12px;}
-.contact-urgency{display:inline-block;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 20px;border-radius:50px;font-size:13px;font-weight:700;margin-bottom:32px;}
+.contact-urgency{display:inline-block;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:14px 20px;border-radius:14px;font-size:13px;line-height:1.8;font-weight:500;margin-bottom:32px;}.contact-urgency strong{font-size:15px;font-weight:700}
 .contact-form{background:#fff;border-radius:var(--radius-lg);padding:36px 32px;}
 .form-group{margin-bottom:14px;text-align:left;}
 .form-group label{display:block;font-size:12px;color:var(--dark);margin-bottom:5px;font-weight:700;}
@@ -315,7 +315,7 @@ footer a:hover{color:#fff;}
     </p>
     <div class="hero-price-block">
       <div class="hero-price"><span class="yen">¥</span>29,800<span class="unit">/月〜</span></div>
-      <p class="hero-price-note">初期費用0円・最短5日スタート・<span class="camp">先着3社様 初月50%OFF</span></p>
+      <p class="hero-price-note">初期費用0円・最短5日スタート・<span class="camp">開始日はご相談の順に決まります</span></p>
     </div>
     <div class="hero-btns">
       <a href="#contact" class="btn-primary" onclick="gtag('event','cta_click',{page:'sales',position:'hero',cta:'consult'})">新規開拓を無料で相談する →</a>
@@ -330,10 +330,7 @@ footer a:hover{color:#fff;}
   </div>
 </section>
 
-<!-- 2026-07-24: 常時稼働の偽カウントダウン(ページを開くたび「残り14日」にリセットされる
-     JSタイマー)を撤去。lp_analyzer.pyの週次分析で「偽の緊急性」と指摘された箇所。
-     「先着3社」の文言自体はカウントダウン無しなら許容範囲としてセクション末尾の
-     バナー(contact-urgency等)にそのまま残置 -->
+<!-- 2026-12-24: 先着・初月割引・アポ0件の無料の約束を外した(UU 了承)。早い相談の利点は「開始日を選びやすい」だけを書く -->
 
 <!-- STATS -->
 <section class="stats" aria-label="主要指標">
@@ -533,20 +530,19 @@ footer a:hover{color:#fff;}
         <div class="plan-name">FULL COMMIT</div>
         <div class="plan-price"><span class="yen">¥</span>148,000<span class="period">/月</span></div>
         <div class="plan-border"></div>
-        <p class="plan-desc">新規開拓をまるごと任せたい方に。3ヶ月でアポ0件なら翌月無料。</p>
+        <p class="plan-desc">新規開拓をまるごと任せたい方に。</p>
         <ul class="plan-features">
           <li>AIリスト作成（無制限）</li>
           <li>メール・SNSのアプローチを自動化</li>
           <li>専任マネージャー常駐</li>
           <li>週次戦略MTG</li>
-          <li>3ヶ月アポ0件なら4ヶ月目無料</li>
         </ul>
         <a href="#contact" class="plan-btn" onclick="gtag('event','cta_click',{page:'sales',position:'plan',cta:'consult'})">このプランで相談する</a>
       </div>
     </div>
     <div class="plan-note fade-up">
-      <p><strong>先着3社様限定キャンペーン</strong><br>
-      いずれのプランも<strong>初月50%OFF</strong>でご提供します。受付状況は無料相談でお伝えします。</p>
+      <p><strong>開始日は、ご相談いただいた順に決まります</strong><br>
+      早いほど希望の日を選びやすくなります。提案書と見積もりは契約前に無料でお渡しします。</p>
     </div>
   </div>
 </section>
@@ -657,14 +653,14 @@ footer a:hover{color:#fff;}
           <span><span class="q-label">Q.</span>成果が出なかった場合はどうなりますか？</span>
           <span class="arrow">+</span>
         </div>
-        <div class="faq-a">開始から3ヶ月で商談のアポが1件も取れなかった場合、4ヶ月目の月額を無料にします(FULL COMMITプラン)。その他のプランも毎月の件数をもとに狙いを見直し、反応が出る形に組み直します。</div>
+        <div class="faq-a">アポの件数はお約束していません。毎月の件数をもとに狙う相手と文面を見直し、反応が出る形に組み直します。</div>
       </div>
       <div class="faq-item fade-up">
         <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">
-          <span><span class="q-label">Q.</span>先着3社の50%OFFキャンペーンはいつまでですか？</span>
+          <span><span class="q-label">Q.</span>早めに相談すると、何が違いますか？</span>
           <span class="arrow">+</span>
         </div>
-        <div class="faq-a">定員3社に達した時点で終了します。お問い合わせいただければ、現在の受付状況をお伝えします。</div>
+        <div class="faq-a">開始日はご相談いただいた順に決めるので、早いほど希望の日を選びやすくなります。提案書と見積もりは契約前に無料でお渡しします。申し込むかどうかは、見てから決めてください。</div>
       </div>
       <div class="faq-item fade-up">
         <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">
@@ -684,7 +680,7 @@ footer a:hover{color:#fff;}
       <span class="section-tag" style="color:rgba(255,255,255,.7);">Contact</span>
       <h2>新規開拓の進め方を<br>無料でご提案します</h2>
       <p>フォームに入力するだけ。24時間以内にClawTechの担当者からご連絡します。</p>
-      <div class="contact-urgency">先着3社様限定 初月50%OFF</div>
+      <div class="contact-urgency"><strong>早いご相談ほど、開始日を選べます</strong><br>提案書と見積もりは、契約前に無料。<br>見てから決めてください。</div>
     </div>
     <div class="contact-form fade-up">
       <form id="salesForm" action="https://formspree.io/f/xpqjbyya" method="POST" data-ct-lead="sales" data-ct-event="sales_lead">

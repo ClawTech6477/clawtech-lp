@@ -163,7 +163,10 @@ section{padding:96px 0}
 .hero-h1 .kachi-em::after{content:"";position:absolute;left:-1%;right:-1%;bottom:6%;height:.22em;background:var(--yamabuki);opacity:.42;z-index:-1;transform:skewX(-8deg)}
 .hero-sub{font-size:16px;color:var(--sumi);max-width:620px;margin-bottom:14px}
 .hero-note{font-size:13.5px;color:var(--hai);margin-bottom:36px}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:32px}
+.hero-price{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;color:var(--kachi);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.preview-ask{margin-top:24px;text-align:center}
+.preview-ask p{font-size:14px;color:var(--sumi);margin-bottom:12px}
 .hero-stats{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid var(--line);max-width:800px}
 .hs-item{padding:18px 28px 0 0;margin-right:28px;border-right:1px solid var(--line);padding-right:28px}
 .hs-item:last-child{border-right:0;margin-right:0}
@@ -439,13 +442,13 @@ footer p{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em}
     <div class="hero-eyebrow"><span class="live" aria-hidden="true"></span>エステ・ピラティス・パーソナルジムのための顧客管理アプリ</div>
     <p class="hero-tagline"><span class="tagline-word">「また来たい」を、</span><span class="tagline-word">仕組みにする。</span></p>
     <h1 class="hero-h1"><span class="nb">ホットペッパーに頼らず</span><br><span class="kachi-em nb">リピーターが増える</span><span class="nb">仕組みを、</span><br><span class="nb">あなたのお店専用に。</span></h1>
+    <div class="hero-btns">
+      <a href="#app-preview" class="btn btn-primary" onclick="gtag('event','demo_open',{'page':'karute','position':'hero'})"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>見本を触ってみる（登録なし）</a>
+      <a href="#contact" class="btn btn-ghost" onclick="gtag('event','cta_click',{'page':'karute','position':'hero'})"><i class="fa-solid fa-comments" aria-hidden="true"></i>無料相談する（24h以内返信）</a>
+      <a href="#pricing" class="hero-price">料金を見る</a>
+    </div>
     <p class="hero-sub">来店履歴・施術内容・お客様の好みをカルテとして一元管理し、次回提案や誕生日クーポンを自動化。予約プラットフォームの掲載費・手数料に頼らず、顧客データを自店舗の資産にできます。</p>
     <p class="hero-note">エステ・ピラティス・パーソナルジム・整体・ネイル・美容室など、リピーター中心の個人店に対応／全国オンライン相談可／既存の予約プラットフォームとの併用OK</p>
-    <div class="hero-btns">
-      <a href="#contact" class="btn btn-primary" onclick="gtag('event','cta_click',{'page':'karute','position':'hero'})"><i class="fa-solid fa-comments" aria-hidden="true"></i>無料相談する（24h以内返信）</a>
-      <a href="#pricing" class="btn btn-ghost"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>まずは料金シートを見る →</a>
-      <a href="#app-preview" class="btn btn-ghost" onclick="gtag('event','demo_open',{'page':'karute','position':'hero'})">見本を触ってみる →</a>
-    </div>
     <div class="hero-stats" role="list">
       <div class="hs-item" role="listitem"><div class="num">相談無料</div><div class="lbl">まずは現状の管理方法をヒアリング</div></div>
       <div class="hs-item" role="listitem"><div class="num">最短数日〜</div><div class="lbl">独自基盤で個別開発より大幅短納期</div></div>
@@ -518,6 +521,10 @@ footer p{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em}
         <div class="phone-screen">
           <iframe src="demo/index.html" title="カルテ帖 体験デモ" loading="lazy"></iframe>
         </div>
+      </div>
+      <div class="preview-ask">
+        <p>項目や見た目は、お店に合わせて変えられます。</p>
+        <a href="#contact" class="btn btn-primary" onclick="gtag('event','cta_click',{'page':'karute','position':'after_demo'})"><i class="fa-solid fa-comments" aria-hidden="true"></i>自分のお店用に相談する</a>
       </div>
       <p class="phone-caption"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> タップして操作できます（入力データはこの画面にのみ一時保存され、後で消去されます）</p>
       <a href="demo/index.html" target="_blank" rel="noopener" class="btn btn-ghost" style="margin-top:18px"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>フルスクリーンで試す →</a>
@@ -889,9 +896,9 @@ const floatCta=document.getElementById('float-cta');
 let floatShown=false;
 function showFloat(){if(!floatShown){floatShown=true;floatCta.classList.add('show');}}
 // ヒーローの相談ボタンが画面外に出てから出す(重なり防止 2026-11-10)
-const heroCta=document.querySelector('#hero .btn-primary'),contactForm=document.querySelector('#contact form');
-// 問い合わせフォームが見えている間は、浮きボタンを重ねない(2026-12-24)
-if(heroCta&&'IntersectionObserver' in window){let past=false,formSeen=false;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===heroCta)past=!e.isIntersecting&&e.boundingClientRect.top<0;else formSeen=e.isIntersecting;});floatCta.classList.toggle('show',past&&!formSeen);});io.observe(heroCta);if(contactForm)io.observe(contactForm);}
+const heroCta=document.querySelector('#hero .btn-primary'),busy=document.querySelectorAll('#app-preview .phone-screen,.preview-ask .btn-primary,#contact form');
+// 触れる見本・その下の相談ボタン・フォームが見えている間は、浮きボタンを重ねない(2026-12-24)
+if(heroCta&&'IntersectionObserver' in window){let past=false;const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===heroCta)past=!e.isIntersecting&&e.boundingClientRect.top<0;else seen[e.isIntersecting?'add':'delete'](e.target);});floatCta.classList.toggle('show',past&&!seen.size);});io.observe(heroCta);busy.forEach(a=>io.observe(a));}
 else{window.addEventListener('scroll',()=>{if(scrollY>600)showFloat();},{passive:true});}
 // 記事から #app-preview で来た時、途中の読み込みで位置がずれるので、開き終わってから見本へ合わせ直す(触った後は動かさない)
 if(location.hash==='#app-preview'){let touched=false;['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>{touched=true;},{once:true,passive:true}));
