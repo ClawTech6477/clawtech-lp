@@ -329,3 +329,13 @@ img, svg, video, canvas { display: block; max-width: 100%; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   [data-ct-reveal] { opacity: 1; transform: none; }
 }
+
+/* 読みやすさ(2026-12-24): 表・本文・注記のすぐ下の見出しと本文が詰まっていた。表はスマホで右の列が切れていたので、列の余白を詰めて1画面に入る列を増やす */
+.ct-scroll-x + .ct-h2, .ct-scroll-x + h2, .ct-body + .ct-h2, .ct-note + .ct-h2, .ct-grid + .ct-h2 { margin-top: var(--ct-s-7); }
+.ct-h2 + .ct-scroll-x, .ct-body + .ct-scroll-x, .ct-scroll-x + .ct-body, .ct-scroll-x + .ct-note, .ct-h2 + .ct-body { margin-top: var(--ct-s-4); }
+@media (max-width: 600px) {
+  .ct-scroll-x > .ct-table th, .ct-scroll-x > .ct-table td { padding-left: var(--ct-s-2); padding-right: var(--ct-s-2); }
+  .ct-scroll-x > .ct-table td.n { min-width: 7em; }
+  .ct-scroll-x > .ct-table :is(th,td):first-child { padding-left: 0; }
+  .ct-scroll-x > .ct-table :is(th,td):last-child { padding-right: 0; }
+}
