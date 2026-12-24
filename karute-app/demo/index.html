@@ -40,7 +40,7 @@ body[data-theme="saas"]{
 html,body{height:100%}
 body{font-family:var(--f-body);color:var(--sumi);background:var(--white);font-size:14px;line-height:1.6;overflow:hidden;overscroll-behavior:none;transition:background .2s}
 button{font-family:inherit;cursor:pointer}
-input,textarea,select{font-family:inherit;font-size:14px}
+input,textarea,select{font-family:inherit;font-size:16px}/* 16px未満だとiPhoneが入力時に画面を拡大する */
 
 #app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:480px;margin:0 auto;background:var(--white);position:relative}
 
@@ -194,7 +194,7 @@ input,textarea,select{font-family:inherit;font-size:14px}
     <!-- カルテ -->
     <div class="d-view" id="view-karute">
       <div class="d-selector" id="karuteSelector"></div>
-      <div class="sec-lbl"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> お客様メモ</div>
+      <div class="sec-lbl"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> <span id="karuteMemoLabel">お客様メモ</span></div>
       <div class="memo-box" id="karuteMemo"></div>
       <div class="sec-lbl"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> <span id="visitHistLabel">来店履歴</span></div>
       <div id="visitList"></div>
@@ -280,37 +280,38 @@ const THEME_KEY = 'karute_demo_theme';
 // ランク・メモ・来店/利用履歴はテーマ(業種)ごとに完全に独立したデータを持つ。
 const NAMES = { c1:{name:'田中 花子', phone:'090-XXXX-1122'}, c2:{name:'佐藤 美咲', phone:'080-XXXX-3344'}, c3:{name:'鈴木 健太', phone:'070-XXXX-5566'} };
 
+// 見本の来店日は「今日から何日前(ago)」で持ち、開くたびに今日を基準に日付へ直す(2026-12-24)
 const SEED_BY_THEME = {
   beauty:{
     c1:{ rank:'ゴールド', memo:'乾燥肌・強い刺激は苦手。アロマは柑橘系が好み。',
-      visits:[{date:'2026-06-28',menu:'小顔ハーブピーリング',memo:'肌の赤みなし。次回は保湿強化コースを提案。'},{date:'2026-05-30',menu:'ハーブピーリング＋リンパドレナージュ',memo:'むくみ改善を実感していただけた様子。'}] },
+      visits:[{ago:25,menu:'小顔ハーブピーリング',memo:'肌の赤みなし。次回は保湿強化コースを提案。'},{ago:54,menu:'ハーブピーリング＋リンパドレナージュ',memo:'むくみ改善を実感していただけた様子。'}] },
     c2:{ rank:'シルバー', memo:'金属アレルギーあり。施術前に必ず確認。',
-      visits:[{date:'2026-06-15',menu:'ハンド＆フットトリートメント',memo:'次回はパラフィンパックをご提案予定。'}] },
+      visits:[{ago:38,menu:'ハンド＆フットトリートメント',memo:'次回はパラフィンパックをご提案予定。'}] },
     c3:{ rank:'レギュラー', memo:'敏感肌のためパッチテスト必須。',
-      visits:[{date:'2026-06-02',menu:'メンズフェイシャル（毛穴ケア）',memo:'初回カウンセリング実施。皮脂分泌が多め。'}] }
+      visits:[{ago:51,menu:'メンズフェイシャル（毛穴ケア）',memo:'初回カウンセリング実施。皮脂分泌が多め。'}] }
   },
   gym:{
     c1:{ rank:'ゴールド会員', memo:'膝に軽い違和感あり。高負荷スクワットは避ける。',
-      visits:[{date:'2026-06-28',menu:'体幹トレーニング60分',memo:'プランク保持時間が向上。次回は負荷を追加。'},{date:'2026-05-30',menu:'有酸素＋HIITサーキット',memo:'心拍数の回復が早くなってきた。'}] },
+      visits:[{ago:25,menu:'体幹トレーニング60分',memo:'プランク保持時間が向上。次回は負荷を追加。'},{ago:54,menu:'有酸素＋HIITサーキット',memo:'心拍数の回復が早くなってきた。'}] },
     c2:{ rank:'シルバー会員', memo:'産後の骨盤矯正が目的。腹圧をかけすぎない種目を選択。',
-      visits:[{date:'2026-06-15',menu:'ダイエットプログラム（食事指導込み）',memo:'週1ペースを希望。体重-1.2kg。'}] },
+      visits:[{ago:38,menu:'ダイエットプログラム（食事指導込み）',memo:'週1ペースを希望。体重-1.2kg。'}] },
     c3:{ rank:'レギュラー会員', memo:'腰に持病あり。デッドリフト系は避け負荷は控えめに。',
-      visits:[{date:'2026-06-02',menu:'ベンチプレス・スクワット強化メニュー',memo:'初回カウンセリング実施。目標体重を設定。'}] }
+      visits:[{ago:51,menu:'ベンチプレス・スクワット強化メニュー',memo:'初回カウンセリング実施。目標体重を設定。'}] }
   },
   saas:{
     c1:{ rank:'Enterprise', memo:'請求書は月末締め希望。Slack通知連携済み。',
-      visits:[{date:'2026-06-28',menu:'管理画面カスタマイズ設定',memo:'権限グループを部署別に再設計。'},{date:'2026-05-30',menu:'オンボーディングMTG実施',memo:'導入初期の運用ルールをすり合わせ。'}] },
+      visits:[{ago:25,menu:'管理画面カスタマイズ設定',memo:'権限グループを部署別に再設計。'},{ago:54,menu:'オンボーディングMTG実施',memo:'導入初期の運用ルールをすり合わせ。'}] },
     c2:{ rank:'Pro', memo:'テクニカル担当者。Webhookエラーの問い合わせが多め。',
-      visits:[{date:'2026-06-15',menu:'API連携サポート対応',memo:'エラーログを確認しAPIキーを再発行。'}] },
+      visits:[{ago:38,menu:'API連携サポート対応',memo:'エラーログを確認しAPIキーを再発行。'}] },
     c3:{ rank:'Starter', memo:'決裁者。上位プランへの移行を検討中。',
-      visits:[{date:'2026-06-02',menu:'トライアル→有償プラン移行',memo:'初回オンボーディングを実施。'}] }
+      visits:[{ago:51,menu:'トライアル→有償プラン移行',memo:'初回オンボーディングを実施。'}] }
   }
 };
 
 // 業種テーマ設定：写真・配色・フォントはCSS変数側で切替、こちらはラベル・アイコン・ブランド名・入力候補を制御。
 const THEMES = {
   beauty:{ shop:'Grace Aesthetic Salon', coverTag:'SALON', logoIcon:'fa-solid fa-book-medical', appName:'カルテ帖',
-    menuLabel:'施術メニュー', rankLabel:'会員ランク', rankIcon:'fa-crown', visitHistLabel:'来店履歴', visitDateLabel:'来店日', visitModalTitle:'来店記録を追加',
+    menuLabel:'施術メニュー', rankLabel:'会員ランク', rankIcon:'fa-crown', menuIcon:'fa-spa', visitHistLabel:'来店履歴', visitDateLabel:'来店日', visitModalTitle:'来店記録を追加',
     lastVisitLabel:'前回来店日', noVisitLabel:'来店履歴なし', menuPlaceholder:'例：小顔ハーブピーリング', memoPlaceholder:'アレルギー・好み等',
     rankOptions:['レギュラー','シルバー','ゴールド'],
     dispatchIcon:'fa-solid fa-comment-dots', dispatchTitle:'次回来店リマインド', dispatchDesc:'様に、来店周期に応じたリマインドを送信します。',
@@ -319,7 +320,7 @@ const THEMES = {
     sentLabel:'へLINEリマインドを送信', couponSentLabel:'誕生日クーポンを一斉配信',
     suggestText:'そろそろ来店周期の目安です。「配信」タブからリマインドを送信できます。' },
   gym:{ shop:'AURUM PERSONAL GYM', coverTag:'GYM', logoIcon:'fa-solid fa-dumbbell', appName:'GYM CARTE',
-    menuLabel:'トレーニングメニュー', rankLabel:'会員ランク', rankIcon:'fa-medal', visitHistLabel:'トレーニング履歴', visitDateLabel:'来店日', visitModalTitle:'トレーニング記録を追加',
+    menuLabel:'トレーニングメニュー', rankLabel:'会員ランク', rankIcon:'fa-medal', menuIcon:'fa-dumbbell', visitHistLabel:'トレーニング履歴', visitDateLabel:'来店日', visitModalTitle:'トレーニング記録を追加',
     lastVisitLabel:'前回来店日', noVisitLabel:'来店履歴なし', menuPlaceholder:'例：体幹トレーニング60分', memoPlaceholder:'ケガ・可動域制限など',
     rankOptions:['レギュラー会員','シルバー会員','ゴールド会員'],
     dispatchIcon:'fa-solid fa-dumbbell', dispatchTitle:'次回トレーニングリマインド', dispatchDesc:'様に、来店周期に応じたリマインドを送信します。',
@@ -328,7 +329,7 @@ const THEMES = {
     sentLabel:'へLINEリマインドを送信', couponSentLabel:'誕生日特典クーポンを一斉配信',
     suggestText:'そろそろ来店周期の目安です。「配信」タブからリマインドを送信できます。' },
   saas:{ shop:'CloudDesk CRM', coverTag:'SAAS DEMO', logoIcon:'fa-solid fa-chart-line', appName:'CloudDesk',
-    menuLabel:'対応内容', rankLabel:'契約プラン', rankIcon:'fa-layer-group', visitHistLabel:'利用履歴', visitDateLabel:'対応日', visitModalTitle:'対応履歴を追加',
+    menuLabel:'対応内容', rankLabel:'契約プラン', rankIcon:'fa-layer-group', menuIcon:'fa-list-check', visitHistLabel:'利用履歴', visitDateLabel:'対応日', visitModalTitle:'対応履歴を追加',
     lastVisitLabel:'直近の対応日', noVisitLabel:'対応履歴なし', menuPlaceholder:'例：API連携サポート対応', memoPlaceholder:'請求条件・利用ツール等の顧客情報',
     rankOptions:['Starter','Pro','Enterprise'],
     dispatchIcon:'fa-solid fa-envelope', dispatchTitle:'フォローアップリマインド', dispatchDesc:'様に、利用状況に応じたフォローアップを送信します。',
@@ -337,7 +338,31 @@ const THEMES = {
     sentLabel:'へフォローアップメールを送信', couponSentLabel:'契約更新特典を一斉配信',
     suggestText:'そろそろ定期フォローアップの目安です。「配信」タブから送信できます。' }
 };
-let currentTheme = localStorage.getItem(THEME_KEY) || 'beauty';
+// 保存できない設定のブラウザでも見本が動くようにする
+function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function storeSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+let currentTheme = storeGet(THEME_KEY);
+if(!Object.keys(THEMES).includes(currentTheme)) currentTheme = 'beauty';
+
+// 日付は見ている人の地域の暦で数える(世界標準時で数えると、日本の朝9時前に1日ずれる)
+function ymd(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function daysAgo(n){ const d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-n); return ymd(d); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+// 2026年6月で固定だった頃の保存データを ago に読み替える。お客様が自分で足した記録の日付は変えない
+const OLD_SEED_DATES = {'2026-06-28':25,'2026-06-15':38,'2026-06-02':51,'2026-05-30':54};
+function refreshDates(b, themeKey){
+  if(!b.customers.length) throw new Error('empty'); // 壊れた保存データは呼び出し側で作り直す
+  b.customers.forEach(c=>{
+    const seed = SEED_BY_THEME[themeKey][c.id];
+    (c.visits||[]).forEach(v=>{
+      if(v.ago==null && seed && OLD_SEED_DATES[v.date] && seed.visits.some(s=>s.menu===v.menu)) v.ago = OLD_SEED_DATES[v.date];
+      if(v.ago!=null) v.date = daysAgo(v.ago);
+    });
+    if(c.visits) c.visits.sort((a,b)=> b.date.localeCompare(a.date));
+  });
+  return b;
+}
 
 function buildThemeBucket(themeKey){
   const seed = SEED_BY_THEME[themeKey];
@@ -346,16 +371,19 @@ function buildThemeBucket(themeKey){
     rank: seed[id].rank, memo: seed[id].memo,
     visits: JSON.parse(JSON.stringify(seed[id].visits))
   }));
-  return { customers, selectedId:'c1', log:[] };
+  return refreshDates({ customers, selectedId:'c1', log:[] }, themeKey);
 }
 function loadAll(){
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if(raw){ try{ return JSON.parse(raw); }catch(e){} }
-  const fresh = { beauty:buildThemeBucket('beauty'), gym:buildThemeBucket('gym'), saas:buildThemeBucket('saas') };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-  return fresh;
+  let saved = null;
+  try{ saved = JSON.parse(storeGet(STORAGE_KEY)); }catch(e){}
+  const all = {};
+  Object.keys(THEMES).forEach(k=>{
+    try{ all[k] = refreshDates(saved[k], k); }catch(e){ all[k] = buildThemeBucket(k); }
+  });
+  storeSet(STORAGE_KEY, JSON.stringify(all));
+  return all;
 }
-function saveAll(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+function saveAll(){ storeSet(STORAGE_KEY, JSON.stringify(data)); }
 let data = loadAll();
 
 function track(name, params){ if(window.gtag) gtag('event', name, params||{}); }
@@ -364,11 +392,12 @@ function bucket(){ return data[currentTheme]; }
 function getSelected(){ const b=bucket(); return b.customers.find(c=>c.id===b.selectedId) || b.customers[0]; }
 function fmtDate(d){ return d ? d.replace(/-/g,'.') : '—'; }
 function lastVisit(c){ return c.visits && c.visits.length ? c.visits[0] : null; }
-function daysSince(dateStr){ if(!dateStr) return null; return Math.floor((Date.now()-new Date(dateStr).getTime())/86400000); }
+function daysSince(dateStr){ if(!dateStr) return null; const utc=s=>{ const [y,m,d]=s.split('-').map(Number); return Date.UTC(y,m-1,d); }; return Math.round((utc(ymd(new Date()))-utc(dateStr))/86400000); }
+const SUGGEST_FROM = 21; // 前回から3週間たつまでは「そろそろ」と出さない
 
 function applyTheme(key){
   currentTheme = key;
-  localStorage.setItem(THEME_KEY, key);
+  storeSet(THEME_KEY, key);
   document.body.setAttribute('data-theme', key);
   const t = THEMES[key];
   document.querySelectorAll('.theme-pill').forEach(p=>p.classList.toggle('active', p.dataset.theme===key));
@@ -387,6 +416,7 @@ function applyTheme(key){
   document.getElementById('newVisitMenu').placeholder = t.menuPlaceholder;
   document.getElementById('newCustMemo').placeholder = t.memoPlaceholder;
   document.getElementById('newCustMemoLabel').textContent = (key==='saas'?'担当者メモ':'お客様メモ');
+  document.getElementById('karuteMemoLabel').textContent = key_memoLabel();
   document.getElementById('newCustRankLabel').textContent = t.rankLabel;
   document.getElementById('newCustRank').innerHTML = t.rankOptions.map(o=>`<option>${o}</option>`).join('');
   document.getElementById('visitDateLabel').textContent = t.visitDateLabel;
@@ -397,7 +427,7 @@ function applyTheme(key){
 
 function renderSelector(el){
   const b = bucket();
-  el.innerHTML = b.customers.map(c=>`<button class="chip ${c.id===b.selectedId?'active':''}" data-id="${c.id}">${c.name}</button>`).join('');
+  el.innerHTML = b.customers.map(c=>`<button class="chip ${c.id===b.selectedId?'active':''}" data-id="${c.id}">${esc(c.name)}</button>`).join('');
   el.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click', ()=>{
     bucket().selectedId = btn.dataset.id; saveAll(); renderAll();
   }));
@@ -411,16 +441,16 @@ function renderHome(){
   const since = lv ? daysSince(lv.date) : null;
   document.getElementById('homeCard').innerHTML = `
     <div class="member-card">
-      <div class="mc-name">${c.name} 様</div>
+      <div class="mc-name">${esc(c.name)} 様</div>
       <div class="mc-rank"><i class="fa-solid ${t.rankIcon}" aria-hidden="true"></i>${t.rankLabel}：${c.rank}</div>
     </div>
     <div class="info-rows">
       <div class="info-row"><span class="info-lbl"><i class="fa-solid fa-calendar-days"></i>${t.lastVisitLabel}</span><span class="info-val">${lv?fmtDate(lv.date):t.noVisitLabel}</span></div>
-      <div class="info-row"><span class="info-lbl"><i class="fa-solid fa-spa"></i>${t.menuLabel}</span><span class="info-val">${lv?lv.menu:'—'}</span></div>
+      <div class="info-row"><span class="info-lbl"><i class="fa-solid ${t.menuIcon}"></i>${t.menuLabel}</span><span class="info-val">${lv?esc(lv.menu):'—'}</span></div>
       <div class="info-row"><span class="info-lbl"><i class="fa-solid fa-phone"></i>電話番号</span><span class="info-val">${c.phone||'—'}</span></div>
-      <div class="info-row"><span class="info-lbl"><i class="fa-solid fa-note-sticky"></i>${key_memoLabel()}</span><span class="info-val">${c.memo||'—'}</span></div>
+      <div class="info-row"><span class="info-lbl"><i class="fa-solid fa-note-sticky"></i>${key_memoLabel()}</span><span class="info-val">${esc(c.memo)||'—'}</span></div>
     </div>
-    ${since!==null ? `<div class="suggest-box"><i class="fa-solid fa-sparkles"></i><div><b>次回提案</b>前回から${since}日経過。${t.suggestText}</div></div>` : ''}
+    ${since!==null && since>=SUGGEST_FROM ? `<div class="suggest-box"><i class="fa-solid fa-wand-magic-sparkles"></i><div><b>次回提案</b>前回から${since}日経過。${t.suggestText}</div></div>` : ''}
   `;
 }
 function key_memoLabel(){ return currentTheme==='saas' ? '担当者メモ' : 'お客様メモ'; }
@@ -431,8 +461,8 @@ function renderCustomers(){
   document.getElementById('customerList').innerHTML = b.customers.map(c=>{
     const lv = lastVisit(c);
     return `<div class="cust-item" data-id="${c.id}">
-      <div class="cust-avatar">${c.name[0]}</div>
-      <div class="cust-body"><div class="cust-name">${c.name} 様</div><div class="cust-meta">${c.rank}・前回 ${lv?fmtDate(lv.date):'なし'}</div></div>
+      <div class="cust-avatar">${esc([...c.name][0])}</div>
+      <div class="cust-body"><div class="cust-name">${esc(c.name)} 様</div><div class="cust-meta">${c.rank}・前回 ${lv?fmtDate(lv.date):'なし'}</div></div>
       <i class="fa-solid fa-chevron-right cust-arrow"></i>
     </div>`;
   }).join('');
@@ -444,12 +474,12 @@ function renderCustomers(){
 function renderKarute(){
   renderSelector(document.getElementById('karuteSelector'));
   const c = getSelected();
-  document.getElementById('karuteMemo').innerHTML = `<i class="fa-solid fa-note-sticky"></i>${c.memo||'メモはまだありません'}`;
+  document.getElementById('karuteMemo').innerHTML = `<i class="fa-solid fa-note-sticky"></i>${esc(c.memo)||'メモはまだありません'}`;
   const visits = c.visits||[];
   document.getElementById('visitList').innerHTML = visits.length ? visits.map(v=>`
     <div class="visit-item">
       <div class="visit-date">${fmtDate(v.date)}</div>
-      <div class="visit-body"><div class="visit-menu">${v.menu}</div><div class="visit-memo">${v.memo||''}</div></div>
+      <div class="visit-body"><div class="visit-menu">${esc(v.menu)}</div><div class="visit-memo">${esc(v.memo)}</div></div>
     </div>`).join('') : `<div class="empty-log">記録はまだありません</div>`;
 }
 
@@ -458,16 +488,25 @@ function renderDispatch(){
   const t = THEMES[currentTheme];
   document.getElementById('reminderTarget').textContent = `${c.name} ${t.dispatchDesc}`;
   const log = bucket().log||[];
-  document.getElementById('dispatchLog').innerHTML = log.length ? log.map(l=>`<div class="log-item"><i class="fa-solid fa-circle-check"></i>${l}</div>`).join('') : `<div class="empty-log">まだ送信履歴はありません</div>`;
+  document.getElementById('dispatchLog').innerHTML = log.length ? log.map(l=>`<div class="log-item"><i class="fa-solid fa-circle-check"></i>${esc(l)}</div>`).join('') : `<div class="empty-log">まだ送信履歴はありません</div>`;
 }
 
-function renderAll(){ renderHome(); renderCustomers(); renderKarute(); renderDispatch(); }
+function renderAll(){ renderHome(); renderCustomers(); renderKarute(); renderDispatch(); showActiveChip(); }
+// 選んだお客様の名前が横の並びの外に隠れないようにする
+function showActiveChip(){
+  document.querySelectorAll('.d-view.active .d-selector').forEach(el=>{
+    const a = el.querySelector('.chip.active');
+    if(a) el.scrollLeft += a.getBoundingClientRect().left - el.getBoundingClientRect().left - (el.clientWidth-a.offsetWidth)/2;
+  });
+}
 
 function switchView(name){
   document.querySelectorAll('.d-view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+name).classList.add('active');
   document.querySelectorAll('.d-nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.view===name));
   document.getElementById('addBtn').style.display = (name==='customers'||name==='karute') ? 'flex' : 'none';
+  document.querySelector('.d-main').scrollTop = 0;
+  showActiveChip();
   track('demo_view_' + name);
 }
 
@@ -477,7 +516,7 @@ document.querySelectorAll('.theme-pill').forEach(btn=>btn.addEventListener('clic
 let toastTimer;
 function showToast(msg){
   const t = document.getElementById('toast');
-  t.innerHTML = `<i class="fa-solid fa-circle-check"></i>${msg}`;
+  t.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${esc(msg)}</span>`;
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
@@ -490,7 +529,8 @@ document.getElementById('addBtn').addEventListener('click', ()=>{
     document.getElementById('custModalBg').classList.add('open');
     document.getElementById('newCustName').focus();
   } else if(activeView === 'view-karute'){
-    document.getElementById('newVisitDate').value = new Date().toISOString().slice(0,10);
+    const dateEl = document.getElementById('newVisitDate');
+    dateEl.max = dateEl.value = ymd(new Date());
     document.getElementById('visitModalBg').classList.add('open');
   }
 });
@@ -520,7 +560,8 @@ document.getElementById('visitCancelBtn').addEventListener('click', ()=>document
 document.getElementById('visitSaveBtn').addEventListener('click', ()=>{
   const menu = document.getElementById('newVisitMenu').value.trim();
   if(!menu){ document.getElementById('newVisitMenu').focus(); return; }
-  const date = document.getElementById('newVisitDate').value || new Date().toISOString().slice(0,10);
+  if(!document.getElementById('newVisitDate').reportValidity()) return; // 未来の来店日は記録しない
+  const date = document.getElementById('newVisitDate').value || ymd(new Date());
   const memo = document.getElementById('newVisitMemo').value.trim();
   const c = getSelected();
   c.visits.unshift({date, menu, memo});

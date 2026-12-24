@@ -292,7 +292,7 @@ section{padding:96px 0}
 @media(max-width:768px){.price-grid{grid-template-columns:1fr}}
 
 /* お問い合わせ */
-#contact{padding:0;background:var(--white)}
+#contact{padding:0;background:var(--white);overflow-x:clip}
 .contact-split{display:grid;grid-template-columns:1fr 1fr;min-height:660px}
 .contact-left{background:var(--kachi);background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;color:var(--white);padding:96px 8% 96px max(24px,calc((100vw - 1120px)/2 + 24px))}
 .contact-right{padding:96px max(24px,calc((100vw - 1120px)/2 + 24px)) 96px 8%;background:var(--white)}
@@ -889,8 +889,9 @@ const floatCta=document.getElementById('float-cta');
 let floatShown=false;
 function showFloat(){if(!floatShown){floatShown=true;floatCta.classList.add('show');}}
 // ヒーローの相談ボタンが画面外に出てから出す(重なり防止 2026-11-10)
-const heroCta=document.querySelector('#hero .btn-primary');
-if(heroCta&&'IntersectionObserver' in window){new IntersectionObserver(es=>{es.forEach(e=>{floatCta.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0);});}).observe(heroCta);}
+const heroCta=document.querySelector('#hero .btn-primary'),contactForm=document.querySelector('#contact form');
+// 問い合わせフォームが見えている間は、浮きボタンを重ねない(2026-12-24)
+if(heroCta&&'IntersectionObserver' in window){let past=false,formSeen=false;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===heroCta)past=!e.isIntersecting&&e.boundingClientRect.top<0;else formSeen=e.isIntersecting;});floatCta.classList.toggle('show',past&&!formSeen);});io.observe(heroCta);if(contactForm)io.observe(contactForm);}
 else{window.addEventListener('scroll',()=>{if(scrollY>600)showFloat();},{passive:true});}
 });
 </script>
