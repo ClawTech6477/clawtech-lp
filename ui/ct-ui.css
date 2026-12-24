@@ -339,3 +339,17 @@ img, svg, video, canvas { display: block; max-width: 100%; }
   .ct-scroll-x > .ct-table :is(th,td):first-child { padding-left: 0; }
   .ct-scroll-x > .ct-table :is(th,td):last-child { padding-right: 0; }
 }
+
+/* 表をスマホ1画面に収める(2026-12-24 夜): 見出しを区切りのよい所で折り返し、1列目も折り返す。広告の「ほかの相談先を見る」の押し場所 */
+@media (max-width: 600px) {
+  .ct-scroll-x > .ct-table th { white-space: normal; line-height: 1.35; vertical-align: bottom; word-break: auto-phrase; text-wrap: balance; }
+  .ct-scroll-x > .ct-table :is(th,td) { padding-left: 5px; padding-right: 5px; }
+  .ct-scroll-x > .ct-table td:first-child { white-space: normal; min-width: 6.5em; }
+  .ct-scroll-x > .ct-table :is(th,td):first-child { padding-left: 0; }
+  .ct-scroll-x > .ct-table :is(th,td):last-child { padding-right: 0; }
+}
+.cta-more > summary { display: flex; align-items: center; gap: var(--ct-s-2); min-height: 48px; font-weight: 700; cursor: pointer; }
+.cta-more > summary::-webkit-details-marker { display: none; }
+.cta-more > summary::before { content: ""; flex: none; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.cta-more[open] > summary::before { transform: rotate(45deg); }
+.cta-more[open] > summary { margin-bottom: var(--ct-s-3); }
