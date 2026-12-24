@@ -202,6 +202,8 @@ input,textarea,select{font-family:inherit;font-size:16px}/* 16px未満だとiPho
 
     <!-- 配信 -->
     <div class="d-view" id="view-dispatch">
+      <div class="sec-lbl">送るお客様を選ぶ</div>
+      <div class="d-selector" id="dispatchSelector"></div>
       <div class="sec-lbl">アクション</div>
       <div class="dispatch-card">
         <div class="dispatch-ic"><i class="fa-solid fa-comment-dots" id="dispatchIcon1" aria-hidden="true"></i></div>
@@ -294,7 +296,7 @@ const SEED_BY_THEME = {
     c1:{ rank:'ゴールド会員', memo:'膝に軽い違和感あり。高負荷スクワットは避ける。',
       visits:[{ago:25,menu:'体幹トレーニング60分',memo:'プランク保持時間が向上。次回は負荷を追加。'},{ago:54,menu:'有酸素＋HIITサーキット',memo:'心拍数の回復が早くなってきた。'}] },
     c2:{ rank:'シルバー会員', memo:'産後の骨盤矯正が目的。腹圧をかけすぎない種目を選択。',
-      visits:[{ago:38,menu:'ダイエットプログラム（食事指導込み）',memo:'週1ペースを希望。体重-1.2kg。'}] },
+      visits:[{ago:38,menu:'ダイエットプログラム（食事指導込み）',memo:'月1〜2回ペースを希望。体重-1.2kg。'}] },
     c3:{ rank:'レギュラー会員', memo:'腰に持病あり。デッドリフト系は避け負荷は控えめに。',
       visits:[{ago:51,menu:'ベンチプレス・スクワット強化メニュー',memo:'初回カウンセリング実施。目標体重を設定。'}] }
   },
@@ -484,9 +486,11 @@ function renderKarute(){
 }
 
 function renderDispatch(){
+  renderSelector(document.getElementById('dispatchSelector'));
   const c = getSelected();
   const t = THEMES[currentTheme];
-  document.getElementById('reminderTarget').textContent = `${c.name} ${t.dispatchDesc}`;
+  const lv = lastVisit(c);
+  document.getElementById('reminderTarget').textContent = `${c.name} ${t.dispatchDesc}（${t.lastVisitLabel}：${lv ? `${daysSince(lv.date)}日前` : 'なし'}）`;
   const log = bucket().log||[];
   document.getElementById('dispatchLog').innerHTML = log.length ? log.map(l=>`<div class="log-item"><i class="fa-solid fa-circle-check"></i>${esc(l)}</div>`).join('') : `<div class="empty-log">まだ送信履歴はありません</div>`;
 }
