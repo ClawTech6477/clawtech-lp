@@ -545,20 +545,18 @@ const EFFECTIVE_EPC = {
   qukumo:     1473, // s00000021184002 実測 EPC1909.49x確定率77.12%
   no1:        1203, // s00000020552001 実測 EPC1745.5x確定率68.9%
   beetrading: 848,  // s00000017625001 実測 EPC1181.5x確定率71.8%
-  factorplan: 460,  // s00000023181001 実測 確定率100%
+  factorplan: 84,   // s00000026871001 実測 EPC84.28x確定率100%(2026-12-21 の調査)
   labol:      570,  // s00000018733008 実測 含意CVR25%のため上限20%で丸め(3000x0.2x0.95)
   paytner:    488,  // s00000021957001 実測 EPC570.93x確定率85.39%(2026-11-24 年収診断から移動。請求書の先払いなのでこちらが筋)
-  p26871001: null,              // 未計測
 };
 
 const AFFILIATE_URLS = {
   qukumo:     "https://px.a8.net/svt/ejp?a8mat=4BAB1A+3H144Q+4JGG+BXB8Z",     // s00000021184002 QuQuMo(新規無料見積申込¥11,000/実効EPC1,473円)
   no1:        "https://px.a8.net/svt/ejp?a8mat=4BAB1A+33XKTM+4EKW+5ZEMP",        // s00000020552001 株式会社No.1(新規WEB申込¥20,000/実効EPC1,203円)
   beetrading: "#beetrading", // s00000017625001 ビートレーディング(新規問い合わせ¥11,000/実効EPC848円)
-  factorplan: "https://px.a8.net/svt/ejp?a8mat=4B8B4P+DSJLM2+4YV6+64C3L", // s00000023181001 ファクタープラン(確定率100%/実効EPC460円)
+  factorplan: "https://px.a8.net/svt/ejp?a8mat=4BILT0+FK8ZCA+5RC6+5YJRM", // s00000026871001 ファクタープラン(新規無料見積申込¥5,500)。2026-12-24: 前のリンクは GMOバーチャルオフィスの番号だった
   labol:      "https://px.a8.net/svt/ejp?a8mat=4BAB1A+37I6GA+40JM+1BN3TU",      // s00000018733008 ラボル(新規会員登録¥3,000/個人事業主・少額特化)
   paytner:    "https://px.a8.net/svt/ejp?a8mat=4BGS12+3XP92I+4PF6+5YZ77",      // s00000021957001 ペイトナー(フリーランス・個人事業主向けの請求書先払い)
-  p26871001: "https://px.a8.net/svt/ejp?a8mat=4BILT0+FK8ZCA+5RC6+5YJRM",      // s00000026871001
 };
 
 // A8インプレッションピクセル。nenshuの反省(ページ最下部に無条件設置→imp=全PVで
@@ -568,7 +566,7 @@ const IMP_PIXELS = {
   qukumo:     "https://www13.a8.net/0.gif?a8mat=4BAB1A+3H144Q+4JGG+BXB8Z",
   no1:        "https://www17.a8.net/0.gif?a8mat=4BAB1A+33XKTM+4EKW+5ZEMP",
   beetrading: "",
-  factorplan: "https://www17.a8.net/0.gif?a8mat=4B8B4P+DSJLM2+4YV6+64C3L",
+  factorplan: "",
   labol:      "https://www17.a8.net/0.gif?a8mat=4BAB1A+37I6GA+40JM+1BN3TU",
   paytner:    "",
 };
@@ -580,11 +578,12 @@ function track(ev, params){ if(DEMO) return; if(typeof gtag==="function") gtag("
 const SITES = [
   {key:"qukumo",     name:"QuQuMo",           branches:["A","B"], rs:"申込から入金までオンライン完結・最短2時間。2社間で取引先への通知なし。個人事業主も利用可",
    facts:["2社間","オンライン完結","最短2時間"]},
-  {key:"no1",        name:"株式会社No.1",      branches:["A"],     rs:"2社間・3社間の両対応。財務コンサルティングも行う総合型",
+  {key:"no1",        name:"株式会社No.1",      branches:["A","C"], rs:"2社間・3社間の両対応。財務コンサルティングも行う総合型",
    facts:["2社間/3社間","相談型"]},
   {key:"beetrading", name:"ビートレーディング", branches:["A","C"], rs:"取扱実績が多い大手。2社間・3社間の両対応で少額から相談できる",
    facts:["2社間/3社間","実績多数"]},
-  {key:"factorplan", name:"ファクタープラン",   branches:["C"],     rs:"3社間中心の低コスト型。取引先に知られてよいなら手数料を抑えやすい",
+  // 2026-12-24 分岐に出すのは止める。説明の「3社間中心・低コスト」の根拠が社内に無い。公式で3社間の対応を確かめたら branches を ["C"] に戻す
+  {key:"factorplan", name:"ファクタープラン",   branches:[],        rs:"3社間中心の低コスト型。取引先に知られてよいなら手数料を抑えやすい",
    facts:["3社間","低コスト型"]},
   {key:"labol",      name:"ラボル",            branches:["B"],     rs:"1万円から買取可の少額特化。フリーランス・個人事業主向けで24時間365日入金対応",
    facts:["1万円から","個人事業主向け","24時間入金"]},
