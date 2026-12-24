@@ -893,6 +893,9 @@ const heroCta=document.querySelector('#hero .btn-primary'),contactForm=document.
 // 問い合わせフォームが見えている間は、浮きボタンを重ねない(2026-12-24)
 if(heroCta&&'IntersectionObserver' in window){let past=false,formSeen=false;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===heroCta)past=!e.isIntersecting&&e.boundingClientRect.top<0;else formSeen=e.isIntersecting;});floatCta.classList.toggle('show',past&&!formSeen);});io.observe(heroCta);if(contactForm)io.observe(contactForm);}
 else{window.addEventListener('scroll',()=>{if(scrollY>600)showFloat();},{passive:true});}
+// 記事から #app-preview で来た時、途中の読み込みで位置がずれるので、開き終わってから見本へ合わせ直す(触った後は動かさない)
+if(location.hash==='#app-preview'){let touched=false;['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>{touched=true;},{once:true,passive:true}));
+addEventListener('load',()=>setTimeout(()=>{const m=document.querySelector('#app-preview .phone-mock-wrap');if(m&&!touched)m.scrollIntoView({block:'start',behavior:'instant'});},300));}
 });
 </script>
 <script src="/ui/ct-lead.js" defer></script>
