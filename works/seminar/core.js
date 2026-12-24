@@ -81,6 +81,6 @@ export function seed() {
       { id: 's1', title: 'はじめての出汁 無料オンライン講座', url: 'https://vimeo.com/1084537', video: v, len: 597, rule: { kind: 'week', time: 1200, dows: [2, 5] }, ctas: [{ text: '春の講座に申し込む', url: 'https://example.com/apply', at: 300 }, { text: '個別に相談する', url: 'https://example.com/talk', at: 480 }], end: { text: '見逃した方へのご案内', url: 'https://example.com/again' }, note: true },
       { id: 's2', title: '作り置きの基本 説明会', url: 'https://vimeo.com/1084537', video: v, len: 597, rule: { kind: 'once', days: [at(-3, 20)] }, ctas: [{ text: '資料を受け取る', url: 'https://example.com/doc', at: 420 }], end: null, note: true }] };
 }
-export function load() { let s; try { s = JSON.parse(localStorage.getItem(K)); } catch { /* 下で作り直す */ } return s && Date.now() - s.at < 6048e5 ? s : seed(); }
+export function load() { let s; try { s = JSON.parse(localStorage.getItem(K)); } catch { /* 下で作り直す */ } return Array.isArray(s?.items) && Array.isArray(s.users) && Date.now() - s.at < 6048e5 ? s : seed(); }
 export function save(s) { try { localStorage.setItem(K, JSON.stringify(s)); } catch { /* 保存できない端末でも動く */ } }
 export function wipe() { try { localStorage.removeItem(K); } catch { /* 同上 */ } }

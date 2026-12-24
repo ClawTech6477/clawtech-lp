@@ -8,19 +8,21 @@
 <link rel="stylesheet" href="../assets/ct-ui.css"><link rel="stylesheet" href="./watch.css">
 </head>
 <body>
+<p id="ref"><b>参考案</b> 架空の講座です。申し込みはできません</p>
 <main>
 <div id="stage">
 <div id="film"></div>
 <div id="shield"></div>
 <div id="cover"></div>
+<span id="onair" hidden></span>
 <button id="sound" class="ct-btn" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6"/></svg><span>音を出す</span></button>
 </div>
 <div id="info"><div><h1 id="title"></h1><p id="when"></p></div><div id="cta" hidden></div></div>
 <p id="note"></p>
 <p id="say" class="ct-visually-hidden" aria-live="polite"></p>
 </main>
-<section id="bench" aria-label="見本の操作">
-<div class="b-head"><h2>見本の操作</h2><p>4つの状態へすぐ移れます。本番の画面には出ません。</p></div>
+<section id="bench" aria-label="参考案の操作">
+<div class="b-head"><h2>参考案の操作</h2><p>4つの状態へすぐ移れます。この欄は本番の画面には出ません。</p><a href="./index.html">設定の画面へ戻る</a></div>
 <div class="b-rows"><div class="b-row" id="jump"></div><div class="b-row"><button class="ct-btn" id="reload">ページを再読み込み</button><label class="sw"><input type="checkbox" id="skew">端末の時計を10分進める</label></div></div>
 <dl id="meter"></dl>
 </section>

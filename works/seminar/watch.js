@@ -1,7 +1,7 @@
 import { phase, narrow, unpack, load, jp, mmss, seed, pack, sessions } from './core.js';
 const $ = id => document.getElementById(id), bench = $('bench');
 // 設定は URL に載せない。載せると、他人が作った題やリンクをこのドメインで出せてしまう(なりすまし)。URL は番号だけ
-const box = load(), item = box.items.find(x => x.id === location.hash.slice(1)) ?? seed().items[0], conf = unpack(pack({ ...item, owner: box.me }));
+const box = load(), id = location.hash.slice(1), hit = box.items.find(x => x.id === id), gone = !!id && !hit, item = hit ?? seed().items[0], conf = unpack(pack({ ...item, owner: box.me }));
 const LEAD = 60e3;      // 開始の何ミリ秒前に動画を読み始めるか
 const SLACK = 1.0;      // これより離れたら合わせ直す(秒)
 
@@ -70,8 +70,9 @@ const put = (key, make) => { if (shown === key) return; shown = key; $('cover').
 const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; };
 function draw() {
   const p = phase(now(), plan()), off = stopped(), c = $('cover');
+  if (gone) { $('title').textContent = document.title = 'この視聴ページはありません'; $('bench').hidden = true; put('gone', () => [el('b', '', 'この視聴ページは見つかりません'), el('p', '', '参考案で作った視聴ページは、作った端末とブラウザだけで開けます。')]); return; }
   $('title').textContent = document.title = conf.title;
-  if (off) { unmount(); put('stop', () => [el('b', '', 'この講座は、ただいまご覧いただけません'), el('p', '', '主催者へお問い合わせください。')]); c.classList.remove('is-off'); $('cta').hidden = $('sound').hidden = true; btns = ''; $('when').textContent = ''; return; }
+  if (off) { unmount(); put('stop', () => [el('b', '', 'この講座は、ただいまご覧いただけません'), el('p', '', '主催者へお問い合わせください。')]); c.classList.remove('is-off'); $('cta').hidden = $('sound').hidden = true; btns = ''; $('when').textContent = ''; $('onair').hidden = true; return; }
   if (p.state === 'live' || (p.state === 'before' && p.start - now() < LEAD)) mount(); else unmount();
   if (p.state === 'live' && ready && !asked) start();
   // 位置を動かした直後の「再生」は Vimeo に無視される事があるので、動き出すまで頼み直す
@@ -82,18 +83,21 @@ function draw() {
     const s = Math.max(0, Math.ceil((p.start - now()) / 1000)), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
     put('before' + p.start, () => [el('p', '', `次回開催は ${jp(p.start)} です`), el('div', 'big'), el('p', '', '時刻になると、このまま始まります')]);
     const b = c.querySelector('.big'), parts = d ? [[d, '日'], [h, '時間']] : h ? [[h, '時間'], [m, '分']] : [[m, '分'], [String(s % 60).padStart(2, '0'), '秒']], text = parts.flat().join('');
-    if (b.textContent !== text) b.replaceChildren(...parts.flatMap(([n, u]) => [document.createTextNode(n), el('small', '', u)]));
+    if (b.dataset.t !== text) { const old = b.dataset.t ?? ''; b.dataset.t = text;   // 変わった数字だけを動かす
+      b.replaceChildren(...parts.flatMap(([n, u]) => [...[...String(n)].map(x => el('span', 'n', x)), el('small', '', u)]));
+      const oldN = old.replace(/\D/g, ''), ns = b.querySelectorAll('.n'); if (oldN.length === ns.length) ns.forEach((x, i) => x.classList.toggle('is-new', x.textContent !== oldN[i])); }
+    b.classList.toggle('is-soon', s <= 10);
   } else if (p.state === 'live') {
     if (broken) put('broken', () => { const b = el('button', 'ct-btn ct-btn--primary', '動画を読み込み直す'); b.dataset.again = ''; return [el('b', '', '動画を再生できませんでした'), b]; });
     else if (blocked) put('tap', () => { const b = el('button', 'ct-btn ct-btn--primary', '今の場面から見る'); b.dataset.join = ''; return [el('b', '', '開催中です'), b]; });
-    else if (!playing) put('load', () => [el('b', '', '今の場面につないでいます')]);
+    else if (!playing) put('load', () => { const d = el('div', 'dots'); d.append(el('i'), el('i'), el('i')); return [el('b', '', '今の場面につないでいます'), d]; });
   } else if (p.state === 'ended') put('end' + p.next, () => [el('b', '', '本日の回は終了しました'), el('p', '', p.next ? `次回の開催は ${jp(p.next)} です` : 'ご参加ありがとうございました。')]);
   else put('none', () => [el('b', '', '予定されている回はありません')]);
   // Vimeo が人の確認などを出して応答しない時は、幕で隠さず Vimeo の画面をそのまま見せて操作してもらう
   const stuck = p.state === 'live' && !!frame && !ready && performance.now() - placed > 10e3;
   $('film').classList.toggle('is-open', stuck);
   c.classList.toggle('is-off', playing || stuck);
-  $('sound').hidden = !(playing && muted);
+  $('sound').hidden = !(playing && muted); $('onair').hidden = !playing; $('onair').textContent = conf.note ? '録画を配信中' : '配信中';
   $('when').textContent = p.start == null ? '' : `${jp(p.start)} 開始 ・ 約${Math.max(1, Math.round(conf.len / 60))}分(日本時間)`;
   $('note').textContent = conf.note ? '録画した講座を、開始時刻に合わせて配信しています。' : '';
   // 開催中は時間になった物から出す。終了後は、終了後のボタンがあればそれだけ、無ければ途中のボタンを残す
@@ -113,4 +117,5 @@ const cta = conf.ctas[0]?.at ?? Math.min(30, conf.len / 2);
 });
 $('reload').onclick = () => location.reload();
 $('skew').checked = !!demo.skew; $('skew').onchange = e => { demo.skew = e.target.checked; keep(); range = [-Infinity, Infinity]; synced = false; clock(); };
-await clock(1); draw(); clock(); setInterval(draw, 250); setInterval(() => clock(1), 60e3);
+addEventListener('hashchange', () => location.reload());
+if (gone) draw(); else { await clock(1); draw(); clock(); setInterval(draw, 250); setInterval(() => clock(1), 60e3); }
