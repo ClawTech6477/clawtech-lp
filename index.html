@@ -47,10 +47,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--ink);border
 :root[data-theme="dark"] nav .logo{color:#fff;}
 .nl{display:flex;gap:22px;}
 .nl a{font-size:13px;color:rgba(255,255,255,.55);font-weight:500;transition:color .15s;}
-.nl a:hover{color:var(--white);}
+.nl a:hover{color:#fff;}
 .nbtn{font-family:var(--f-b);font-size:13px;font-weight:700;background:var(--gold);color:var(--on-gold);padding:8px 18px;border:none;cursor:pointer;flex-shrink:0;transition:background .15s;}
 .nbtn:hover{background:#f5c43c;}
-.ntog{display:none;background:none;border:none;cursor:pointer;padding:4px;color:var(--white);}
+.ntog{display:none;background:none;border:none;cursor:pointer;padding:14px 12px;margin:-10px -8px;color:#fff;}
 .nmob{display:none;flex-direction:column;background:var(--ink);border-bottom:1px solid rgba(255,255,255,.06);}
 .nmob a{padding:14px var(--pad);border-bottom:1px solid rgba(255,255,255,.06);font-size:15px;color:rgba(255,255,255,.75);}
 .nmob.open{display:flex;}
@@ -452,7 +452,7 @@ label.fl{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;margi
     --ink:#E0DBD4;--ink2:#9CA3AF;--ink3:#6B7280;
     --paper:#111318;--white:#1A1E28;--rule:#2A3044;
   }
-  :root:not([data-theme="light"]) nav{background:#0A1020;}
+  :root:not([data-theme="light"]) nav,:root:not([data-theme="light"]) .nmob{background:#0A1020;}
 }
 :root[data-theme="dark"]{--ink:#E0DBD4;--ink2:#9CA3AF;--ink3:#6B7280;--paper:#111318;--white:#1A1E28;--rule:#2A3044;}
 
@@ -614,7 +614,7 @@ label.fl{font-size:14px;}
       <a href="#pricing">料金</a>
       <a href="https://clawtechjp.com/blog/">ブログ</a>
     </div>
-    <button class="nbtn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">無料で相談</button>
+    <button class="nbtn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});gtag('event','cta_click',{'page':'lp-top','position':'nav','cta':'consult','link_id':'top_nav_consult'})">無料で相談</button>
     <button class="ntog" onclick="document.getElementById('nmob').classList.toggle('open')" aria-label="メニュー">
       <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="1" x2="20" y2="1"/><line x1="0" y1="7" x2="20" y2="7"/><line x1="0" y1="13" x2="20" y2="13"/></svg>
     </button>
@@ -624,7 +624,7 @@ label.fl{font-size:14px;}
     <a href="#work" onclick="this.closest('.nmob').classList.remove('open')">作った物</a>
     <a href="#pricing" onclick="this.closest('.nmob').classList.remove('open')">料金</a>
     <a href="https://clawtechjp.com/blog/">ブログ</a>
-    <a href="#contact" onclick="this.closest('.nmob').classList.remove('open')">無料で相談</a>
+    <a href="#contact" onclick="this.closest('.nmob').classList.remove('open');gtag('event','cta_click',{'page':'lp-top','position':'menu','cta':'consult','link_id':'top_menu_consult'})">無料で相談</a>
   </div>
 </nav>
 
@@ -635,8 +635,8 @@ label.fl{font-size:14px;}
     <h1 class="hh1"><span class="nb">自社の仕事で</span><span class="nb">毎日AIが稼働中。</span><br><em><span class="nb">その仕組みを、</span><span class="nb">御社の作業に</span><span class="nb">合わせて作ります。</span></em></h1>
     <p class="h-lead">中小企業の集客ページと定型作業の自動化を、作る人が直接お受けします。</p>
     <div class="ha">
-      <a class="btn-p btn-xl" href="https://clawtechjp.com/shindan.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'hero','cta':'shindan'})" data-ct-ab="lp_hero">30秒で無料DX診断（登録不要）</a>
-      <a class="hero-sec" href="#contact" onclick="gtag('event','cta_click',{'page':'lp-top','position':'hero','cta':'consult'})">診断せずに、まず無料で相談する（24時間以内に返信）</a>
+      <a class="btn-p btn-xl" href="https://clawtechjp.com/shindan.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'hero','cta':'shindan','link_id':'top_hero_shindan'})" data-ct-ab="lp_hero">30秒で無料DX診断（登録不要）</a>
+      <a class="hero-sec" href="#contact" onclick="gtag('event','cta_click',{'page':'lp-top','position':'hero','cta':'consult','link_id':'top_hero_consult'})">診断せずに、まず無料で相談する（24時間以内に返信）</a>
     </div>
     <p class="h-facts"><span>見積もり無料</span><span>納品後1ヶ月は修正無料</span><span>NDA締結可</span></p>
     <div class="team" aria-label="社内で動いているAIの担当">
@@ -683,7 +683,7 @@ label.fl{font-size:14px;}
       </details>
       <details class="svc-i">
         <summary><img class="svc-ic" src="/img/svc/auto.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">業務自動化・AIエージェント導入</span><span class="svc-price ct-num">¥98,000〜<small>2〜4週間</small></span></summary>
-        <ul class="svc-body"><li>メールの仕分け・返信の下書き、営業フォローの自動送信</li><li>毎週・毎月の集計とレポートを自動で作成</li><li>社内のPCで動くAIを使う構成も選べ、毎月のAPI代を抑えられます</li><li>どの作業から任せるかを一緒に決めたい時は<a href="/ai-komon.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'svc-auto','cta':'ai-komon'})">AI顧問の進め方を見る</a></li></ul>
+        <ul class="svc-body"><li>メールの仕分け・返信の下書き、営業フォローの自動送信</li><li>毎週・毎月の集計とレポートを自動で作成</li><li>社内のPCで動くAIを使う構成も選べ、毎月のAPI代を抑えられます</li><li>どの作業から任せるかを一緒に決めたい時は<a href="/ai-komon.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'svc-auto','cta':'ai-komon','link_id':'top_svc-auto_ai-komon'})">AI顧問の進め方を見る</a></li></ul>
       </details>
       <details class="svc-i">
         <summary><img class="svc-ic" src="/img/svc/app.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">iOS / Androidアプリ開発</span><span class="svc-price ct-num">¥198,000〜<small>買い切り・4〜8週間</small></span></summary>
@@ -725,7 +725,7 @@ label.fl{font-size:14px;}
         <span class="w3-meta ct-num">LP制作 ¥98,000〜 ・ デモを見る</span>
       </a>
     </div>
-    <p class="work-more"><a href="/works/" onclick="gtag('event','cta_click',{'page':'lp-top','position':'work','cta':'works'})">見積・請求、出欠、会員証などの業務システムの見本を、登録なしで触る<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    <p class="work-more"><a href="/works/" onclick="gtag('event','cta_click',{'page':'lp-top','position':'work','cta':'works','link_id':'top_work_works'})">見積・請求、出欠、会員証などの業務システムの見本を、登録なしで触る<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
 
@@ -737,7 +737,7 @@ label.fl{font-size:14px;}
       <thead><tr><th>プラン</th><th>費用</th><th>納期</th></tr></thead>
       <tbody>
         <tr><th scope="row">LP・ランディングページ</th><td class="ct-num">¥98,000〜</td><td>最短7営業日</td></tr>
-        <tr><th scope="row"><a href="/ai-komon.html#examples" style="text-decoration:underline;text-underline-offset:4px" onclick="gtag('event','cta_click',{'page':'lp-top','position':'pricing','cta':'ai-komon'})">業務自動化・AI導入</a></th><td class="ct-num"><span class="nb">1つの作業</span> <span class="nb">¥98,000〜</span><br><span class="nb">いくつかつなぐ</span> <span class="nb">¥298,000〜</span></td><td>2〜4週間</td></tr>
+        <tr><th scope="row"><a href="/ai-komon.html#examples" style="text-decoration:underline;text-underline-offset:4px" onclick="gtag('event','cta_click',{'page':'lp-top','position':'pricing','cta':'ai-komon','link_id':'top_pricing_ai-komon'})">業務自動化・AI導入</a></th><td class="ct-num"><span class="nb">1つの作業</span> <span class="nb">¥98,000〜</span><br><span class="nb">いくつかつなぐ</span> <span class="nb">¥298,000〜</span></td><td>2〜4週間</td></tr>
         <tr><th scope="row">iOS / Androidアプリ</th><td class="ct-num">¥198,000〜</td><td>4〜8週間</td></tr>
         <tr><th scope="row"><a href="/meo.html">Googleマップ集客(MEO)</a></th><td class="ct-num">¥20,000/月</td><td>最初の点検は3日以内</td></tr>
         <tr><th scope="row"><a href="/sales/">営業リストと電話営業の準備</a></th><td>¥33,000（50社・税込）</td><td>内容による</td></tr>
@@ -769,7 +769,7 @@ label.fl{font-size:14px;}
     <div class="contact-grid">
       <div class="contact-side">
         <ul class="contact-facts"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>相談・見積もりは無料</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>NDA（秘密保持契約）締結可</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>オンラインで全国対応</span></li></ul>
-        <a class="side-shindan" href="https://clawtechjp.com/shindan.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'contact','cta':'shindan'})">先に30秒の無料DX診断で、自社の優先順位を見る →</a>
+        <a class="side-shindan" href="https://clawtechjp.com/shindan.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'contact','cta':'shindan','link_id':'top_contact_shindan'})">先に30秒の無料DX診断で、自社の優先順位を見る →</a>
       </div>
       <form id="contactForm" style="scroll-margin-top:84px" action="https://formspree.io/f/xpqjbyya" method="POST" data-ct-lead="top">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none!important">
@@ -790,7 +790,7 @@ label.fl{font-size:14px;}
         </select>
         <label class="fl" for="fm">困っていること（一言で大丈夫です）</label>
         <textarea id="fm" name="message" class="ft" rows="3" placeholder="例: 毎月の請求書づくりに丸1日かかっている"></textarea>
-        <button type="submit" class="btn-p btn-xl" style="width:100%;justify-content:center;margin-top:20px;" onclick="gtag('event','cta_click',{'page':'lp-top','position':'contact-form','cta':'submit'})">無料で相談する</button>
+        <button type="submit" class="btn-p btn-xl" style="width:100%;justify-content:center;margin-top:20px;" onclick="gtag('event','cta_click',{'page':'lp-top','position':'contact-form','cta':'submit','link_id':'top_contact-form_submit'})">無料で相談する</button>
       </form>
     </div>
   </div>
@@ -875,7 +875,7 @@ function typing(ms,cb){var t=el('div','cb-msg bot');var d=el('div','cb-typing');
 function startLead(ctx){leadState={data:{},message:lastText||''};if(ctx&&ctx.service)leadState.data.service=ctx.service;typing(500,function(){appendMsg('bot','ありがとうございます。\n下の項目をご記入ください。');runLeadStep(0);});}
 function runLeadStep(i){if(i>=LEAD.length){submitLead();return;}var step=LEAD[i];var fields=step.fields;appendMiniForm(fields,leadState.data,function(vals){Object.keys(vals).forEach(function(k){leadState.data[k]=vals[k];});runLeadStep(i+1);},i===LEAD.length-1);}
 function appendMiniForm(fields,preset,onNext,last){var wrap=el('div','cb-msg bot');var card=el('div','cb-miniform');var getters={};fields.forEach(function(f){var g=el('div','cb-mf-group');var lbl=el('label','cb-mf-label',f.label+(f.required?'<span class="cb-mf-req">*</span>':''));g.appendChild(lbl);if(f.type==='chips'){var row=el('div','cb-mf-chips');var sel=preset[f.name]||null;f.options.forEach(function(opt){var b=el('button','cb-mf-chip'+(opt===sel?' active':''),opt);b.type='button';b.addEventListener('click',function(){Array.prototype.forEach.call(row.querySelectorAll('.cb-mf-chip'),function(c){c.classList.remove('active');});b.classList.add('active');sel=opt;chk();});row.appendChild(b);});g.appendChild(row);getters[f.name]=function(){return sel;};}else{var inp2=document.createElement('input');inp2.type=f.type||'text';inp2.className='cb-mf-input';inp2.name=f.name;inp2.id='cbf-'+f.name+'-'+Date.now();inp2.autocomplete=f.name==='company'?'organization':f.name;lbl.htmlFor=inp2.id;inp2.placeholder=f.placeholder||'';inp2.addEventListener('input',chk);g.appendChild(inp2);getters[f.name]=function(){return inp2.value.trim();};}card.appendChild(g);});var nb=el('button','cb-mf-next',last?'この内容で送信する':'次へ →');nb.type='button';nb.disabled=!fields.every(function(f){return !f.required;});function chk(){nb.disabled=!fields.every(function(f){if(!f.required)return true;var v=getters[f.name]();if(f.type==='email')return v&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);return!!v;});}chk();nb.addEventListener('click',function(){var vals={};fields.forEach(function(f){vals[f.name]=getters[f.name]();});Array.prototype.forEach.call(card.querySelectorAll('input,button'),function(e){e.disabled=true;});nb.textContent=last?'送信中…':'✓ 入力しました';if(last)sendBtn=nb;onNext(vals);});card.appendChild(nb);wrap.appendChild(card);cbBody.appendChild(wrap);scrollBot();}
-function submitLead(){/* 2026-11-18: 以前は送信せずに「ご連絡します」と表示していた。フォームと同じ宛先へ実際に送る */var d=leadState.data,fd=new FormData();fd.append('_subject','【ClawTech】チャットからの相談');['name','company','email','hope','service'].forEach(function(k){if(d[k])fd.append(k,d[k]);});var msg=leadState.message||'';fd.append('message',msg);fd.append('source','chatbot');leadState=null;fetch('https://formspree.io/f/xpqjbyya',{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;if(sendBtn)sendBtn.textContent='✓ 送信しました';try{gtag('event','cta_click',{'page':'lp-top','position':'chatbot','cta':'submit'});window.CTLead&&CTLead.sent('chatbot');}catch(e){}appendMsg('bot','ありがとうございます！\n24時間以内にメールでご連絡します。');appendRestartLink();}).catch(function(){if(sendBtn)sendBtn.textContent='送信できませんでした';appendMsg('bot','送信できませんでした。\n入力した内容を、ページ下の相談フォームに移せます。');appendCTAs([{label:'内容を移して相談フォームへ',big:true,fn:function(){toForm(d,msg);}}]);});}
+function submitLead(){/* 2026-11-18: 以前は送信せずに「ご連絡します」と表示していた。フォームと同じ宛先へ実際に送る */var d=leadState.data,fd=new FormData();fd.append('_subject','【ClawTech】チャットからの相談');['name','company','email','hope','service'].forEach(function(k){if(d[k])fd.append(k,d[k]);});var msg=leadState.message||'';fd.append('message',msg);fd.append('source','chatbot');leadState=null;fetch('https://formspree.io/f/xpqjbyya',{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;if(sendBtn)sendBtn.textContent='✓ 送信しました';try{gtag('event','cta_click',{'page':'lp-top','position':'chatbot','cta':'submit','link_id':'top_chatbot_submit'});window.CTLead&&CTLead.sent('chatbot');}catch(e){}appendMsg('bot','ありがとうございます！\n24時間以内にメールでご連絡します。');appendRestartLink();}).catch(function(){if(sendBtn)sendBtn.textContent='送信できませんでした';appendMsg('bot','送信できませんでした。\n入力した内容を、ページ下の相談フォームに移せます。');appendCTAs([{label:'内容を移して相談フォームへ',big:true,fn:function(){toForm(d,msg);}}]);});}
 function toForm(d,msg){var f=document.getElementById('contactForm');closeChat();if(!f){location.hash='contact';return;}var s={'アプリ開発':'iOS・Androidアプリ','業務自動化':'業務自動化・AI導入','LP・ホームページ制作':'LP・ホームページ制作'}[d.service];['name','company','email'].forEach(function(k){if(d[k]&&!f.elements[k].value)f.elements[k].value=d[k];});if(d.service)f.elements.service.value=s||'その他・まだ分からない';if(!f.elements.message.value)f.elements.message.value=[msg,d.hope?'ご希望: '+d.hope:'',d.service&&!s?'内容: '+d.service:''].filter(Boolean).join('\n');f.scrollIntoView({block:'start'});}
 function welcome(){cbBody.innerHTML='';showBackbar(false);leadState=null;typing(600,function(){appendMsg('bot','こんにちは！<strong>藍</strong>です。\nどんなことでもお気軽にどうぞ。');appendChips([{label:'Webサイトを作りたい',flow:'homepage'},{label:'アプリを作りたい',flow:'app'},{label:'業務を自動化したい',flow:'automation'},{label:'MEO・SEOについて',flow:'seo'},{label:'料金を知りたい',flow:'pricing'},{label:'その他・相談したい',flow:'other'}],function(item){handleChip(item);});});}
 function handleChip(item){appendMsg('user',item.label);showBackbar(true);switch(item.flow){case 'homepage':flowSvc('homepage');break;case 'app':flowSvc('app');break;case 'automation':flowAuto();break;case 'seo':flowSvc('seo');break;case 'pricing':flowPricing();break;default:flowDefault();}}
@@ -887,7 +887,7 @@ function handleFreeText(text){appendMsg('user',text);showBackbar(true);lastText=
 function sendText(){var text=inp.value.trim();if(!text)return;inp.value='';inp.style.height='';handleFreeText(text);}
 function openChat(){fab.classList.add('cb-hidden');widget.classList.add('cb-open');isOpen=true;inp.focus();}
 function closeChat(){widget.classList.remove('cb-open');fab.classList.remove('cb-hidden');isOpen=false;}
-function init(){fab=document.getElementById('cbFab');widget=document.getElementById('cbWidget');cbBody=document.getElementById('cbBody');backbar=document.getElementById('cbBackbar');inp=document.getElementById('cbInput');send=document.getElementById('cbSend');if(!fab)return;fab.addEventListener('click',openChat);document.getElementById('cbMin').addEventListener('click',closeChat);document.getElementById('cbBackbarBtn').addEventListener('click',welcome);send.addEventListener('click',sendText);inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendText();}});inp.addEventListener('input',function(){this.style.height='';this.style.height=Math.min(this.scrollHeight,88)+'px';});fab.classList.remove('cb-hidden');var cf=document.getElementById('contactForm');if(cf&&'IntersectionObserver' in window)new IntersectionObserver(function(es){fab.classList.toggle('cb-away',es[es.length-1].isIntersecting);}).observe(cf);welcome();}
+function init(){fab=document.getElementById('cbFab');widget=document.getElementById('cbWidget');cbBody=document.getElementById('cbBody');backbar=document.getElementById('cbBackbar');inp=document.getElementById('cbInput');send=document.getElementById('cbSend');if(!fab)return;fab.addEventListener('click',openChat);document.getElementById('cbMin').addEventListener('click',closeChat);document.getElementById('cbBackbarBtn').addEventListener('click',welcome);send.addEventListener('click',sendText);inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendText();}});inp.addEventListener('input',function(){this.style.height='';this.style.height=Math.min(this.scrollHeight,88)+'px';});fab.classList.remove('cb-hidden');var cf=document.getElementById('contactForm');if(cf&&'IntersectionObserver' in window)new IntersectionObserver(function(es){fab.classList.toggle('cb-away',es[es.length-1].isIntersecting);}).observe(cf.parentNode);welcome();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>

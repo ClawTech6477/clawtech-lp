@@ -114,7 +114,7 @@ a{text-decoration:none;color:inherit;}
   font-family:var(--f-b);font-size:16px;transition:border-color .2s;
 }
 .form input::placeholder,.form textarea::placeholder{color:rgba(255,255,255,.72);}
-.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--yamabuki);outline:none;}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--yamabuki);}
 .form select option{background:var(--kachi-deep);}
 .form textarea{min-height:110px;resize:vertical;}
 .form-hint{font-size:11px;color:rgba(255,255,255,.72);text-align:center;font-family:var(--f-m);}
@@ -181,7 +181,7 @@ footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
       <div><dt>いくつかの作業をつなぐ</dt><dd><b>298,000円〜</b><span>税込・2〜4週間</span></dd></div>
       <div><dt>続けて見る</dt><dd><b>月148,000円〜</b><span>税込・希望する方だけ・最低3か月</span></dd></div>
     </dl>
-    <a href="#contact" class="btn btn-gold" onclick="gtag('event','cta_click',{page:'ai-komon',position:'hero',cta:'contact'})">無料で相談する</a>
+    <a href="#contact" class="btn btn-gold" onclick="gtag('event','cta_click',{page:'ai-komon',position:'hero',cta:'contact',link_id:'komon_hero_contact'})">無料で相談する</a>
     <p class="hero-note">返信は24時間以内にメールで。電話営業なし</p>
   </div>
 </section>
@@ -197,7 +197,7 @@ footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
         <div class="ex-after"><h3>作った後</h3><p>届いたメールから品名・数・届け先を読み取り、表に1行足して、請求書の下書きまで作ります。人は中身を見て、送るだけです。読み取れない所は空けて知らせます。</p></div>
         <div class="ex-scope"><h3>98,000円に入る物</h3><ul><li>受信箱1つ・表1つ・請求書のひな形1つ</li><li>使い方の説明書と、納品後1か月の修正無料</li></ul></div>
         <div class="ex-scope"><h3>入らない物(別に見積もり)</h3><ul><li>会計ソフトへの登録</li><li>手書きやFAXの読み取り</li></ul></div>
-        <p class="ex-ask"><a class="ex-link" href="#contact" data-ask="注文メールを、表と請求書に書き写している" onclick="gtag('event','cta_click',{page:'ai-komon',position:'ex-order',cta:'contact'})">この作業に近い、と相談する</a></p>
+        <p class="ex-ask"><a class="ex-link" href="#contact" data-ask="注文メールを、表と請求書に書き写している" onclick="gtag('event','cta_click',{page:'ai-komon',position:'ex-order',cta:'contact',link_id:'komon_ex-order_contact'})">この作業に近い、と相談する</a></p>
       </div>
     </details>
     <details class="ex">
@@ -207,7 +207,7 @@ footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
         <div class="ex-after"><h3>作った後</h3><p>届いた表を入れると、日付・全角の数字・列の順番を自社の形にそろえて足します。おかしい行は止めて、理由を出します。</p></div>
         <div class="ex-scope"><h3>98,000円に入る物</h3><ul><li>届く表の形1種類・写す先の表1つ</li><li>使い方の説明書と、納品後1か月の修正無料</li></ul></div>
         <div class="ex-scope"><h3>入らない物(別に見積もり)</h3><ul><li>取引先ごとに形が違う表をまとめて扱う事</li><li>表の代わりになる専用の管理画面</li></ul></div>
-        <p class="ex-ask"><a class="ex-link" href="#contact" data-ask="取引先のExcelを、自社の表に打ち直している" onclick="gtag('event','cta_click',{page:'ai-komon',position:'ex-excel',cta:'contact'})">この作業に近い、と相談する</a></p>
+        <p class="ex-ask"><a class="ex-link" href="#contact" data-ask="取引先のExcelを、自社の表に打ち直している" onclick="gtag('event','cta_click',{page:'ai-komon',position:'ex-excel',cta:'contact',link_id:'komon_ex-excel_contact'})">この作業に近い、と相談する</a></p>
       </div>
     </details>
     <details class="ex">
@@ -217,7 +217,7 @@ footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
         <div class="ex-after"><h3>作った後</h3><p>用件ごとに分けて表に足し、返信の下書きを作ります。送信は人が確かめてからです。</p></div>
         <div class="ex-scope"><h3>98,000円に入る物</h3><ul><li>受信箱1つ・表1つ・返信の型5つまで</li><li>使い方の説明書と、納品後1か月の修正無料</li></ul></div>
         <div class="ex-scope"><h3>入らない物(別に見積もり)</h3><ul><li>人が見ない自動の返信</li><li>LINE や電話の受付</li></ul></div>
-        <p class="ex-ask"><a class="ex-link" href="#contact" data-ask="問い合わせを、顧客の表に写してから返信している" onclick="gtag('event','cta_click',{page:'ai-komon',position:'ex-inquiry',cta:'contact'})">この作業に近い、と相談する</a></p>
+        <p class="ex-ask"><a class="ex-link" href="#contact" data-ask="問い合わせを、顧客の表に写してから返信している" onclick="gtag('event','cta_click',{page:'ai-komon',position:'ex-inquiry',cta:'contact',link_id:'komon_ex-inquiry_contact'})">この作業に近い、と相談する</a></p>
       </div>
     </details>
     <p class="ex-note">作り方の例で、お客さまの実績ではありません。件数や今の道具によって金額が変わる時は、作る前に見積もりでお伝えします。AIなどの利用料がかかる場合も、見積もりに書きます。</p>
@@ -225,7 +225,7 @@ footer .ct-sites p,footer .ct-sites a{color:rgba(255,255,255,.72)!important;}
       <div>
         <h3>表の取り込みは、今すぐ試せます</h3>
         <p>見本を開き、「Excelから取り込む」→「見本の表を貼ってみる」の順に押してください。登録はいりません。見本は案件管理の画面ごと作った物なので、同じ画面一式は別の見積もりです。</p>
-        <a class="try-go" href="/works/desk/" onclick="gtag('event','cta_click',{page:'ai-komon',position:'examples',cta:'works-desk'})">見本を触ってみる</a>
+        <a class="try-go" href="/works/desk/" onclick="gtag('event','cta_click',{page:'ai-komon',position:'examples',cta:'works-desk',link_id:'komon_examples_works-desk'})">見本を触ってみる</a>
       </div>
       <table>
         <thead><tr><th scope="col">貼った表</th><th scope="col">取り込んだ後</th></tr></thead>

@@ -304,8 +304,8 @@ section{padding:96px 0}
 .cf-label{display:block;font-size:13px;font-weight:700;margin:20px 0 8px;letter-spacing:.04em}
 .cf-label:first-of-type{margin-top:0}
 .cf-req{color:var(--yamabuki-dk);margin-left:4px}
-.cf-input,.cf-select,.cf-textarea{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:var(--radius);font-family:var(--f-body);font-size:14.5px;background:var(--kami);color:var(--sumi);transition:border-color .2s}
-.cf-input:focus,.cf-select:focus,.cf-textarea:focus{outline:none;border-color:var(--ai-mid);background:var(--white)}
+.cf-input,.cf-select,.cf-textarea{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:var(--radius);font-family:var(--f-body);font-size:16px;background:var(--kami);color:var(--sumi);transition:border-color .2s}
+.cf-input:focus,.cf-select:focus,.cf-textarea:focus{border-color:var(--ai-mid);background:var(--white)}
 .cf-textarea{resize:vertical;min-height:100px}
 .cf-check{display:flex;align-items:flex-start;gap:10px;margin:22px 0 6px;font-size:12.5px;line-height:1.75;color:var(--hai)}
 .cf-check input{margin-top:3px;flex-shrink:0;width:16px;height:16px;accent-color:var(--kachi)}
@@ -328,8 +328,8 @@ footer{background:var(--kachi-deep);padding:52px 0 44px;text-align:center;color:
 footer p{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em}
 
 /* フローティングCTA */
-#float-cta{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none;opacity:0;transform:translateY(12px);transition:all .4s ease}
-#float-cta.show{opacity:1;transform:translateY(0);pointer-events:auto}
+#float-cta{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:all .4s ease}
+#float-cta.show{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
 .float-dismiss{background:var(--sumi);color:#fff;border:0;width:26px;height:26px;border-radius:50%;font-size:11px;cursor:pointer;opacity:.7}
 .float-btn{display:inline-flex;align-items:center;gap:9px;background:var(--yamabuki);color:var(--kachi-deep);font-size:14px;font-weight:700;padding:15px 24px;border-radius:999px;box-shadow:0 6px 24px rgba(240,152,94,.45)}
 .float-btn:hover{background:#F5A876}
@@ -407,7 +407,7 @@ footer p{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em}
       <a href="#compare-saas" role="menuitem">比較</a>
       <a href="#pricing" role="menuitem">料金</a>
       <a href="#faq" role="menuitem">FAQ</a>
-      <a href="#contact" class="nav-cta" role="menuitem"><i class="fa-solid fa-comments" aria-hidden="true"></i>無料相談</a>
+      <a href="#contact" class="nav-cta" role="menuitem" onclick="gtag('event','cta_click',{'page':'karute','position':'nav','cta':'consult','link_id':'karute_nav'})"><i class="fa-solid fa-comments" aria-hidden="true"></i>無料相談</a>
     </div>
     <button class="nav-toggle" onclick="document.getElementById('nav-mob').classList.toggle('open')" aria-label="メニューを開く">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -421,7 +421,7 @@ footer p{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em}
   <a href="#compare-saas" onclick="this.closest('.nav-mobile').classList.remove('open')">比較</a>
   <a href="#pricing" onclick="this.closest('.nav-mobile').classList.remove('open')">料金</a>
   <a href="#faq" onclick="this.closest('.nav-mobile').classList.remove('open')">よくある質問</a>
-  <a href="#contact" onclick="this.closest('.nav-mobile').classList.remove('open')">お問い合わせ</a>
+  <a href="#contact" onclick="this.closest('.nav-mobile').classList.remove('open');gtag('event','cta_click',{'page':'karute','position':'menu','cta':'consult','link_id':'karute_menu'})">お問い合わせ</a>
 </div>
 </nav>
 
@@ -896,7 +896,7 @@ const floatCta=document.getElementById('float-cta');
 let floatShown=false;
 function showFloat(){if(!floatShown){floatShown=true;floatCta.classList.add('show');}}
 // ヒーローの相談ボタンが画面外に出てから出す(重なり防止 2026-11-10)
-const heroCta=document.querySelector('#hero .btn-primary'),busy=document.querySelectorAll('#app-preview .phone-screen,.preview-ask .btn-primary,#contact form');
+const heroCta=document.querySelector('#hero .btn-primary'),busy=document.querySelectorAll('#app-preview .phone-screen,.preview-ask .btn-primary,#contact');
 // 触れる見本・その下の相談ボタン・フォームが見えている間は、浮きボタンを重ねない(2026-12-24)
 if(heroCta&&'IntersectionObserver' in window){let past=false;const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===heroCta)past=!e.isIntersecting&&e.boundingClientRect.top<0;else seen[e.isIntersecting?'add':'delete'](e.target);});floatCta.classList.toggle('show',past&&!seen.size);});io.observe(heroCta);busy.forEach(a=>io.observe(a));}
 else{window.addEventListener('scroll',()=>{if(scrollY>600)showFloat();},{passive:true});}

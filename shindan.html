@@ -109,8 +109,8 @@ a{color:var(--ai-mid)}
 .leadcard h3{font-size:15px;font-weight:800;margin-bottom:4px;color:var(--sumi)}
 .leadcard p{font-size:12.5px;color:var(--hai);margin-bottom:14px}
 .leadrow{display:flex;gap:8px;flex-wrap:wrap}
-.leadrow input[type=email]{flex:1;min-width:180px;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;font-size:14px;background:var(--kami)}
-.leadrow input[type=email]:focus{outline:none;border-color:var(--ai-mid);background:#fff}
+.leadrow input[type=email]{flex:1;min-width:180px;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;font-size:16px;background:var(--kami)}
+.leadrow input[type=email]:focus{border-color:var(--ai-mid);background:#fff}
 .leadbtn{min-height:48px;padding:0 20px;background:var(--kachi);color:#fff;border:none;border-radius:8px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 .leadbtn:hover{background:var(--ai-mid)}
 .leadbtn:disabled{background:#cbd5e1;cursor:not-allowed}
@@ -463,7 +463,7 @@ document.getElementById("go").onclick = ()=>{
   track("shindan_complete", {score:score, lv:lastLv, src:SRC});
 };
 
-document.getElementById("recoBtn").addEventListener("click", ()=>track("cta_click", {page:"shindan", position:"result", cta:lastReco, lv:lastLv, src:SRC}));
+document.getElementById("recoBtn").addEventListener("click", ()=>track("cta_click", {page:"shindan", position:"result", cta:lastReco, link_id:"shindan_result_"+lastReco, lv:lastLv, src:SRC}));
 
 // ===== もう一度診断する =====
 document.getElementById("retry").onclick = ()=>{
