@@ -75,13 +75,13 @@ footer a:hover{color:var(--white)}
 <div class="article-body">
 <figure class="aimg aimg--hero" data-aimg><img src="/assets/blog-img/ai/ai-quote-automation-hero-1280.webp" srcset="/assets/blog-img/ai/ai-quote-automation-hero-720.webp 720w, /assets/blog-img/ai/ai-quote-automation-hero-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 760px" width="1280" height="720" alt="建設現場でタブレットを確認する現場監督" fetchpriority="high" decoding="async"></figure>
 
-<p>見積書作成は、営業や事務担当者が日常的に行う業務でありながら、テンプレートへの手入力・単価表の参照・過去見積の流用といった手作業が多く残る領域です。中小企業庁の調査でも、バックオフィス業務の中で「見積書・請求書作成」は定型作業ながら属人化しやすい工程として繰り返し指摘されています。ChatGPTやClaude APIを使った自動化が現実的な選択肢になった今、どこから着手すればよいのかを、実装の順番に沿って解説します。</p>
+<p>見積書作成は、営業や事務担当者が日常的に行う業務でありながら、テンプレートへの手入力・単価表の参照・過去見積の流用といった手作業が多く残る領域です。見積書と請求書の作成は、定型作業でありながら、担当者ごとにやり方が分かれやすい工程です。ChatGPTやClaude APIを使った自動化が現実的な選択肢になった今、どこから着手すればよいのかを、実装の順番に沿って解説します。</p>
 
 <h2>見積書作成の手作業、どこにどれだけ時間を溶かしているか</h2>
 <p>自動化を設計する前に、まず現状の作業時間とミスの発生箇所を可視化する必要があります。ここを飛ばしていきなりAIツールを導入すると、「速くなったが精度が落ちた」という本末転倒な結果になりがちです。</p>
 
 <h3>見積書1件あたりの平均作業時間を計測する</h3>
-<p>一般的に、案件内容の確認から単価表の参照、フォーマットへの転記、上長への確認依頼までを含めると、見積書1件の作成には30分〜1時間程度を要するケースが多いとされています。件数が月50件を超える企業では、この積み重ねが営業担当者の稼働時間を大きく圧迫します。まずは自社の見積書作成にかかる実時間を1週間ほど記録し、ボトルネック工程を特定しましょう。</p>
+<p>見積書の作成には、案件内容の確認、単価表の参照、フォーマットへの転記、上長への確認依頼までの工程があります。まず、1件にかかる時間を自社で計ってみてください。件数が月50件を超える企業では、この積み重ねが営業担当者の稼働時間を大きく圧迫します。まずは自社の見積書作成にかかる実時間を1週間ほど記録し、ボトルネック工程を特定しましょう。</p>
 
 <h3>手作業のミスが起きやすい工程を特定する</h3>
 <p>ミスが集中しやすいのは「単価の転記」「数量計算」「消費税・端数処理」の3箇所です。特に複数の単価表を参照しながら手入力する工程は、AIによる自動抽出との相性が良く、優先的に自動化する価値があります。</p>
@@ -170,11 +170,9 @@ footer a:hover{color:var(--white)}
 
     <!--/DP:BODY-->
     <div class="cta-box">
-<h3>まずは無料診断から</h3>
-<p>30秒の質問に答えるだけで、貴社のDX成熟度と次の一手がわかります。AI活用・業務効率化に関するご相談も承っています。</p>
-<a href="../shindan.html?src=ai-quote-automation" class="cta-btn" onclick="gtag('event','cta_click',{'transport_type':'beacon','page':'ai-quote-automation','position':'bottom','cta':'shindan'})">30秒でわかる 無料DX診断 →</a>
-<a href="../ai-komon.html?src=ai-quote-automation#examples" class="cta-btn-sub" onclick="gtag('event','cta_click',{'transport_type':'beacon','page':'ai-quote-automation','position':'bottom','cta':'ai-komon'})">打ち直し作業を1つ自動化する例と料金 →</a>
-<a href="../#contact" class="cta-btn-sub" onclick="gtag('event','cta_click',{'transport_type':'beacon','page':'ai-quote-automation','position':'bottom','cta':'sub'})">無料相談・お見積もりはこちら→</a>
+<h3>この内容を、自社の場合で相談する</h3>
+<p>30分の無料相談の後、3営業日以内に見積もりをお送りします。</p>
+<a href="../?src=ai-quote-automation#contact" class="cta-btn" onclick="gtag('event','cta_click',{'transport_type':'beacon','page':'ai-quote-automation','position':'bottom','cta':'contact'})">無料で相談・見積もり →</a>
 </div>
 </div>
 </article>
