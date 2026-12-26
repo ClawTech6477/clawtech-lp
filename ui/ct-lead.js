@@ -15,7 +15,27 @@
       n.style.cssText='margin:12px 0 0;font-size:14px;line-height:1.7;font-weight:700;color:inherit';form.appendChild(n);}
     return n;
   }
+  // 入力の間違い: ブラウザ任せだと、欄が画面の外や上の帯の下に隠れて「押したのに何も起きない」ように見える。欄を画面の中ほどへ出し、すぐ下に理由を書く(2026-12-26)
+  function guide(form){
+    var first=null;
+    function clear(el){el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');if(el._ctErr){el._ctErr.remove();el._ctErr=null;}}
+    form.addEventListener('invalid',function(e){
+      e.preventDefault();if(first)return;var el=first=e.target;
+      setTimeout(function(){
+        first=null;clear(el);
+        var v=el.validity,m=document.createElement('span'),at=el.closest('label')||el,box=at.parentNode;
+        m.className='ct-lead-err';m.id='ct-lead-err-'+(el.id||el.name);m.setAttribute('role','alert');
+        m.textContent=v.valueMissing?(el.type==='checkbox'?'チェックを入れると送れます。':'ここを入れると送れます。'):v.typeMismatch&&el.type==='email'?'メールアドレスの形を確かめてください(例: name@example.com)。':el.validationMessage;
+        m.style.cssText='display:block;margin:6px 0 12px;font-size:14px;line-height:1.6;font-weight:700;text-align:left;color:inherit';
+        var bs=getComputedStyle(box);if(box!==form&&bs.display==='flex'&&bs.flexDirection.indexOf('row')===0)at=box;
+        at.parentNode.insertBefore(m,at.nextSibling);el._ctErr=m;el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',m.id);
+        el.focus({preventScroll:true});el.scrollIntoView({block:'center',behavior:'instant'});
+      },0);
+    },true);
+    ['input','change'].forEach(function(n){form.addEventListener(n,function(e){if(e.target._ctErr)clear(e.target);});});
+  }
   function bind(form){
+    guide(form);
     var id=form.dataset.ctLead,btn=form.querySelector('[type=submit]'),label=btn.innerHTML,busy=false;
     form.addEventListener('submit',function(e){
       e.preventDefault();if(busy)return;busy=true;

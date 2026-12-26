@@ -76,6 +76,7 @@ body{margin:0;background:#fbfbfe;color:#1f2937}
 .ns-cta{text-align:center;padding:56px 0}
 .ns-foot{border-top:1px solid #eceefa;padding:26px 0 40px;font-size:13px;color:#4b5563;line-height:2}
 .ns-foot a{color:#4338ca;margin-right:16px}
+#yoshiki9{scroll-margin-top:24px}.ns-calc{max-width:640px}.ns-calc caption{text-align:left;font-size:14px;font-weight:700;padding:0 0 8px}.ns-calc td{white-space:nowrap}.ns-answer{font-size:17px;line-height:1.9;margin:18px 0 22px}.ns-answer b{font-size:24px;color:var(--ns-accent)}.ns-h3{font-size:20px;margin:28px 0 8px;color:var(--ns-ink)}.ns-plain{line-height:1.9;padding-left:1.2em;margin:0 0 18px}
 @media (max-width:760px){
  .ns-hero{grid-template-columns:1fr;padding:32px 0 24px;gap:28px}
  .ns-nav a:not(.ns-get){display:none}
@@ -94,6 +95,7 @@ body{margin:0;background:#fbfbfe;color:#1f2937}
  .ns-sec,.ns-foot{border-color:#27294a}.ns-table th,.ns-table td{border-color:#27294a}
  .ns-badges li,.ns-table thead th{background:#27294a;color:#c7d2fe}
  .ns-foot a{color:#a5b4fc}
+ .ns-h3{color:#e0e7ff}.ns-answer b,#yoshiki9 a{color:#a5b4fc}#yoshiki9 .ct-note{color:#9ca3af;border-color:#27294a}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"師長のシフト表","operatingSystem":"iOS","applicationCategory":"BusinessApplication","url":"https://clawtechjp.com/nurseshift/","downloadUrl":"https://apps.apple.com/jp/app/id6808455651","inLanguage":"ja","description":"看護師長のための勤務表（シフト表）自動作成アプリ。夜勤と土日の連休だけ作る作り方、有給・祝日の休みの年間の累積、様式9の夜勤時間の確認。通信なしで動き、スタッフの情報は端末の外へ送りません。","offers":{"@type":"Offer","price":"1980","priceCurrency":"JPY","description":"月額。入れた日から30日間は登録なしで無料"},"publisher":{"@type":"Organization","name":"ClawTech","url":"https://clawtechjp.com/"}}</script>
@@ -182,9 +184,37 @@ body{margin:0;background:#fbfbfe;color:#1f2937}
 </div>
 </section>
 
+<section class="ns-sec" id="yoshiki9" aria-labelledby="h-y9">
+<h2 id="h-y9">様式9の月平均夜勤時間は、<span style="white-space:nowrap">割り算1つ</span></h2>
+<p class="ns-intro"><b>夜勤時間の合計 ÷ 夜勤をした人の数</b>が、72時間以下なら基準の内側です。間違えやすいのは、だれを数に入れるかです。</p>
+<div class="ct-scroll-x">
+<table class="ns-table ns-calc">
+<caption>国の計算例（急性期一般入院料2・3交代の病棟）</caption>
+<thead><tr><th scope="col">1か月の夜勤</th><th scope="col">1人の夜勤時間</th><th scope="col">人数</th><th scope="col">合計</th></tr></thead>
+<tbody>
+<tr><th scope="row">9回</th><td>72時間</td><td>8人</td><td>576時間</td></tr>
+<tr><th scope="row">8回</th><td>64時間</td><td>11人</td><td>704時間</td></tr>
+<tr><th scope="row">5回</th><td>40時間</td><td>4人</td><td>160時間</td></tr>
+<tr><th scope="row">合計</th><td></td><td>23人</td><td>1,440時間</td></tr>
+</tbody>
+</table>
+</div>
+<p class="ns-answer">1,440時間 ÷ 23人 ＝ <b class="ct-num">62.6時間</b>。72時間以下なので、基準の内側です（小数第2位以下は切り捨て）。</p>
+<ul class="ns-voice">
+<li><b>夜勤時間に数えるのは、決めた16時間の中だけ</b>夜10時から翌朝5時を含む、続いた16時間を病院が決めます。例えば16時〜翌8時なら、16時30分〜翌9時の夜勤は15.5時間。日勤でも、16時を過ぎた分は入ります。</li>
+<li><b>夜勤だけをする人は、数に入れない</b>夜勤専従の人は、夜勤時間も人数も外します。</li>
+<li><b>夜勤が少ない人も、数に入れない</b>急性期一般・7対1・10対1などの病棟は月16時間未満の人（短時間正職員は12時間未満）、そのほかの病棟は月8時間未満の人を外します。</li>
+</ul>
+<h3 class="ns-h3">このアプリで確かめられる事</h3>
+<p>勤務表ができると、月平均夜勤時間、上限までの余裕、数に入れた人数、外した人の名前が出ます。上限は、作る前に「ルール」で決められます。</p>
+<p>計算は、急性期一般・7対1・10対1の病棟の線（月16時間）で行います。次の分は自動で調整しないので、病院の届出に合わせて確かめてください。</p>
+<ul class="ns-plain"><li>夜勤専従、短時間正職員、ほかの部署との兼務</li><li>申し送りの時間を引く計算、休憩の時間</li><li>同じ入院基本料の病棟が2つ以上ある時の、合わせた平均</li><li>バージョン1.1.6まで: 月の夜勤がちょうど16時間の人も外して計算します</li></ul>
+<p class="ct-note">2026年12月27日に確認: 厚生労働省の<a href="https://www.mhlw.go.jp/content/12400000/001776040.pdf" target="_blank" rel="noopener">施設基準の届出の通知（令和8年度・PDF 21MB）</a>の46〜47ページと別紙5、関東信越厚生局の<a href="https://kouseikyoku.mhlw.go.jp/kantoshinetsu/r8-k09.pdf" target="_blank" rel="noopener">様式9（PDF）</a>。計算例の夜勤時間には、申し送りの時間を入れていません。72時間の基準は、療養病棟入院基本料の病棟には当てはまりません。</p>
+</section>
+
 <section class="ns-sec" aria-labelledby="h-steps">
 <h2 id="h-steps">はじめ方</h2>
-<p class="ns-intro">画面つきの説明は<a href="guide.html">使い方</a>にあります。</p>
+<p class="ns-intro">画面つきの説明は<a href="guide.html">使い方</a>、手で作る時の順番は<a href="guide.html#howto">勤務表の作り方</a>にあります。</p>
 <ol class="ns-steps">
 <li><b>スタッフを登録</b><br>名簿を貼り付けると、まとめて入ります。夜勤ができる人・リーダー・新人に印を付けます。</li>
 <li><b>希望休を入れる</b><br>名前を押して日を選ぶか、貼り付けで取り込みます。</li>
