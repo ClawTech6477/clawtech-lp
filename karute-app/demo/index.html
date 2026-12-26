@@ -204,7 +204,7 @@ input,textarea,select{font-family:inherit;font-size:16px}/* 16px未満だとiPho
     <div class="d-view" id="view-dispatch">
       <div class="sec-lbl">送るお客様を選ぶ</div>
       <div class="d-selector" id="dispatchSelector"></div>
-      <div class="sec-lbl">アクション</div>
+      <div class="sec-lbl">アクション（見本のため、実際には送りません）</div>
       <div class="dispatch-card">
         <div class="dispatch-ic"><i class="fa-solid fa-comment-dots" id="dispatchIcon1" aria-hidden="true"></i></div>
         <div class="dispatch-body">
@@ -586,7 +586,7 @@ document.getElementById('sendReminderBtn').addEventListener('click', ()=>{
   b.log = b.log || [];
   b.log.unshift(`${c.name} 様${t.sentLabel}（${new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}）`);
   saveAll(); renderDispatch();
-  showToast(`${c.name} 様に送信しました`);
+  showToast('見本のため、実際には送っていません');
   track('demo_reminder_sent');
 });
 document.getElementById('sendCouponBtn').addEventListener('click', ()=>{
@@ -595,7 +595,7 @@ document.getElementById('sendCouponBtn').addEventListener('click', ()=>{
   b.log = b.log || [];
   b.log.unshift(`${t.couponSentLabel}（${new Date().toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}）`);
   saveAll(); renderDispatch();
-  showToast('配信しました');
+  showToast('見本のため、実際には送っていません');
   track('demo_coupon_sent');
 });
 
