@@ -40,7 +40,7 @@ a{color:inherit;text-decoration:none;}
 
 /* NAV — always dark */
 nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--ink);border-bottom:1px solid rgba(255,255,255,.06);}
-.ni{max-width:calc(var(--max)+var(--pad)*2);margin:0 auto;padding:0 var(--pad);height:54px;display:flex;align-items:center;gap:28px;}
+.ni{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad);height:54px;display:flex;align-items:center;gap:28px;}
 .logo{font-weight:700;font-size:17px;color:var(--white);letter-spacing:.04em;margin-right:auto;}
 .logo span{color:var(--gold);}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav .logo{color:#fff;}}
@@ -87,7 +87,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--ink);border
 
 /* ===== WRAPPER ===== */
 /* ONE background. No alternating. Only thin rules separate sections. */
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad);}
+.wrap{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad);}
 
 /* ===== LEAD (brief statement) ===== */
 .lead{padding:56px 0 48px;border-bottom:1px solid var(--rule);}
@@ -557,23 +557,8 @@ label.fl{font-size:14px;}
 :root[data-theme="dark"] .why-n,:root[data-theme="dark"] .w3-tag{color:var(--gold);}
 
 /* AIチームのドット絵(2026-11-18。キャラは自社オリジナル。個人名は出さず担当名だけ) */
-.team{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);}
-.team-h{font-size:12px;color:rgba(255,255,255,.7);letter-spacing:.06em;margin-bottom:6px;}
-.team-row{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:640px;}
-.team{overflow-x:clip}.team-row{max-width:100%}@media(max-width:380px){.team-row{gap:2px}.tm-c{font-size:9.5px;padding:1px 4px}}/* 2026-12-20 幅320で右端の札が画面の外へ */
-.tm{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;padding-top:26px;}
-.tm svg{width:64px;height:64px;animation:tbob 1.2s steps(2) infinite;}
-.tm:nth-child(2) svg{animation-delay:.3s}.tm:nth-child(3) svg{animation-delay:.6s}.tm:nth-child(4) svg{animation-delay:.15s}.tm:nth-child(5) svg{animation-delay:.45s}.tm:nth-child(6) svg{animation-delay:.75s}
-.tm-n{font-size:12px;font-weight:700;color:#fff;}
-.tm-c{position:absolute;top:0;font-size:10.5px;border:1px solid var(--gold);color:var(--gold);background:#0b1a38;padding:1px 6px;white-space:nowrap;opacity:0;animation:tpop 7.2s steps(6) infinite;}
-.tm:nth-child(-n+1) .tm-c{left:0}.tm:nth-child(n+5) .tm-c{right:0}/* 2026-12-20 幅320で右端の吹き出しが画面の外へ出ていた */
-.tm:nth-child(2) .tm-c{animation-delay:1.2s}.tm:nth-child(3) .tm-c{animation-delay:2.4s}.tm:nth-child(4) .tm-c{animation-delay:3.6s}.tm:nth-child(5) .tm-c{animation-delay:4.8s}.tm:nth-child(6) .tm-c{animation-delay:6s}
 .eye{animation:tblink 4s steps(1) infinite;}
-@keyframes tbob{50%{transform:translateY(-4px)}}
 @keyframes tpop{0%{opacity:0}4%,14%{opacity:1}18%,100%{opacity:0}}
-@keyframes tblink{0%,92%,100%{opacity:1}94%,98%{opacity:0}}
-@media(max-width:480px){.tm svg{width:46px;height:46px}.tm-n{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.tm svg,.tm-c,.eye{animation:none}}
 @media(max-width:768px){
   .why,.work3{grid-template-columns:1fr;gap:16px;}
   .sec{padding:48px 0;}
@@ -592,6 +577,112 @@ label.fl{font-size:14px;}
   .ptbl2 td:last-child{width:26%;}
   .btn-xl{width:100%;justify-content:center;}
 }
+/* ===== 2026-12-26 見え方の直し(文言・値段・見出しの段は変えていない) ===== */
+img.w3-img{height:auto;}/* HTML の height が勝って絵の比率が崩れ、札の高さがそろわなかった */
+.nl a,.f-col a{display:inline-flex;align-items:center;min-height:44px;}
+.f-col{gap:0;}
+.f-col p{margin-bottom:4px;}
+.freq{color:#8A5F00;}
+@supports(word-break:auto-phrase){.pain li,.why p,.w3-desc,.pain-ans,.contact-sub,.note,.fa{text-wrap:pretty;}.sh,.why h3,.svc-name{text-wrap:balance;}.sh,.pain li,.why h3,.why p,.svc-name,.w3-desc,.pain-ans,.contact-sub,.note,.faq-item summary,.fa,.llmo-faq summary{word-break:auto-phrase;}}
+.chat-fab::before{animation-iteration-count:3;}
+@media(prefers-reduced-motion:reduce){.chat-fab::before{animation:none;}}
+body .llmo-faq{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:8px var(--pad) 40px;}
+body .llmo-faq>*{max-width:720px;}
+body .llmo-sum,body .llmo-q p,body .llmo-note{color:var(--ink2);}
+body .llmo-q{border-top-color:var(--rule);padding:0;}
+body .llmo-q summary{padding:10px 0;min-height:44px;}
+body .llmo-q p{margin:0 0 12px;}
+@media(max-width:480px){.chat-fab{width:52px;height:52px;right:12px;}.btn-xl{padding:17px 12px;font-size:16px;text-align:center;}}/* iPhone で主ボタンが「登録不/要」と折れていた */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .freq{color:var(--gold);}}
+:root[data-theme="dark"] .freq{color:var(--gold);}
+/* ===== 2026-12-26 案2: 文字を減らし、見本が動く所を見せる ===== */
+#hero{overflow:clip;padding:calc(54px + 22px) var(--pad) 32px;}
+.hh1{line-height:1.28;margin-bottom:16px;}
+.h-note{margin-top:8px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.86);}
+.h-price{margin-top:8px;font-size:15px;line-height:1.7;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;}
+.h-price div{display:flex;gap:10px;}.h-price dt{flex:0 0 3.2em;color:#fff;}.h-price dd{margin:0;white-space:nowrap;}
+#pricing{scroll-margin-top:78px;}
+.svc-name{word-break:keep-all;}
+.mv:focus-within,.mv:focus{opacity:1!important;transform:none!important;transition:none!important;}
+.ha{gap:4px 24px;}
+.dm{color:#16181d;}
+.dm-stage{position:relative;container-type:inline-size;}
+.dm-win{background:#fff;border-radius:2.2cqw;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 3.4cqw 8cqw rgba(2,8,24,.5);}
+.dm-bar{height:max(20px,4.6cqw);display:flex;align-items:center;gap:1cqw;padding-left:1.8cqw;background:#eceff3;}
+.dm-bar i{width:1.3cqw;height:1.3cqw;border-radius:50%;background:#c3cad4;}
+.dm-bar span{margin:0 1.6cqw 0 auto;font-size:12px;font-weight:700;line-height:1.4;color:#1d5578;}
+.dm-lp{position:absolute;right:0;top:0;width:80cqw;}
+.dm-pg{position:relative;aspect-ratio:8/5;background:linear-gradient(#e9dfd4 0 0) 27% 38%/34% 13% no-repeat,linear-gradient(#efe7de 0 0) 25% 62%/26% 4% no-repeat,linear-gradient(#efe7de 0 0) 25% 70%/22% 4% no-repeat,linear-gradient(#e3d3c1 0 0) 26% 86%/20% 9% no-repeat,#fbf6f0;overflow:hidden;}
+.dm-pg img{position:absolute;inset:0;width:100%;height:100%;display:block;}
+/* LP: 同じ1枚を5つの部品に切り、順に置く。はじめは完成形 */
+.dm-pg .p1{clip-path:inset(0 0 80% 0);}
+.dm-pg .p2{clip-path:inset(18.5% 0 0 61%);}
+.dm-pg .p3{clip-path:inset(18.5% 38% 43% 0);}
+.dm-pg .p4{clip-path:inset(56% 38% 23% 0);}
+.dm-pg .p5{clip-path:inset(76% 38% 0 0);}
+.dm-pg img[hidden]{display:none;}
+.dm-pg img:not(.p0){opacity:0;}
+.is-build .p0{opacity:0;}
+.is-build .dm-pg img:not(.p0){transform:scale(.97);}
+.is-build[data-lp="1"] .p1,.is-build[data-lp="2"] :is(.p1,.p2),.is-build[data-lp="3"] :is(.p1,.p2,.p3),.is-build[data-lp="4"] :is(.p1,.p2,.p3,.p4),.is-build[data-lp="5"] :is(.p1,.p2,.p3,.p4,.p5){opacity:1!important;transform:none!important;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);}
+/* 業務: 貼る→そろう→請求書→入金 */
+.dm-biz{position:relative;z-index:1;width:86cqw;}
+.dm-stage{display:flow-root;}.dm-biz{margin-top:33cqw;}
+.dm-hd{display:flex;justify-content:space-between;align-items:center;padding:2.2cqw 3.2cqw;border-bottom:1px solid #e6e9ee;font-size:max(12px,2.6cqw);line-height:1.5;}
+.dm-hd span{font-size:max(12px,2.1cqw);font-weight:700;color:#1d5578;background:#e5eff5;border-radius:99px;padding:.1em .8em;}
+.dm-in{position:relative;height:max(158px,49cqw);background:#f5f6f8;}
+.dm-s{position:absolute;inset:0;padding:2.8cqw 3.2cqw;opacity:0;visibility:hidden;transform:translateY(2.4cqw);transition:opacity .1s,visibility .1s,transform 0s .1s;}
+.dm-s>p{font-weight:700;font-size:max(13px,3cqw);line-height:1.5;margin-bottom:1.6cqw;}
+.dm-stage[data-s="x"] .dm-x,.dm-stage[data-s="t"] .dm-t,.dm-stage[data-s="q"] .dm-t{opacity:1;visibility:visible;transform:none;transition:opacity .22s .1s,visibility 0s .1s,transform .4s .1s cubic-bezier(.2,.8,.2,1);}
+.dm-x pre{font:500 max(12px,2.9cqw)/2 var(--f-b);height:max(104px,36cqw);padding:1.6cqw 2.6cqw;border:1.5px dashed #b6bfcc;border-radius:1.6cqw;background:#fff;color:#333842;white-space:pre-wrap;}
+.dm-x pre::after{content:"";display:inline-block;width:2px;height:1.1em;background:#1d5578;vertical-align:-.15em;margin-left:2px;}
+.dm-r{display:grid;grid-template-columns:1.05fr .95fr 1.15fr;align-items:center;gap:1cqw;background:#fff;border-radius:1.6cqw;padding:0 2.4cqw;height:max(35px,11.4cqw);margin-bottom:max(3px,1.2cqw);font-size:max(12px,2.7cqw);line-height:1.25;white-space:nowrap;}
+.dm-r>span{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:#1d5578;}
+.dm-r small{display:block;font-size:12px;font-weight:400;color:#5d6372;}
+.dm-stage[data-s="t"] .dm-r{animation:dmIn .4s cubic-bezier(.2,.8,.2,1) both;}
+.dm-stage[data-s="t"] .dm-r:nth-of-type(2){animation-delay:.1s}.dm-stage[data-s="t"] .dm-r:nth-of-type(3){animation-delay:.2s}
+@keyframes dmIn{from{opacity:0;transform:translateX(-3cqw)}}
+.dm-lp,.dm-biz{transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);}
+.is-front .dm-biz{opacity:0;transform:translateY(7cqw);}
+.is-front .dm-lp{transform:translate(-9cqw,12cqw) scale(1.18);}
+.dm-t .b{display:none;}.dm-stage[data-s="q"] .dm-t .b{display:inline;}.dm-stage[data-s="q"] .dm-t .a{display:none;}
+.dm-stage[data-s="t"] .dm-t>p{color:#a3261b;}.dm-stage[data-s="q"] .dm-t>p{color:#146c43;}
+.dm-stage[data-s="t"] .ng{box-shadow:inset 3px 0 0 #c0392b;background:#fdf0ee;}.dm-stage[data-s="t"] .ng .a{color:#a3261b;font-weight:700;}
+.dm-stage[data-s="q"] .ng{box-shadow:inset 3px 0 0 #2a9460;}
+.dm-t em{position:absolute;right:3.2cqw;top:2.4cqw;font-style:normal;font-weight:700;font-size:max(12px,2.4cqw);line-height:1.5;color:#146c43;background:#dff1e7;border-radius:99px;padding:.1em .8em;opacity:0;}
+.dm-stage[data-s="q"] .dm-t em{opacity:1;transition:opacity .2s .15s;}
+.dm-cap{display:flex;align-items:center;justify-content:space-between;margin-top:8px;color:#fff;}
+.dm-cap>span{display:flex;gap:4px 20px;flex-wrap:wrap;}
+.dm-cap a{display:inline-flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.45);}
+#dmBtn{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center;}
+#dmBtn[hidden]{display:none;}
+#dmBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+#dmBtn .b,#dmBtn.off .a{display:none;}#dmBtn.off .b{display:block;fill:currentColor;}
+.chat-fab.cb-hero{opacity:0;visibility:hidden;pointer-events:none;}
+/* 下の段 */
+.why h3{margin-bottom:2px;}
+.w3{gap:4px;}
+.mv{opacity:0;transform:translateY(18px);}
+.mv.in{opacity:1;transform:none;transition:opacity .55s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms);}
+@media(max-width:899px){
+  .hh1{font-size:clamp(24px,8.2vw,46px);}
+  .dm{margin-top:14px;}
+  .svc-i summary .svc-price{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;}.svc-price small{margin-left:0!important;}
+}
+@media(max-width:599px){.hw{display:flex;flex-direction:column;}.ha{display:contents;}.hw .btn-xl{order:1;}.h-note{order:2;}.hw .hero-sec{order:3;align-self:flex-start;}.h-price{order:4;}.hw .dm{order:5;}}
+@media(max-width:359px){.h-price{font-size:14px;}.h-price div{gap:8px;}.dm-biz{width:100cqw;}.f-cols{grid-template-columns:1fr!important;}.hero-sec{margin-top:0;}.dm-cap>span{gap:0 14px;}.dm-cap a{font-size:13.5px;}}
+@media(min-width:600px) and (max-width:899px){#hero .btn-xl{width:auto;min-width:300px;}#hero .ha{gap:8px 28px;}}
+@media(min-width:900px){
+  #hero{padding-top:calc(54px + 40px);padding-bottom:40px;}
+  .hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);column-gap:48px;grid-template-rows:auto auto auto 1fr;}
+  .hw>*{grid-column:1;}
+  .hh1{font-size:clamp(38px,4.2vw,56px);line-height:1.26;margin:0 0 24px;}
+  .h-note{margin-top:14px;font-size:15px;}.h-price{margin-top:16px;font-size:18px;}
+  .ha{align-self:start;}
+  .dm{grid-column:2;grid-row:1/5;margin-right:-56px;}
+  .dm-lp{width:76cqw;}.dm-biz{margin-top:29cqw;}
+}
+@media(prefers-reduced-motion:reduce){.dm *,.mv{animation:none!important;transition:none!important;}.mv{opacity:1;transform:none;}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"ClawTech","url":"https://clawtechjp.com","logo":"https://clawtechjp.com/favicon.svg","description":"中小企業・個人事業主のAI導入・業務自動化・Web制作を請け負う。自社でも20以上のAIの担当を毎日の業務に使っている。","address":{"@type":"PostalAddress","addressRegion":"東京都","addressCountry":"JP"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","availableLanguage":"Japanese"}}
@@ -609,9 +700,8 @@ label.fl{font-size:14px;}
   <div class="ni">
     <a href="#" class="logo">Claw<span>Tech</span></a>
     <div class="nl">
-      <a href="#services">サービス</a>
+      <a href="#services">サービスと料金</a>
       <a href="#work">作った物</a>
-      <a href="#pricing">料金</a>
       <a href="https://clawtechjp.com/blog/">ブログ</a>
     </div>
     <button class="nbtn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});gtag('event','cta_click',{'page':'lp-top','position':'nav','cta':'consult','link_id':'top_nav_consult'})">無料で相談</button>
@@ -620,9 +710,8 @@ label.fl{font-size:14px;}
     </button>
   </div>
   <div class="nmob" id="nmob">
-    <a href="#services" onclick="this.closest('.nmob').classList.remove('open')">サービス</a>
+    <a href="#services" onclick="this.closest('.nmob').classList.remove('open')">サービスと料金</a>
     <a href="#work" onclick="this.closest('.nmob').classList.remove('open')">作った物</a>
-    <a href="#pricing" onclick="this.closest('.nmob').classList.remove('open')">料金</a>
     <a href="https://clawtechjp.com/blog/">ブログ</a>
     <a href="#contact" onclick="this.closest('.nmob').classList.remove('open');gtag('event','cta_click',{'page':'lp-top','position':'menu','cta':'consult','link_id':'top_menu_consult'})">無料で相談</a>
   </div>
@@ -631,43 +720,42 @@ label.fl{font-size:14px;}
 <!-- 1. FV -->
 <section id="hero">
   <div class="hw">
-    <p class="h-eyebrow">LP制作・業務自動化｜<span class="nb">¥98,000〜・最短7営業日</span></p>
-    <h1 class="hh1"><span class="nb">自社の仕事で</span><span class="nb">毎日AIが稼働中。</span><br><em><span class="nb">その仕組みを、</span><span class="nb">御社の作業に</span><span class="nb">合わせて作ります。</span></em></h1>
-    <p class="h-lead">中小企業の集客ページと定型作業の自動化を、作る人が直接お受けします。</p>
+    <h1 class="hh1"><span class="nb">LP制作と</span><span class="nb">業務自動化。</span><br><em><span class="nb">作る人に、</span><span class="nb">直接頼めます。</span></em></h1>
     <div class="ha">
-      <a class="btn-p btn-xl" href="https://clawtechjp.com/shindan.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'hero','cta':'shindan','link_id':'top_hero_shindan'})" data-ct-ab="lp_hero">30秒で無料DX診断（登録不要）</a>
-      <a class="hero-sec" href="#contact" onclick="gtag('event','cta_click',{'page':'lp-top','position':'hero','cta':'consult','link_id':'top_hero_consult'})">診断せずに、まず無料で相談する（24時間以内に返信）</a>
+      <a class="btn-p btn-xl" href="https://clawtechjp.com/shindan.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'hero','cta':'shindan','link_id':'top_hero_shindan'})" data-ct-ab="lp_hero">30秒で無料DX診断</a>
+      <a class="hero-sec" href="#contact" onclick="gtag('event','cta_click',{'page':'lp-top','position':'hero','cta':'consult','link_id':'top_hero_consult'})">無料で相談する</a>
     </div>
-    <p class="h-facts"><span>見積もり無料</span><span>納品後1ヶ月は修正無料</span><span>NDA締結可</span></p>
-    <div class="team" aria-label="社内で動いているAIの担当">
-      <p class="team-h">社内で毎日動いているAIの担当 <small style="font-size:11px;color:rgba(255,255,255,.72)">※表示はイメージ</small></p>
-      <div class="team-row" id="teamRow"></div>
+    <p class="h-note">登録不要・見積もり無料</p>
+    <dl class="h-price"><div><dt>LP</dt><dd>税込¥98,000〜・最短7営業日</dd></div><div><dt>自動化</dt><dd>税込¥98,000〜・2〜4週間</dd></div></dl>
+    <div class="dm" id="dm">
+      <div class="dm-stage" data-s="q" role="img" aria-label="自社で作った見本の動き。Excelの表を貼ると、金額と日付の書き方がそろい、無い日付の行に印が付く。日付を直すと、3件すべて取り込める。続いて、見本のLPの最初の画面が組み上がる。">
+        <div class="dm-win dm-lp" aria-hidden="true"><div class="dm-bar"><i></i><i></i><i></i><span>見本</span></div><div class="dm-pg"><img class="p0" src="/img/top/lp.webp" width="800" height="500" alt="" fetchpriority="high" onerror="this.hidden=true"><img src="/img/top/lp.webp" width="800" height="500" alt="" class="p1" onerror="this.hidden=true"><img src="/img/top/lp.webp" width="800" height="500" alt="" class="p2" onerror="this.hidden=true"><img src="/img/top/lp.webp" width="800" height="500" alt="" class="p3" onerror="this.hidden=true"><img src="/img/top/lp.webp" width="800" height="500" alt="" class="p4" onerror="this.hidden=true"><img src="/img/top/lp.webp" width="800" height="500" alt="" class="p5" onerror="this.hidden=true"></div></div>
+        <div class="dm-win dm-biz" aria-hidden="true">
+          <div class="dm-hd"><b>Excelの表を取り込む</b><span>見本</span></div>
+          <div class="dm-in">
+            <div class="dm-s dm-x"><p>表を貼る</p><pre id="dmType"></pre></div>
+            <div class="dm-s dm-t"><p><span class="a">1件は直してください</span><span class="b">3件を取り込みました</span></p>
+              <div class="dm-r"><b>看板の点検</b><span>¥120,000<small>元 １２万</small></span><span>2027/2/10<small>元 R9.2.10</small></span></div>
+              <div class="dm-r"><b>メニュー板</b><span>¥46,000<small>元 4.6万</small></span><span>2027/1/20<small>元 1/20</small></span></div>
+              <div class="dm-r ng"><b>受付の銘板</b><span>¥34,000</span><span><span class="a">無い日付です<small>元 2027/2/30</small></span><span class="b">2027/2/28</span></span></div>
+              <em>表の打ち直しなし</em></div>
+          </div>
+        </div>
+      </div>
+      <p class="dm-cap"><span><a href="/ai-komon.html#examples" onclick="gtag('event','cta_click',{'page':'lp-top','position':'hero','cta':'komon','link_id':'top_hero_komon'})">自動化の例と料金</a><a href="/works/beauty.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'hero','cta':'works','link_id':'top_hero_works'})">LPの見本</a></span><button type="button" id="dmBtn" aria-label="見本の動きを止める" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8 5v14M16 5v14"/><path class="b" d="M8 5l11 7-11 7z"/></svg></button></p>
     </div>
   </div>
 </section>
 
 <main>
-<!-- 2. 悩み -->
-<section id="pain" class="sec">
-  <div class="wrap">
-    <h2 class="sh">こんなお悩みありませんか？</h2>
-    <ul class="pain">
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>毎月の固定費やクラウド代（AWS・AIのAPI代）が高すぎる</span></li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>AIや自動化を入れたいが、何から手をつければいいか分からない</span></li>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Web制作やアプリ開発の見積もりが高く、納期も遅い</span></li>
-    </ul>
-    <p class="pain-ans">どれか1つでも当てはまれば、まず30分の無料相談で「何を・いくらで・いつまでに」を整理します。</p>
-  </div>
-</section>
-
 <!-- 3. 理由 -->
 <section id="why" class="sec">
   <div class="wrap">
-    <h2 class="sh">お約束する3つのこと</h2>
+    <h2 class="sh">3つの約束</h2>
     <ol class="why">
-      <li><span class="why-n">01</span><div><h3>自社で作った物の設計と部品を使う</h3><p>予約制のお店向けの顧客管理アプリ「カルテ帖」（デモを触れます）や、App Storeで公開中の「GLP-1トラッカー」は自社で作りました。そこで使った設計と部品を、御社の案件に使います。業務システムの見本5つも<a href="/works/">触って試せます</a>。</p></div></li>
-      <li><span class="why-n">02</span><div><h3>中間マージンなしの直接開発</h3><p>営業会社や下請けを挟まず、作る人が直接やり取りします。LP制作は¥98,000〜、最短7営業日です。</p></div></li>
-      <li><span class="why-n">03</span><div><h3>納品後1ヶ月は修正無料</h3><p>押し売りの営業や、要らないオプションの上乗せはしません。費用は見積もりの段階で全部お見せし、確定してから着手します。</p></div></li>
+      <li><span class="why-n">01</span><div><h3>作る人と直接</h3><p>間に会社を挟みません。</p></div></li>
+      <li><span class="why-n">02</span><div><h3>費用は先に全部</h3><p>確定してから着手します。</p></div></li>
+      <li><span class="why-n">03</span><div><h3>納品後1ヶ月は修正無料</h3><p>押し売りはしません。</p></div></li>
     </ol>
   </div>
 </section>
@@ -675,27 +763,27 @@ label.fl{font-size:14px;}
 <!-- 4. サービス(押すと中身が開く) -->
 <section id="services" class="sec">
   <div class="wrap">
-    <h2 class="sh">サービス</h2>
+    <h2 class="sh" id="pricing">サービスと料金</h2>
     <div class="svc">
       <details class="svc-i">
-        <summary><img class="svc-ic" src="/img/svc/lp.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">LP・ランディングページ制作</span><span class="svc-price ct-num">¥98,000〜<small>最短7営業日</small></span></summary>
-        <ul class="svc-body"><li>スマホ対応・SEOの基本設定・GA4計測を最初から込み</li><li>問い合わせフォーム、LINE予約ボタンなど行動につながる部品を設置</li><li>文章や写真が無くても、構成・文章・画像からお手伝いします</li></ul>
+        <summary><img class="svc-ic" src="/img/svc/lp.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">LP・<wbr>ランディング<wbr>ページ制作</span><span class="svc-price ct-num">¥98,000〜<small>税込・最短7営業日</small></span></summary>
+        <ul class="svc-body"><li>スマホ対応・SEOの基本設定・GA4計測込み</li><li>問い合わせフォーム、LINE予約ボタンも</li><li>文章や写真が無くても作れます</li></ul>
       </details>
       <details class="svc-i">
-        <summary><img class="svc-ic" src="/img/svc/auto.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">業務自動化・AIエージェント導入</span><span class="svc-price ct-num">¥98,000〜<small>2〜4週間</small></span></summary>
-        <ul class="svc-body"><li>メールの仕分け・返信の下書き、営業フォローの自動送信</li><li>毎週・毎月の集計とレポートを自動で作成</li><li>社内のPCで動くAIを使う構成も選べ、毎月のAPI代を抑えられます</li><li>どの作業から任せるかを一緒に決めたい時は<a href="/ai-komon.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'svc-auto','cta':'ai-komon','link_id':'top_svc-auto_ai-komon'})">AI顧問の進め方を見る</a></li></ul>
+        <summary><img class="svc-ic" src="/img/svc/auto.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">業務自動化・<wbr>AIエージェント<wbr>導入</span><span class="svc-price ct-num">¥98,000〜<small>税込・2〜4週間</small></span></summary>
+        <ul class="svc-body"><li>1つの作業 ¥98,000〜／いくつかつなぐ ¥298,000〜（税込）</li><li>メールの仕分けと下書き、集計とレポート</li><li>社内のPCで動くAIも選べます</li><li><a href="/ai-komon.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'svc-auto','cta':'ai-komon','link_id':'top_svc-auto_ai-komon'})">AI顧問の進め方を見る</a></li></ul>
       </details>
       <details class="svc-i">
-        <summary><img class="svc-ic" src="/img/svc/app.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">iOS / Androidアプリ開発</span><span class="svc-price ct-num">¥198,000〜<small>買い切り・4〜8週間</small></span></summary>
-        <ul class="svc-body"><li>予約・会員証・記録系のアプリをiPhoneとAndroidの両方で</li><li>App Storeへの申請まで代行します</li><li>保守は必要な方だけ、月額¥9,900〜</li></ul>
+        <summary><img class="svc-ic" src="/img/svc/app.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">iOS / <wbr>Android<wbr>アプリ開発</span><span class="svc-price ct-num">¥198,000〜<small>買い切り・4〜8週間</small></span></summary>
+        <ul class="svc-body"><li>予約・会員証・記録のアプリをiPhoneとAndroidで</li><li>App Storeへの申請まで代行</li><li>保守は必要な方だけ、¥9,900〜/月</li></ul>
       </details>
       <details class="svc-i">
-        <summary><img class="svc-ic" src="/img/svc/meo.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">Googleマップ集客(MEO)・口コミ返信</span><span class="svc-price ct-num">¥20,000/月<small>税込・縛りなし</small></span></summary>
-        <ul class="svc-body"><li>毎週、口コミの返信案と投稿を下書き。出すのはお店がOKした物だけ</li><li>毎月、表示・電話・ルート検索の数と、近くの3店との差を1枚で報告</li><li>パスワードは不要(Googleの管理者の招待だけ)・<a href="/meo.html">内容と始め方を見る</a></li></ul>
+        <summary><img class="svc-ic" src="/img/svc/meo.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">Googleマップ<wbr>集客(MEO)・<wbr>口コミ返信</span><span class="svc-price ct-num">¥20,000/月<small>税込・縛りなし</small></span></summary>
+        <ul class="svc-body"><li>毎週、口コミの返信案と投稿を下書き</li><li>出すのはお店がOKした物だけ・パスワードは不要</li><li>毎月、近くの3店との差を1枚で報告</li><li>最初の点検は3日以内</li><li><a href="/meo.html">内容と始め方を見る</a></li></ul>
       </details>
       <details class="svc-i">
-        <summary><img class="svc-ic" src="/img/svc/sales.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">営業リストと電話営業の準備</span><span class="svc-price">¥33,000<small>50社・税込・1回きり</small></span></summary>
-        <ul class="svc-body"><li>狙う会社のリスト、話す台本、結果を残す表を用意</li><li>電話をかけるのは御社の方。かけた後の見直しは別料金で手伝います</li><li><a href="/sales/">内容を見る</a></li></ul>
+        <summary><img class="svc-ic" src="/img/svc/sales.svg" width="48" height="48" alt="" loading="lazy"><span class="svc-name">営業リストと<wbr>電話営業の<wbr>準備</span><span class="svc-price">¥33,000<small>50社・税込・1回きり</small></span></summary>
+        <ul class="svc-body"><li>会社のリスト、話す台本、結果を残す表</li><li>電話をかけるのは御社の方。かけた後の見直しは別料金</li><li><a href="/sales/">内容を見る</a></li></ul>
       </details>
     </div>
   </div>
@@ -707,44 +795,25 @@ label.fl{font-size:14px;}
     <h2 class="sh">自社で作った物</h2>
     <div class="work3">
       <a class="w3" href="https://clawtechjp.com/karute-app/">
-        <img class="w3-img" src="/img/work/karute.webp" width="600" height="467" loading="lazy" alt="カルテ帖の顧客カルテの画面">
+        <img class="w3-img" src="/img/work/karute-wide.webp" width="720" height="450" loading="lazy" alt="カルテ帖の顧客カルテの画面">
         <span class="w3-tag">自社アプリ</span><span class="w3-name">カルテ帖</span>
-        <span class="w3-desc">サロン・ジムなど予約制のお店向けの顧客管理。カルテ・来店履歴・次回の提案を1つに。</span>
-        <span class="w3-meta ct-num">初期¥198,000〜 ＋ 保守 月¥9,900〜</span>
+        <span class="w3-desc">予約制のお店の顧客管理アプリ。</span>
+        <span class="w3-meta ct-num">初期¥198,000〜 ＋ <span style="display:inline-block">保守 月¥9,900〜</span></span>
       </a>
       <a class="w3" href="https://apps.apple.com/jp/app/id6791222940" target="_blank" rel="noopener">
         <span class="w3-img w3-img--icon"><img src="/img/work/glp1.webp" width="96" height="96" loading="lazy" alt="GLP-1トラッカーのアプリのアイコン"></span>
         <span class="w3-tag">自社アプリ・公開中</span><span class="w3-name">GLP-1トラッカー</span>
-        <span class="w3-desc">体重・副作用・投与のタイミングを記録して、グラフで見られる記録アプリ。</span>
+        <span class="w3-desc">体重・副作用・投与日を記録するアプリ。</span>
         <span class="w3-meta">iOS ・ App Storeで見る</span>
       </a>
       <a class="w3" href="https://clawtechjp.com/works/beauty.html" target="_blank" rel="noopener">
         <img class="w3-img" src="/img/work/beauty.webp" width="600" height="373" loading="lazy" alt="スキンケア商品のLPのデモの最初の画面">
         <span class="w3-tag">LPデモ</span><span class="w3-name">スキンケア商品のLP</span>
-        <span class="w3-desc">最初の画面に商品の強みと申し込みボタンを置いた、架空ブランドのデモ。</span>
-        <span class="w3-meta ct-num">LP制作 ¥98,000〜 ・ デモを見る</span>
+        <span class="w3-desc">架空ブランドの見本。</span>
+        <span class="w3-meta ct-num">LP制作 税込¥98,000〜 <span style="display:inline-block">・ デモを見る</span></span>
       </a>
     </div>
-    <p class="work-more"><a href="/works/" onclick="gtag('event','cta_click',{'page':'lp-top','position':'work','cta':'works','link_id':'top_work_works'})">見積・請求、出欠、会員証などの業務システムの見本を、登録なしで触る<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-  </div>
-</section>
-
-<!-- 6. 料金 -->
-<section id="pricing" class="sec">
-  <div class="wrap">
-    <h2 class="sh">料金の目安</h2>
-    <table class="ptbl2">
-      <thead><tr><th>プラン</th><th>費用</th><th>納期</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">LP・ランディングページ</th><td class="ct-num">¥98,000〜</td><td>最短7営業日</td></tr>
-        <tr><th scope="row"><a href="/ai-komon.html#examples" style="text-decoration:underline;text-underline-offset:4px" onclick="gtag('event','cta_click',{'page':'lp-top','position':'pricing','cta':'ai-komon','link_id':'top_pricing_ai-komon'})">業務自動化・AI導入</a></th><td class="ct-num"><span class="nb">1つの作業</span> <span class="nb">¥98,000〜</span><br><span class="nb">いくつかつなぐ</span> <span class="nb">¥298,000〜</span></td><td>2〜4週間</td></tr>
-        <tr><th scope="row">iOS / Androidアプリ</th><td class="ct-num">¥198,000〜</td><td>4〜8週間</td></tr>
-        <tr><th scope="row"><a href="/meo.html">Googleマップ集客(MEO)</a></th><td class="ct-num">¥20,000/月</td><td>最初の点検は3日以内</td></tr>
-        <tr><th scope="row"><a href="/sales/">営業リストと電話営業の準備</a></th><td>¥33,000（50社・税込）</td><td>内容による</td></tr>
-        <tr><th scope="row">アプリの保守・更新（任意）</th><td class="ct-num">¥9,900〜/月</td><td>—</td></tr>
-      </tbody>
-    </table>
-    <p class="note">見積もりは無料。費用が確定してから着手します。</p>
+    <p class="work-more"><a href="/works/" onclick="gtag('event','cta_click',{'page':'lp-top','position':'work','cta':'works','link_id':'top_work_works'})">業務システムの見本5つを触る<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
 
@@ -764,12 +833,12 @@ label.fl{font-size:14px;}
 <!-- 8. 相談 -->
 <section id="contact" class="sec sec-contact">
   <div class="wrap">
-    <h2 class="sh">「何を頼めばいいか分からない」の段階で大丈夫です。</h2>
-    <p class="contact-sub">困っていることを一言書いてもらえれば、できること・費用・期間をまとめて返します。24時間以内に返信します（土日祝も）。</p>
+    <h2 class="sh">困りごとを、一言ください。</h2>
+    <p class="contact-sub">24時間以内に返信します（土日祝も）。</p>
     <div class="contact-grid">
       <div class="contact-side">
         <ul class="contact-facts"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>相談・見積もりは無料</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>NDA（秘密保持契約）締結可</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>オンラインで全国対応</span></li></ul>
-        <a class="side-shindan" href="https://clawtechjp.com/shindan.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'contact','cta':'shindan','link_id':'top_contact_shindan'})">先に30秒の無料DX診断で、自社の優先順位を見る →</a>
+        <a class="side-shindan" href="https://clawtechjp.com/shindan.html" onclick="gtag('event','cta_click',{'page':'lp-top','position':'contact','cta':'shindan','link_id':'top_contact_shindan'})">30秒の無料DX診断 →</a>
       </div>
       <form id="contactForm" style="scroll-margin-top:84px" action="https://formspree.io/f/xpqjbyya" method="POST" data-ct-lead="top">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none!important">
@@ -801,7 +870,7 @@ label.fl{font-size:14px;}
   <div class="site-footer2">
     <div class="f-top">
       <a href="#" class="flogo">Claw<span>Tech</span></a>
-      <p class="f-co">ClawTech（クロウテック）・東京都・全国オンライン対応</p>
+      <p class="f-co">ClawTech（クロウテック）・東京都・<span style="display:inline-block">全国オンライン対応</span></p>
     </div>
     <div class="f-cols">
       <div role="navigation" class="f-col" aria-label="その他のサービス"><p>その他のサービス</p><a href="https://clawtechjp.com/ai-komon.html">AI顧問</a><a href="https://clawtechjp.com/meo.html">MEO・SEO月次対応</a><a href="https://clawtechjp.com/sales/">営業リストと電話営業の準備</a><a href="#contact">コーポレートサイト・業務システム（要相談）</a></div>
@@ -891,21 +960,6 @@ function init(){fab=document.getElementById('cbFab');widget=document.getElementB
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
-<script>
-// AIチームのドット絵(16x16・自社オリジナル)。表示は担当名だけ
-(function(){var C={K:'#0b1a38',G:'#E8A511',N:'#3b6fd8',B:'#7fb2ff',R:'#e2574c',P:'#f29bb8',T:'#45c4a0',S:'#c9ced8',D:'#8a5f00',V:'#a98bf0'};
-var BASE=["................","................","......XXXX......",".....XXXXXX.....","....XXXXXXXX....","...XXXXXXXXXX...","...XXEXXXXEXX...","...XXEXXXXEXX...","...XXXXXXXXXX...","...XXXXMMXXXX...","....XXXXXXXX....",".....XXXXXX.....","....XXXXXXXX....","...XX.XXXX.XX...","....X.X..X.X....","......X..X......"];
-var T=[{n:'統括',c:'G',o:[[2,"......K.K.K....."],[1,"......G.G.G....."]],k:['朝礼 3分で終了','仕事を 12件 割り振り','会議 0回 (平和)']},
-{n:'営業',c:'N',o:[[11,"..........DDD..."],[12,"..........DDD..."]],k:['提案文 7本目','見積り 秒で作成','敬語チェック 完了']},
-{n:'開発',c:'T',o:[[1,"......KKKK......"],[11,"..SSSSS........."],[12,"..SKKKS........."]],k:['バグ 42匹 退治','修正 → テスト 緑','深夜も 静かに作業中']},
-{n:'調査',c:'B',o:[[10,"............KK.."],[11,"...........K..K."],[12,"...........K..K."],[13,"............KK.."]],k:['記事 128本 読破','競合 5社 比較中','気になる記事 保存']},
-{n:'SNS',c:'P',o:[[1,".....R....R....."],[2,"....RRR..RRR...."]],k:['投稿 3本 予約','いいね 待ち…','ハッシュタグ 選定中']},
-{n:'品質',c:'V',o:[[1,".......SS......."],[0,".......SS......."]],k:['誤字 0件 確認','スマホ表示 OK','リンク切れ なし']}];
-function sp(a){var g=BASE.map(function(l){return l.split('')});a.o.forEach(function(o){o[1].split('').forEach(function(ch,x){if(ch!=='.')g[o[0]][x]=ch})});var r='';
-g.forEach(function(row,y){row.forEach(function(ch,x){var col=ch==='X'?C[a.c]:(ch==='E'||ch==='M')?C.K:C[ch];if(!col)return;r+='<rect '+(ch==='E'?'class="eye" ':'')+'x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+col+'"/>'})});
-return '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>'}
-var el=document.getElementById('teamRow');if(!el)return;el.innerHTML=T.map(function(a){return '<div class="tm"><span class="tm-c">'+a.k[0]+'</span>'+sp(a)+'<span class="tm-n">'+a.n+'</span></div>'}).join('');var i=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){i++;el.querySelectorAll('.tm-c').forEach(function(c,j){c.textContent=T[j].k[i%T[j].k.length]})},7200);})();
-</script>
 <script src="https://clawtechjp.com/ui/ct-ab.js" defer></script>
 <!--LLMO:START-->
 <style>.llmo-faq{max-width:40rem;margin:2.5rem auto;padding:0 1rem;font-size:15px;line-height:1.7}.llmo-faq h2{font-size:1.1rem;margin:0 0 .4rem}.llmo-sum{color:#444;margin:0 0 1rem}.llmo-q{border-top:1px solid #eee;padding:.6rem 0}.llmo-q summary{cursor:pointer;font-weight:600}.llmo-q p{margin:.5rem 0 0;color:#333}.llmo-note{color:#5f6368;font-size:12px;margin-top:1rem}</style>
@@ -921,5 +975,35 @@ var el=document.getElementById('teamRow');if(!el)return;el.innerHTML=T.map(funct
 </section>
 <!--LLMO:END-->
 <script src="/ui/ct-lead.js" defer></script>
+<script>
+/* 見本の動き(2026-12-26)。/works/desk/ に本当にある流れだけを短くした物。JS が無くても・動きを減らす設定でも完成形で出る */
+(function(){
+var st=document.querySelector('.dm-stage'),ty=document.getElementById('dmType'),bt=document.getElementById('dmBtn'),fab=document.getElementById('cbFab');
+var T='看板の点検　１２万　R9.2.10\nメニュー板　4.6万　1/20\n受付の銘板　34000　2027/2/30',F=T.slice(0,-2);
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches,vis=false,off=false,h=0,k=0;
+function S(v){st.dataset.s=v}
+ty.textContent=R?F+'28':'';S(R?'q':'x');
+if(!('IntersectionObserver' in window))return;
+/* [次までのミリ秒, する事] を順に回す。止めたら次へ進まない */
+var Q=[[500,function(){S('x');ty.textContent=''}]];
+for(var i=1;i<=T.length;i++)(function(n){Q.push([T[n-1]==='\n'?190:46,function(){ty.textContent=T.slice(0,n)}])})(i);
+Q.push([400,function(){}],[2300,function(){S('t')}],[500,function(){S('x')}]);
+/* 本物と同じ: 止まった行の日付を人が直すと、すぐ読み直す */
+[T.slice(0,-1),F,F+'2',F+'28'].forEach(function(x,i){Q.push([i==3?550:190,function(){ty.textContent=x}])});
+Q.push([2100,function(){S('q')}],
+[500,function(){st.classList.add('is-front')}],[260,function(){st.classList.add('is-build');st.dataset.lp=0}]);
+[1,2,3,4,5].forEach(function(n){Q.push([n<5?330:900,function(){st.dataset.lp=n}])});
+Q.push([500,function(){st.classList.remove('is-build')}],[350,function(){S('x');ty.textContent='';st.classList.remove('is-front')}]);
+function run(){clearTimeout(h);if(!vis||off||document.hidden)return;var q=Q[k];k=(k+1)%Q.length;q[1]();h=setTimeout(run,q[0])}
+if(!R){bt.hidden=false;bt.onclick=function(){off=!off;bt.classList.toggle('off',off);bt.setAttribute('aria-label',off?'見本の動きを再生する':'見本の動きを止める');run()};
+document.addEventListener('visibilitychange',run);}
+new IntersectionObserver(function(e){vis=!R&&e[0].isIntersecting;if(vis)h=setTimeout(run,k?0:700);else clearTimeout(h)},{threshold:.25}).observe(st);
+/* 相談の丸ボタンは、見本が見えている間は出さない(重なるため) */
+if(fab)new IntersectionObserver(function(e){fab.classList.toggle('cb-hero',e[0].isIntersecting)}).observe(document.getElementById('hero'));
+if(R)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.why li,.svc-i,.w3').forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)return;e.style.setProperty('--i',[].indexOf.call(e.parentNode.children,e)%3);e.classList.add('mv');io.observe(e)});
+})();
+</script>
 </body>
 </html>
