@@ -831,10 +831,10 @@ const heroCta=document.querySelector('#hero .btn-primary'),busy=document.querySe
 // 触れる見本・その下の相談ボタン・フォームが見えている間は、浮きボタンを重ねない(2026-12-24)
 if(heroCta&&'IntersectionObserver' in window){let past=false;const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===heroCta)past=!e.isIntersecting&&e.boundingClientRect.top<0;else seen[e.isIntersecting?'add':'delete'](e.target);});floatCta.classList.toggle('show',past&&!seen.size);});io.observe(heroCta);busy.forEach(a=>io.observe(a));}
 else{window.addEventListener('scroll',()=>{if(scrollY>600)showFloat();},{passive:true});}
-// 記事や見本から #app-preview・#contact で来た時、途中の読み込みで位置がずれるので、開き終わってから合わせ直す(触った後は動かさない)
-const landing={'#app-preview':'#app-preview .phone-mock-wrap','#contact':'#contact'}[location.hash];
+// 頁の途中(#contact など)へ直接来た時、途中の読み込みで位置がずれるので、開き終わってから合わせ直す(触った後は動かさない)
+const landing=location.hash==='#app-preview'?document.querySelector('#app-preview .phone-mock-wrap'):document.getElementById(location.hash.slice(1));
 if(landing){let touched=false;['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>{touched=true;},{once:true,passive:true}));
-addEventListener('load',()=>setTimeout(()=>{const m=document.querySelector(landing);if(m&&!touched)m.scrollIntoView({block:'start',behavior:'instant'});},300));}
+addEventListener('load',()=>setTimeout(()=>{if(!touched)landing.scrollIntoView({block:'start',behavior:'instant'});},300));}
 });
 </script>
 <script src="/ui/ct-lead.js" defer></script>
