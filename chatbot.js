@@ -12,9 +12,9 @@
     demo_link:      '/karute-app/demo/index.html',
     services: {
       homepage: {
-        name: 'ホームページ制作',
-        price: '¥49,800〜',
-        turnaround: '最短7日',
+        name: 'LP・ホームページ制作',
+        price: '¥98,000〜',
+        turnaround: '最短7営業日',
         keywords: /hp|ホームページ|web|サイト|コーポレート|landing|lp/i
       },
       app: {
@@ -24,12 +24,14 @@
         keywords: /アプリ|app|ios|android|スマホ|システム|管理/i
       },
       automation: {
-        name: 'AI・業務自動化',
+        name: '業務自動化',
+        price: '¥98,000〜',
+        turnaround: '2〜4週間',
         keywords: /自動|dx|業務|効率|ai|rpa|chatgpt|ワークフロー/i
       },
       seo: {
-        name: 'SEO / MEO対策',
-        price: '¥30,000/月〜',
+        name: 'Googleマップ集客(MEO)・SEO記事',
+        price: 'MEO ¥20,000/月(口コミ返信つき・縛りなし)／SEO記事の月額サービス ¥29,800〜/月',
         keywords: /seo|meo|検索|上位|集客|google|ランキング/i
       }
     },
@@ -84,7 +86,7 @@
     ]},
     { key: 'step3', fields: [
       { name: 'service', label: 'ご相談内容（任意）', type: 'chips', required: false,
-        options: ['LP・ホームページ制作', 'MEO対策', '業務自動化', 'DXコンサルティング', 'AI営業代行', 'その他'] },
+        options: ['LP・ホームページ制作', 'MEO対策', '業務自動化', 'iOS・Androidアプリ', 'SEO記事の月額サービス', 'LP改善の月額サービス', '営業リストと電話営業の準備', 'その他'] },
       { name: 'budget', label: 'ご予算感（任意）', type: 'chips', required: false,
         options: ['未定', '〜5万', '〜15万', '〜50万', '50万〜', '月額顧問希望'] }
     ]}
@@ -383,10 +385,13 @@
     typing(700, function () {
       appendMsg('bot',
         '💴 <strong>料金の目安</strong>\n\n' +
-        '• HP制作: ¥49,800〜\n' +
+        '• LP・HP: ¥98,000〜\n' +
         '• アプリ開発: ¥198,000〜（買い切り）\n' +
-        '• AI・自動化: お見積もり\n' +
-        '• SEO/MEO: ¥30,000/月〜\n\n' +
+        '• 業務自動化: ¥98,000〜\n' +
+        '• MEO: ¥20,000/月（口コミ返信つき・縛りなし）\n' +
+        '• 営業リストと電話営業の準備: ¥33,000（50社・税込）\n' +
+        '• SEO記事の月額サービス: ¥29,800〜/月\n' +
+        '• LP改善の月額サービス: ¥49,800〜/月\n\n' +
         '規模や機能によって変わります。\n無料相談でお気軽にお聞きください！'
       );
       appendCTAs([
