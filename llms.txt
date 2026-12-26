@@ -9,6 +9,7 @@
 - [MEO対策](https://clawtechjp.com/meo.html)
 - [資金繰りの診断と解説](https://clawtechjp.com/shikin/)
 - [支払いサイト交渉の進め方と文例](https://clawtechjp.com/shikin/blog/shiharai-site-kosho-bunrei.html)
+- [支払いサイト60日の数え方(締め日と支払日から日数を計算)](https://clawtechjp.com/shikin/blog/shiharai-site-60nichi.html)
 - [電話営業の台本(会社名を入れると受付から留守番電話まで1本できる)](https://clawtechjp.com/sales/call-script.html)
 - [Googleビジネスプロフィールの管理・運用代行 頼み方と費用の見方](https://clawtechjp.com/blog/google-business-profile-management-agency.html)
 - [ホームページ制作費用の相場と選び方](https://clawtechjp.com/blog/homepage-cost-2026.html)
@@ -16,6 +17,7 @@
 - [ブログ(AI導入・業務自動化・Web集客の解説記事)](https://clawtechjp.com/blog/)
 - [GLP-1 Tracker(英語の製品ページと解説)](https://clawtechjp.com/glp1-tracker/)
 - [師長のシフト表(看護師長向けのシフト作成アプリ)](https://clawtechjp.com/nurseshift/)
+- [ガチャガチャの売り場さがし(店ごとの営業時間・住所・最寄り駅)](https://clawtechjp.com/gachafinder/)
 
 ## 関連サイト
 - [年収UPシミュレーター](https://nenshu.clawtechjp.com/)
