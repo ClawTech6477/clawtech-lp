@@ -493,6 +493,15 @@ document.addEventListener("DOMContentLoaded",function(){
       <li><strong>既に資金繰りが恒常的に赤字の場合。</strong>ファクタリングは将来の入金を先食いする仕組みのため、赤字の穴埋めに使うと翌月の資金繰りがさらに苦しくなります。この状況で必要なのは調達ではなく、リスケジュール（返済条件の変更）や専門家への相談です。</li>
     </ul>
 
+    <h2 class="doc-h2" id="madoguchi">業者より先に使える、公的な相談窓口</h2>
+    <p>「どの手段にするか決めきれない」「返済や納税が重い」という段階なら、資金調達の業者に申し込む前に、公的な窓口で状況を整理できます。当サイトはこの4つの窓口から紹介料を受け取っていません。</p>
+    <ul class="doc-list" id="madoguchiList">
+      <li><strong>何から手を付けるか迷う:</strong> <a href="https://yorozu.smrj.go.jp/" target="_blank" rel="noopener" data-mado="yorozu">よろず支援拠点</a>。国の経営相談所で、何度でも無料で相談できます。</li>
+      <li><strong>返済条件の見直し・立て直し:</strong> <a href="https://www.chusho.meti.go.jp/keiei/saisei/" target="_blank" rel="noopener" data-mado="kyogikai">中小企業活性化協議会</a>。すべての都道府県にある公的機関です。リンク先に連絡先の一覧があります。</li>
+      <li><strong>1ヶ月以上待てる借入:</strong> <a href="https://www.jfc.go.jp/n/finance/index.html" target="_blank" rel="noopener" data-mado="jfc">日本政策金融公庫（事業資金）</a>。使える融資制度を探せます。</li>
+      <li><strong>国税を期限までに納められない:</strong> <a href="https://www.nta.go.jp/taxes/nozei/nofu_konnan.htm" target="_blank" rel="noopener" data-mado="nta">国税庁の案内</a>。納税の猶予制度の案内です。</li>
+    </ul>
+
     <h2 class="doc-h2" id="doc-2026">2026年の制度変更と資金繰り</h2>
     <p>2026年1月に施行された取引適正化の法改正（いわゆる取適法）により、下請事業者への<strong>手形払いが禁止</strong>され、代金は発注から<strong>60日以内</strong>に支払うことが求められるようになりました。また紙の約束手形は2026年度末までに利用廃止が目標とされています。受注側にとっては入金サイトが短くなる追い風であり、「支払いが遅い取引先」に対しては、この法改正を根拠に支払条件の交渉を持ちかけられる状況が生まれています。高い手数料を払って売掛金を早期化する前に、支払条件そのものを見直せないかを確認する価値があります。</p>
     <p data-entry="1224">請求したのに入金がまだの取引を、すぐ言えますか。見積・請求・入金を1つの画面で追う見本を、登録なしで触れます（会社名も金額も架空です）。<a href="/works/desk/?src=shikin" onclick="if(window.gtag)gtag('event','cta_click',{'transport_type':'beacon','page':'shikin','position':'doc','cta':'desk','link_id':'entry_desk_shikin'})" style="font-weight:700;text-decoration:underline;text-underline-offset:3px">入金待ちが分かる管理画面の見本を触る</a></p>
@@ -761,6 +770,11 @@ document.getElementById("go").onclick=()=>{
       (art ? `<br><a class="empty-article" href="${art[1]}" data-branch="${br}">${art[0]} →</a>` : "");
     const ea = leadEl.querySelector(".empty-article");
     if(ea) ea.addEventListener("click",()=>track("shikin_article_click",{branch:br, pos:"empty"}));
+    if(["D","E","F","F2"].includes(br)){   // 紹介できる業者が無い判定は、紹介料の無い公的窓口へ(2026-12-26)
+      leadEl.insertAdjacentHTML("beforeend", `<br><a class="empty-article" href="#madoguchi" id="madoJump">公的な相談窓口 4つを見る ↓</a>`);
+      document.getElementById("madoJump").addEventListener("click",e=>{ e.preventDefault();
+        document.getElementById("madoguchi").scrollIntoView({behavior:NO_MOTION()?"auto":"smooth"}); track("shikin_madoguchi_jump",{branch:br}); });
+    }
   }else{
     titleEl.textContent = `条件を確認できる事業者 ${scored.length}社`;
     fitEl.innerHTML = `判定: <b>${B.name}</b> に対応する事業者を、実測データにもとづき掲載`;
@@ -836,6 +850,8 @@ document.getElementById("go").onclick=()=>{
   // 読み直しても結果が消えないように、答えをURLの#へ(スクロール・履歴は増やさない)
   try{ history.replaceState(null,"",location.pathname+location.search+"#r="+encodeURIComponent(JSON.stringify(st))); }catch(e){}
 };
+
+document.querySelectorAll("#madoguchiList a").forEach(a=>a.addEventListener("click",()=>track("shikin_official_click",{site_name:a.dataset.mado, branch:lastSig?"after":"before"})));
 
 // 戻り読み込み時、URLの#に答えがあれば同じ結果を復元する
 (function(){
